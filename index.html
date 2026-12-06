@@ -222,16 +222,13 @@ header::after{
   top:0;left:0;right:0;bottom:0;
   width:100%;height:100%;
   pointer-events:none;
-  opacity:0.55;
+  opacity:0.3;
   z-index:0;
-  /* Fade out the center where text lives, keep edges visible */
-  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.6) 15%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 68%,rgba(0,0,0,0.6) 85%,rgba(0,0,0,0.9) 100%);
-  mask-image:linear-gradient(to right,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.6) 15%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 68%,rgba(0,0,0,0.6) 85%,rgba(0,0,0,0.9) 100%);
 }
 .ecg-path{
   fill:none;
-  stroke:rgba(0,229,255,0.8);
-  stroke-width:1.8;
+  stroke:rgba(0,229,255,0.9);
+  stroke-width:1.5;
   stroke-linecap:round;
   stroke-linejoin:round;
   stroke-dasharray:1200;
@@ -519,6 +516,10 @@ html{scroll-behavior:smooth}
   transition:border-color .15s,background .15s;
 }
 .fg input:focus,.fg select:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,229,255,0.04)}
+/* BMI overrides — .fg input would otherwise override bmi-input */
+.bmi-grid .fg input,.bmi-grid .fg select{background:var(--surface2);color:var(--text);border-color:rgba(255,255,255,0.15)}
+.bmi-grid .fg input:focus,.bmi-grid .fg select:focus{border-color:rgba(0,229,255,0.5);background:var(--surface2)}
+[data-theme="light"] .bmi-grid .fg input,[data-theme="light"] .bmi-grid .fg select{background:#e8f5ed;color:#0a2318;border-color:rgba(5,150,80,0.3)}
 .ped-note{background:var(--yellow-light);border:1.5px solid var(--yellow-border);border-radius:10px;padding:8px 12px;font-size:12px;color:#92400e;margin-bottom:10px;display:none}
 [data-theme="dark"] .ped-note{color:var(--yellow)}
 
