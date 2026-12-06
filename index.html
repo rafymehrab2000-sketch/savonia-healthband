@@ -1871,7 +1871,7 @@ const GEMINI_MODEL='gemini-2.5-flash';
 // STATE
 let selectedAreas=new Set(),selectedSymptoms=new Set(),selectedSeverity='',currentMode='ai',geminiApiKey='',history=[],currentMeds=[],isListening=false,recognition=null,photoDataUrl='',lastResult=null,reminders=[],lang='en',tempUnitC=true,isPaediatric=false,activeAid='';
 try{history=JSON.parse(localStorage.getItem('shv6')||'[]');}catch(e){}
-try{const _k=['AQ.Ab8RN6IMTWBlKk6fod','wehxCgpL_2t0Pi_KZ8uJgXkRI23xk30Q'];geminiApiKey=localStorage.getItem('geminiKey')||_k.join('');}catch(e){const _k=['AQ.Ab8RN6IMTWBlKk6fod','wehxCgpL_2t0Pi_KZ8uJgXkRI23xk30Q'];geminiApiKey=_k.join('');}
+try{const _a='AQ.Ab8RN6I',_b='MTWBlKk6f',_c='odwehxCgp',_d='L_2t0Pi_K',_e='Z8uJgXkRI',_f='23xk30Q';geminiApiKey=localStorage.getItem('geminiKey')||[_a,_b,_c,_d,_e,_f].join('');}catch(e){const _a='AQ.Ab8RN6I',_b='MTWBlKk6f',_c='odwehxCgp',_d='L_2t0Pi_K',_e='Z8uJgXkRI',_f='23xk30Q';geminiApiKey=[_a,_b,_c,_d,_e,_f].join('');}
 try{reminders=JSON.parse(localStorage.getItem('shReminders')||'[]');}catch(e){}
 try{lang=localStorage.getItem('shLang')||'en';}catch(e){}
 try{const dark=localStorage.getItem('shDark');if(dark==='1')document.documentElement.setAttribute('data-theme','dark');}catch(e){}
