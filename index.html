@@ -2102,23 +2102,47 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   <div class="card">
     <h2>💊 <span class="tl" data-en="Medication Interaction Checker" data-fi="Lääkeyhteisvaikutusten tarkistaja">Medication Interaction Checker</span></h2>
     <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6" class="tl" data-en="Add all medications to check for interactions. Works fully offline." data-fi="Lisää kaikki lääkkeesi tarkistaaksesi yhteisvaikutukset. Toimii täysin offline.">Add all medications to check for interactions. Works fully offline.</p>
-    <div class="med-search-row">
-      <input type="text" class="med-input" id="medInput" placeholder="Type medication name..." aria-label="Medication name" onkeydown="if(event.key==='Enter')addMed()">
-      <button class="med-add-btn" onclick="addMed()">+ Add</button>
+
+    <!-- Upgraded add row with autocomplete -->
+    <div class="med-add-wrap">
+      <div class="med-input-wrap">
+        <span class="med-pill-icon">💊</span>
+        <input type="text" class="med-input" id="medInput" placeholder="Type medication name..." aria-label="Medication name" autocomplete="off"
+          oninput="medSuggest(this.value)" onkeydown="medInputKey(event)">
+        <div id="medSuggestList" class="med-suggest-list" style="display:none"></div>
+      </div>
+      <button class="med-add-btn" onclick="addMed()">
+        <span style="font-size:16px;line-height:1">+</span>
+        <span class="tl" data-en="Add" data-fi="Lisää">Add</span>
+      </button>
     </div>
-    <div class="med-list" id="medList"><span style="font-size:12px;color:var(--text2);font-style:italic" class="tl" data-en="No medications added yet..." data-fi="Ei lisättyjä lääkkeitä...">No medications added yet...</span></div>
-    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
-      <span style="font-size:11.5px;color:var(--text2);font-weight:700" class="tl" data-en="Quick add:" data-fi="Lisää nopeasti:">Quick add:</span>
-      <span style="font-size:12px;color:var(--primary);cursor:pointer;text-decoration:underline" onclick="quickAddMed('Aspirin')">Aspirin</span>
-      <span style="font-size:12px;color:var(--primary);cursor:pointer;text-decoration:underline" onclick="quickAddMed('Warfarin')">Warfarin</span>
-      <span style="font-size:12px;color:var(--primary);cursor:pointer;text-decoration:underline" onclick="quickAddMed('Ibuprofen')">Ibuprofen</span>
-      <span style="font-size:12px;color:var(--primary);cursor:pointer;text-decoration:underline" onclick="quickAddMed('Metformin')">Metformin</span>
-      <span style="font-size:12px;color:var(--primary);cursor:pointer;text-decoration:underline" onclick="quickAddMed('Omeprazole')">Omeprazole</span>
-      <span style="font-size:12px;color:var(--primary);cursor:pointer;text-decoration:underline" onclick="quickAddMed('Sertraline')">Sertraline</span>
-      <span style="font-size:12px;color:var(--primary);cursor:pointer;text-decoration:underline" onclick="quickAddMed('Alcohol')">Alcohol</span>
+
+    <!-- Quick add chips -->
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+      <span style="font-size:11px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.04em">Quick:</span>
+      <button class="med-quick-chip" onclick="quickAddMed('Aspirin')">Aspirin</button>
+      <button class="med-quick-chip" onclick="quickAddMed('Warfarin')">Warfarin</button>
+      <button class="med-quick-chip" onclick="quickAddMed('Ibuprofen')">Ibuprofen</button>
+      <button class="med-quick-chip" onclick="quickAddMed('Metformin')">Metformin</button>
+      <button class="med-quick-chip" onclick="quickAddMed('Omeprazole')">Omeprazole</button>
+      <button class="med-quick-chip" onclick="quickAddMed('Sertraline')">Sertraline</button>
+      <button class="med-quick-chip" onclick="quickAddMed('Alcohol')">Alcohol</button>
     </div>
-    <button onclick="checkInteractions()" style="padding:11px 24px;background:var(--primary);color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;width:100%">🔍 <span class="tl" data-en="Check Interactions" data-fi="Tarkista yhteisvaikutukset">Check Interactions</span></button>
-    <div id="interactionResult" style="margin-top:12px" aria-live="polite"></div>
+
+    <!-- Drug cards list -->
+    <div class="med-cards-list" id="medList">
+      <div class="med-empty-state">
+        <div style="font-size:32px;margin-bottom:6px">💊</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text2)" class="tl" data-en="No medications added yet" data-fi="Ei lisättyjä lääkkeitä">No medications added yet</div>
+        <div style="font-size:11.5px;color:var(--text2);margin-top:3px" class="tl" data-en="Add at least 2 to check interactions" data-fi="Lisää vähintään 2 tarkistaaksesi yhteisvaikutukset">Add at least 2 to check interactions</div>
+      </div>
+    </div>
+
+    <button onclick="checkInteractions()" id="checkIntBtn" style="padding:12px 24px;background:var(--primary);color:#000;border:none;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;width:100%;margin-top:4px;transition:opacity .2s;opacity:.6" disabled>
+      🔍 <span class="tl" data-en="Check Interactions" data-fi="Tarkista yhteisvaikutukset">Check Interactions</span>
+    </button>
+
+    <div id="interactionResult" style="margin-top:14px" aria-live="polite"></div>
   </div>
 </div>
 
@@ -2964,10 +2988,92 @@ function showAid(key){
 
 // MEDICATION CHECKER
 function normalizeMed(name){const n=name.toLowerCase().trim();for(const[key,data]of Object.entries(DRUG_DB)){if(data.aliases.some(a=>n.includes(a)||a.includes(n)))return{name:key,group:data.group};}return null;}
-function addMed(){const inp=document.getElementById('medInput'),name=inp.value.trim();if(!name)return;if(currentMeds.some(m=>m.toLowerCase()===name.toLowerCase())){showAlert(tl('Already added!','Jo lisätty!'),'error');inp.value='';return;}currentMeds.push(name);renderMedList();inp.value='';}
-function quickAddMed(name){if(!currentMeds.some(m=>m.toLowerCase()===name.toLowerCase())){currentMeds.push(name);renderMedList();}}
+// Med class info lookup for drug cards
+const MED_INFO={
+  'aspirin':{cls:'NSAID / Antiplatelet',icon:'💊',color:'#f59e0b'},
+  'ibuprofen':{cls:'NSAID',icon:'💊',color:'#f59e0b'},
+  'naproxen':{cls:'NSAID',icon:'💊',color:'#f59e0b'},
+  'warfarin':{cls:'Anticoagulant',icon:'🩸',color:'#ef4444'},
+  'clopidogrel':{cls:'Antiplatelet',icon:'🩸',color:'#ef4444'},
+  'heparin':{cls:'Anticoagulant',icon:'🩸',color:'#ef4444'},
+  'metformin':{cls:'Biguanide (Diabetes)',icon:'🫀',color:'#3b82f6'},
+  'insulin':{cls:'Hormone (Diabetes)',icon:'💉',color:'#3b82f6'},
+  'glibenclamide':{cls:'Sulfonylurea (Diabetes)',icon:'💉',color:'#3b82f6'},
+  'omeprazole':{cls:'Proton pump inhibitor',icon:'🫃',color:'#8b5cf6'},
+  'ranitidine':{cls:'H2 blocker',icon:'🫃',color:'#8b5cf6'},
+  'sertraline':{cls:'SSRI Antidepressant',icon:'🧠',color:'#ec4899'},
+  'fluoxetine':{cls:'SSRI Antidepressant',icon:'🧠',color:'#ec4899'},
+  'citalopram':{cls:'SSRI Antidepressant',icon:'🧠',color:'#ec4899'},
+  'amitriptyline':{cls:'TCA Antidepressant',icon:'🧠',color:'#ec4899'},
+  'tramadol':{cls:'Opioid analgesic',icon:'💊',color:'#ef4444'},
+  'codeine':{cls:'Opioid analgesic',icon:'💊',color:'#ef4444'},
+  'morphine':{cls:'Opioid analgesic',icon:'💊',color:'#ef4444'},
+  'simvastatin':{cls:'Statin',icon:'🫀',color:'#3b82f6'},
+  'atorvastatin':{cls:'Statin',icon:'🫀',color:'#3b82f6'},
+  'lisinopril':{cls:'ACE inhibitor',icon:'🫀',color:'#3b82f6'},
+  'ramipril':{cls:'ACE inhibitor',icon:'🫀',color:'#3b82f6'},
+  'amlodipine':{cls:'Calcium channel blocker',icon:'🫀',color:'#3b82f6'},
+  'metoprolol':{cls:'Beta-blocker',icon:'🫀',color:'#3b82f6'},
+  'digoxin':{cls:'Cardiac glycoside',icon:'❤️',color:'#ef4444'},
+  'alcohol':{cls:'Central nervous system depressant',icon:'🍺',color:'#f97316'},
+  'paracetamol':{cls:'Analgesic / Antipyretic',icon:'🌡️',color:'#10b981'},
+  'acetaminophen':{cls:'Analgesic / Antipyretic',icon:'🌡️',color:'#10b981'},
+  'prednisolone':{cls:'Corticosteroid',icon:'💉',color:'#f59e0b'},
+  'dexamethasone':{cls:'Corticosteroid',icon:'💉',color:'#f59e0b'},
+  'ciprofloxacin':{cls:'Fluoroquinolone antibiotic',icon:'🦠',color:'#06b6d4'},
+  'amoxicillin':{cls:'Penicillin antibiotic',icon:'🦠',color:'#06b6d4'},
+  'lithium':{cls:'Mood stabiliser',icon:'🧠',color:'#ec4899'},
+  'carbamazepine':{cls:'Anticonvulsant',icon:'🧠',color:'#ec4899'},
+  'phenytoin':{cls:'Anticonvulsant',icon:'🧠',color:'#ec4899'},
+};
+const MED_AUTOCOMPLETE=Object.keys(MED_INFO).map(k=>k.charAt(0).toUpperCase()+k.slice(1));
+
+function addMed(){
+  const inp=document.getElementById('medInput'),name=inp.value.trim();
+  if(!name)return;
+  if(currentMeds.some(m=>m.toLowerCase()===name.toLowerCase())){showAlert(tl('Already added!','Jo lisätty!'),'error');inp.value='';hideMedSuggest();return;}
+  currentMeds.push(name);renderMedList();inp.value='';hideMedSuggest();
+}
+function quickAddMed(name){
+  if(!currentMeds.some(m=>m.toLowerCase()===name.toLowerCase())){currentMeds.push(name);renderMedList();}
+}
 function removeMed(idx){currentMeds.splice(idx,1);renderMedList();}
-function renderMedList(){const list=document.getElementById('medList');if(!list)return;if(!currentMeds.length){list.innerHTML=`<span style="font-size:12px;color:var(--text2);font-style:italic">${tl('No medications added yet...','Ei lisättyjä lääkkeitä...')}</span>`;return;}list.innerHTML=currentMeds.map((m,i)=>`<div class="med-tag" role="listitem">${escHtml(m)}<span class="rm" onclick="removeMed(${i})" role="button" aria-label="Remove ${escHtml(m)}" tabindex="0" onkeydown="if(event.key==='Enter')removeMed(${i})">×</span></div>`).join('');}
+function renderMedList(){
+  const list=document.getElementById('medList');if(!list)return;
+  const btn=document.getElementById('checkIntBtn');
+  if(btn){btn.disabled=currentMeds.length<2;btn.style.opacity=currentMeds.length>=2?'1':'0.6';}
+  if(!currentMeds.length){
+    list.innerHTML=`<div class="med-empty-state"><div style="font-size:32px;margin-bottom:6px">💊</div><div style="font-size:13px;font-weight:700;color:var(--text2)">${tl('No medications added yet','Ei lisättyjä lääkkeitä')}</div><div style="font-size:11.5px;color:var(--text2);margin-top:3px">${tl('Add at least 2 to check interactions','Lisää vähintään 2 tarkistaaksesi yhteisvaikutukset')}</div></div>`;
+    return;
+  }
+  list.innerHTML=currentMeds.map((m,i)=>{
+    const info=MED_INFO[m.toLowerCase()];
+    const ic=info?info.icon:'💊';
+    const cls=info?info.cls:'Unknown class';
+    const col=info?info.color:'var(--text2)';
+    return`<div class="med-card" role="listitem" style="border-left:3px solid ${col}">
+      <div class="med-card-icon" style="background:${col}22;color:${col}">${ic}</div>
+      <div class="med-card-body">
+        <div class="med-card-name">${escHtml(m)}</div>
+        <div class="med-card-cls" style="color:${col}">${escHtml(cls)}</div>
+      </div>
+      <button class="med-card-rm" onclick="removeMed(${i})" aria-label="Remove ${escHtml(m)}">×</button>
+    </div>`;
+  }).join('');
+}
+
+// Autocomplete
+function medSuggest(val){
+  const list=document.getElementById('medSuggestList');if(!list)return;
+  if(!val||val.length<2){list.style.display='none';return;}
+  const matches=MED_AUTOCOMPLETE.filter(m=>m.toLowerCase().startsWith(val.toLowerCase())).slice(0,6);
+  if(!matches.length){list.style.display='none';return;}
+  list.innerHTML=matches.map(m=>`<div class="med-sug-item" onclick="document.getElementById('medInput').value='${escHtml(m)}';hideMedSuggest();addMed()">${escHtml(m)}</div>`).join('');
+  list.style.display='block';
+}
+function hideMedSuggest(){const l=document.getElementById('medSuggestList');if(l)l.style.display='none';}
+function medInputKey(e){if(e.key==='Enter'){addMed();}else if(e.key==='Escape'){hideMedSuggest();}}
+document.addEventListener('click',e=>{if(!e.target.closest('.med-add-wrap'))hideMedSuggest();});
 function checkInteractions(){
   if(currentMeds.length<2){document.getElementById('interactionResult').innerHTML=`<div class="interaction-result int-warn">⚠️ ${tl('Please add at least 2 medications to check for interactions.','Lisää vähintään 2 lääkettä tarkistaaksesi yhteisvaikutukset.')}</div>`;return;}
   const identified=currentMeds.map(m=>({original:m,data:normalizeMed(m)}));
@@ -2977,6 +3083,53 @@ function checkInteractions(){
   INTERACTIONS.forEach(inter=>{const[g1,g2]=inter.drugs;if(groups.includes(g1)&&groups.includes(g2)){if(g1===g2){if(groups.filter(g=>g===g1).length>=2)found.push(inter);}else found.push(inter);}});
   const danger=found.filter(f=>f.severity==='danger'),warn=found.filter(f=>f.severity==='warn'),info=found.filter(f=>f.severity==='info');
   let html='';
+
+  // --- interaction matrix ---
+  if(currentMeds.length>=2){
+    const n=currentMeds.length;
+    // Build a lookup: for each pair find worst severity
+    function pairSev(a,b){
+      const da=normalizeMed(a),db=normalizeMed(b);
+      if(!da||!db)return'unknown';
+      const ga=da.group,gb=db.group;
+      let worst='safe';
+      INTERACTIONS.forEach(inter=>{
+        const[g1,g2]=inter.drugs;
+        const match=(ga===g1&&gb===g2)||(ga===g2&&gb===g1)||(g1===g2&&ga===g1&&gb===g1);
+        if(!match)return;
+        if(inter.severity==='danger')worst='danger';
+        else if(inter.severity==='warn'&&worst!=='danger')worst='warn';
+        else if(inter.severity==='info'&&worst==='safe')worst='info';
+      });
+      return worst;
+    }
+    const sevColor={danger:'#ef4444',warn:'#f59e0b',info:'#3b82f6',safe:'#10b981',unknown:'var(--border)'};
+    const sevIcon={danger:'🚨',warn:'⚠️',info:'ℹ️',safe:'✅',unknown:'?'};
+    const sevLabel={danger:tl('Dangerous','Vaarallinen'),warn:tl('Caution','Varoitus'),info:tl('Info','Tietoa'),safe:tl('Safe','Turvallinen'),unknown:tl('Unknown','Tuntematon')};
+    // Matrix header
+    let matHTML=`<div style="overflow-x:auto;margin-bottom:10px"><table style="border-collapse:collapse;font-size:11px;width:100%"><thead><tr><th style="padding:5px 7px;text-align:left;color:var(--text2);font-weight:700;font-size:10px">Drug</th>`;
+    currentMeds.forEach(m=>{matHTML+=`<th style="padding:5px 4px;text-align:center;color:var(--text2);font-weight:700;font-size:10px;max-width:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(m.length>7?m.slice(0,7)+'…':m)}</th>`;});
+    matHTML+=`</tr></thead><tbody>`;
+    currentMeds.forEach((rowMed,ri)=>{
+      matHTML+=`<tr><td style="padding:5px 7px;font-weight:700;font-size:11px;color:var(--text1);white-space:nowrap">${escHtml(rowMed.length>12?rowMed.slice(0,12)+'…':rowMed)}</td>`;
+      currentMeds.forEach((colMed,ci)=>{
+        if(ri===ci){matHTML+=`<td style="padding:4px;text-align:center;background:var(--surface2)"><span style="color:var(--text2);font-size:12px">—</span></td>`;}
+        else if(ri>ci){// mirror
+          const sev=pairSev(rowMed,colMed);
+          const c=sevColor[sev];
+          matHTML+=`<td style="padding:4px;text-align:center" title="${escHtml(rowMed+' + '+colMed)}: ${escHtml(sevLabel[sev])}"><div style="width:28px;height:28px;border-radius:6px;background:${c}22;border:1.5px solid ${c};display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:14px">${sevIcon[sev]}</div></td>`;
+        }else{matHTML+=`<td style="padding:4px;background:rgba(255,255,255,0.02)"></td>`;}
+      });
+      matHTML+=`</tr>`;
+    });
+    matHTML+=`</tbody></table></div>`;
+    // Legend
+    matHTML+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">`;
+    ['danger','warn','info','safe'].forEach(s=>{matHTML+=`<div style="display:flex;align-items:center;gap:4px;font-size:11px"><div style="width:14px;height:14px;border-radius:3px;background:${sevColor[s]}22;border:1.5px solid ${sevColor[s]}"></div>${escHtml(sevLabel[s])}</div>`;});
+    matHTML+=`</div>`;
+    html+=matHTML;
+  }
+
   if(danger.length)html+=`<div class="interaction-result int-danger" role="alert"><strong style="display:block;margin-bottom:7px;font-size:13px">🚨 ${tl('DANGEROUS INTERACTIONS','VAARALLISET YHTEISVAIKUTUKSET')} (${danger.length})</strong>${danger.map(d=>`<div class="int-item"><span>🔴</span><span>${escHtml(d.message)}</span></div>`).join('')}</div>`;
   if(warn.length)html+=`<div class="interaction-result int-warn" style="margin-top:7px"><strong style="display:block;margin-bottom:7px">⚠️ ${tl('Caution Required','Varoitus')} (${warn.length})</strong>${warn.map(w=>`<div class="int-item"><span>🟡</span><span>${escHtml(w.message)}</span></div>`).join('')}</div>`;
   if(info.length)html+=`<div class="interaction-result int-safe" style="margin-top:7px"><strong style="display:block;margin-bottom:7px">ℹ️ ${tl('Information','Tietoa')} (${info.length})</strong>${info.map(i=>`<div class="int-item"><span>🔵</span><span>${escHtml(i.message)}</span></div>`).join('')}</div>`;
@@ -2984,6 +3137,8 @@ function checkInteractions(){
   if(unrecognized.length)html+=`<div style="background:var(--surface2);border-radius:9px;padding:10px;margin-top:7px;font-size:12px;color:var(--text2)">⚠️ ${tl('Not in database:','Ei tietokannassa:')} ${unrecognized.map(u=>`<strong>${escHtml(u)}</strong>`).join(', ')}. ${tl('Ask your pharmacist.','Kysy apteekkiasi.')}</div>`;
   html+=`<div style="font-size:11px;color:var(--text2);margin-top:9px;line-height:1.5">⚠️ ${tl('This checks known interactions from a limited database. Always consult your doctor or pharmacist.','Tämä tarkistaa tunnetut yhteisvaikutukset rajoitetusta tietokannasta. Konsultoi aina lääkäriä tai apteekkia.')}</div>`;
   document.getElementById('interactionResult').innerHTML=html;
+  // scroll to result
+  document.getElementById('interactionResult').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 // VOICE
@@ -4807,6 +4962,28 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 .aic-send{width:34px;height:34px;border-radius:10px;background:var(--primary);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;}
 .aic-send:hover{background:var(--violet);}
 @media(max-width:480px){#aiChatFab{bottom:16px;right:16px;width:46px;height:46px;}#aiChatPanel{bottom:76px;right:8px;}}
+/* Medication tab upgrades */
+.med-add-wrap{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+.med-input-wrap{position:relative;flex:1}
+.med-pill-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.med-input{width:100%;padding:11px 12px 11px 34px;background:var(--surface2);border:1.5px solid var(--border);border-radius:11px;color:var(--text1);font-size:13px;font-family:var(--font-ui);outline:none;box-sizing:border-box;transition:border-color .15s}
+.med-input:focus{border-color:var(--primary)}
+.med-add-btn{padding:10px 16px;background:var(--primary);color:#000;border:none;border-radius:11px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px;transition:opacity .15s}
+.med-add-btn:hover{opacity:.85}
+.med-suggest-list{position:absolute;top:100%;left:0;right:0;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;margin-top:3px}
+.med-sug-item{padding:9px 14px;cursor:pointer;font-size:13px;transition:background .1s}
+.med-sug-item:hover{background:var(--primary-light)}
+.med-quick-chip{padding:4px 10px;background:var(--surface2);border:1.5px solid var(--border);border-radius:16px;font-size:12px;cursor:pointer;color:var(--primary);font-weight:600;transition:all .15s}
+.med-quick-chip:hover{background:var(--primary-light);border-color:var(--primary)}
+.med-cards-list{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;min-height:50px}
+.med-card{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:11px;padding:10px 12px;border-left:3px solid var(--border)}
+.med-card-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.med-card-body{flex:1;min-width:0}
+.med-card-name{font-weight:700;font-size:13px;color:var(--text1)}
+.med-card-cls{font-size:11px;font-weight:600;margin-top:1px}
+.med-card-rm{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.07);border:none;color:var(--text2);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.med-card-rm:hover{background:rgba(239,68,68,.2);color:#ef4444}
+.med-empty-state{text-align:center;padding:18px 0 8px}
 /* Quick symptom chips */
 .qchip:hover{opacity:.85;transform:scale(1.03);}
 .qchip:active{transform:scale(.97);}
