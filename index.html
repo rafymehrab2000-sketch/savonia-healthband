@@ -1935,6 +1935,13 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 
 <!-- ===== CHECKER ===== -->
 <div class="tab-panel" id="tab-checker" role="tabpanel">
+
+  <!-- IoT Vitals Hero Strip -->
+  <div id="chkHeroStrip" style="background:linear-gradient(135deg,rgba(0,229,255,0.07) 0%,rgba(0,180,216,0.04) 100%);border:1px solid rgba(0,229,255,0.15);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="display:flex;gap:10px;flex:1;min-width:0;flex-wrap:wrap" id="chkVitalChips"></div>
+    <button onclick="chkAutofillVitals()" id="chkFillBtn" style="flex-shrink:0;background:var(--primary);color:#000;border:none;border-radius:9px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:opacity .2s">↓ Fill from device</button>
+  </div>
+
   <div class="steps" role="list" aria-label="Progress steps">
     <div class="step active" id="st1" role="listitem"><span class="snum" aria-hidden="true">①</span><span class="tl" data-en="Info" data-fi="Tiedot">Info</span></div>
     <div class="step" id="st2" role="listitem"><span class="snum" aria-hidden="true">②</span><span class="tl" data-en="Vitals" data-fi="Vitaalit">Vitals</span></div>
@@ -2031,6 +2038,11 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       <div class="sym-search-row" style="margin-top:9px">
         <input type="search" class="sym-search" id="symSearch" placeholder="🔍 Search symptoms..." oninput="filterSymptoms(this.value)" aria-label="Search symptoms">
         <span class="sym-count" id="symCount" aria-live="polite"></span>
+      </div>
+      <!-- Quick-select symptom chips grouped by system -->
+      <div id="quickChipWrap" style="margin:10px 0 8px">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em">⚡ Quick add</div>
+        <div id="quickChipGroups"></div>
       </div>
       <div id="symPanels" role="group" aria-label="Symptom checkboxes"></div>
       <div id="timelineSection" style="display:none;margin-top:12px">
@@ -2765,6 +2777,7 @@ function switchTab(tab){
   if(tab==='firstaid')renderAidGrid();
   if(tab==='device')setTimeout(()=>{if(typeof dvInitChart==='function')dvInitChart(dvChartMetric||'hr');},60);
   if(tab==='vitals')setTimeout(vgRefresh,60);
+  if(tab==='checker'){setTimeout(()=>{chkRefreshHeroStrip();buildQuickChips();syncQuickChipStates();},60);}
   // Update sidebar active
   document.querySelectorAll('.snav-item').forEach(b=>b.classList.remove('active'));
   const snavBtn=document.getElementById('snav-'+tab);
@@ -3310,9 +3323,106 @@ function displayResult(r,age,sex,dur,isAiMode){
       <button onclick="switchTab('firstaid')" style="padding:7px 13px;background:var(--red);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">🏥 ${tl('First Aid','Ensiapu')}</button>
     </div>
     <div class="disclaimer">⚠️ <strong>${tl('Medical Disclaimer:','Lääketieteellinen vastuuvapaus:')}</strong> ${tl('This tool provides general health information only and is NOT a substitute for professional medical advice. Emergency: 112','Tämä työkalu tarjoaa vain yleistä terveysinformaatiota eikä korvaa ammattimaista lääketieteellistä neuvontaa. Hätä: 112')}${isAiMode?'<br>🤖 '+tl('AI analysis is for informational purposes only.','AI-analyysi on vain tiedoksi.'):''}</div>`;
+  // Animate the result cards in
+  setTimeout(animateResultCards, 50);
 }
 
 function switchInfoTab(el,key){document.querySelectorAll('.itab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.itp').forEach(t=>t.classList.remove('show'));el.classList.add('active');document.getElementById('tp-'+key)?.classList.add('show');}
+
+// ===== CHECKER HERO STRIP =====
+function chkRefreshHeroStrip(){
+  const chips=document.getElementById('chkVitalChips');
+  const btn=document.getElementById('chkFillBtn');
+  if(!chips)return;
+  const hr=(typeof lastHR!=='undefined'&&lastHR>0)?lastHR:null;
+  const spo2=(typeof lastSpO2!=='undefined'&&lastSpO2>0)?lastSpO2:null;
+  const temp=(typeof lastTemp!=='undefined'&&lastTemp>0)?lastTemp:null;
+  const online=(typeof mqttConnected!=='undefined')?mqttConnected:false;
+  function chipHTML(icon,label,val,unit,ok){
+    const c=ok===null?'rgba(255,255,255,0.08)':ok?'rgba(0,229,255,0.12)':'rgba(255,77,97,0.15)';
+    const tc=ok===null?'var(--text2)':ok?'var(--primary)':'#ff4d61';
+    return`<div style="display:flex;align-items:center;gap:5px;background:${c};border-radius:8px;padding:5px 9px;font-size:12px"><span>${icon}</span><span style="color:var(--text2);font-size:11px">${label}</span><span style="font-weight:800;color:${tc}">${val?val+unit:'—'}</span></div>`;
+  }
+  const hrOk=hr?((hr>=60&&hr<=100)?true:false):null;
+  const spo2Ok=spo2?(spo2>=95?true:false):null;
+  const tempOk=temp?(temp<37.5?true:false):null;
+  chips.innerHTML=chipHTML('💓','HR',hr,'bpm',hrOk)+chipHTML('🫁','SpO₂',spo2,'%',spo2Ok)+chipHTML('🌡️','Temp',temp,'°C',tempOk)+`<div style="display:flex;align-items:center;gap:4px;font-size:11px;color:${online?'var(--primary)':'var(--text2)'}"><span style="width:7px;height:7px;border-radius:50%;background:${online?'var(--primary)':'#666'};display:inline-block"></span>${online?tl('Live','Livenä'):tl('No device','Ei laitetta')}</div>`;
+  if(btn)btn.style.opacity=(hr||spo2||temp)?'1':'0.45';
+}
+function chkAutofillVitals(){
+  const hr=(typeof lastHR!=='undefined'&&lastHR>0)?lastHR:null;
+  const spo2=(typeof lastSpO2!=='undefined'&&lastSpO2>0)?lastSpO2:null;
+  const temp=(typeof lastTemp!=='undefined'&&lastTemp>0)?lastTemp:null;
+  const sbp=(typeof lastSBP!=='undefined'&&lastSBP>0)?lastSBP:null;
+  const dbp=(typeof lastDBP!=='undefined'&&lastDBP>0)?lastDBP:null;
+  if(temp){const el=document.getElementById('v2-temp');if(el)el.value=temp;}
+  if(hr){const el=document.getElementById('v2-hr');if(el)el.value=hr;}
+  if(sbp&&dbp){const sb=document.getElementById('v2-sbp');const db=document.getElementById('v2-dbp');if(sb)sb.value=sbp;if(db)db.value=dbp;}
+  if(spo2){const el=document.getElementById('v2-spo2');if(el)el.value=spo2;}
+  // flash confirmation
+  const btn=document.getElementById('chkFillBtn');
+  if(btn){btn.textContent='✓ Filled!';btn.style.background='var(--green)';setTimeout(()=>{btn.textContent='↓ Fill from device';btn.style.background='var(--primary)';},1800);}
+  // scroll to step 2 card
+  const vitCard=document.getElementById('v2-temp')?.closest('.card');
+  if(vitCard)vitCard.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ===== QUICK SYMPTOM CHIPS =====
+const QUICK_CHIPS=[
+  {sys:'🤧 Respiratory',syms:['Cough','Runny nose','Sore throat','Shortness of breath','Wheezing','Sneezing']},
+  {sys:'🤢 Digestive',syms:['Nausea','Vomiting','Diarrhea','Stomach pain','Bloating','Loss of appetite']},
+  {sys:'🤕 Pain',syms:['Headache','Chest pain','Back pain','Joint pain','Muscle aches','Ear pain']},
+  {sys:'🌡️ General',syms:['Fever','Fatigue','Chills','Dizziness','Night sweats','Weight loss']},
+  {sys:'💊 Neurological',syms:['Confusion','Numbness','Tingling','Vision problems','Weakness','Difficulty speaking']},
+  {sys:'❤️ Cardiovascular',syms:['Palpitations','Rapid heart rate','Irregular heartbeat','Swollen ankles','Fainting']}
+];
+function buildQuickChips(){
+  const wrap=document.getElementById('quickChipGroups');
+  if(!wrap)return;
+  wrap.innerHTML=QUICK_CHIPS.map(g=>`<div style="margin-bottom:7px"><span style="font-size:10.5px;font-weight:700;color:var(--text2);margin-right:5px">${escHtml(g.sys)}</span>${g.syms.map(s=>`<button class="qchip" id="qc-${s.replace(/\s+/g,'-')}" onclick="qchipToggle(this,'${escHtml(s)}')" style="margin:2px 3px 2px 0;padding:4px 10px;background:var(--surface2);border:1.5px solid var(--border);border-radius:20px;font-size:11.5px;cursor:pointer;color:var(--text1);transition:all .15s">${escHtml(s)}</button>`).join('')}</div>`).join('');
+}
+function qchipToggle(btn,sym){
+  if(selectedSymptoms.has(sym)){
+    selectedSymptoms.delete(sym);
+    btn.style.background='var(--surface2)';btn.style.borderColor='var(--border)';btn.style.color='var(--text1)';
+  }else{
+    selectedSymptoms.add(sym);
+    btn.style.background='var(--primary)';btn.style.borderColor='var(--primary)';btn.style.color='#000';
+  }
+  // also check the matching checkbox in symPanels if it exists
+  document.querySelectorAll('#symPanels input[type=checkbox]').forEach(cb=>{
+    if(cb.value.toLowerCase()===sym.toLowerCase()){cb.checked=selectedSymptoms.has(sym);}
+  });
+  const cnt=document.getElementById('symCount');
+  if(cnt)cnt.textContent=selectedSymptoms.size?`${selectedSymptoms.size} selected`:'';
+}
+function syncQuickChipStates(){
+  document.querySelectorAll('.qchip').forEach(btn=>{
+    // extract sym from onclick attr
+    const m=btn.getAttribute('onclick')?.match(/qchipToggle\(this,'([^']+)'\)/);
+    if(!m)return;
+    const sym=m[1];
+    const sel=selectedSymptoms.has(sym);
+    btn.style.background=sel?'var(--primary)':'var(--surface2)';
+    btn.style.borderColor=sel?'var(--primary)':'var(--border)';
+    btn.style.color=sel?'#000':'var(--text1)';
+  });
+}
+
+// ===== ANIMATED RESULT CARDS =====
+function animateResultCards(){
+  // stagger-animate each .cond-item
+  document.querySelectorAll('.cond-item').forEach((el,i)=>{
+    el.style.opacity='0';el.style.transform='translateY(12px)';el.style.transition='opacity .3s ease, transform .3s ease';
+    setTimeout(()=>{el.style.opacity='1';el.style.transform='translateY(0)';},80+i*90);
+  });
+  // animate confidence bars
+  document.querySelectorAll('.conf-fill').forEach((bar,i)=>{
+    const target=bar.style.width;bar.style.width='0%';
+    setTimeout(()=>{bar.style.transition='width .7s cubic-bezier(.4,0,.2,1)';bar.style.width=target;},200+i*110);
+  });
+}
+
 function saveHistory(r,age,sex){
   const symsText=[...selectedSymptoms].slice(0,5).join(', ');
   history.unshift({time:new Date().toLocaleString(lang==='fi'?'fi-FI':'en-GB'),severity:r.severity,severityLabel:{low:tl('Mild','Lievä'),medium:tl('Moderate','Kohtalainen'),high:tl('Serious','Vakava'),emergency:'Emergency'}[r.severity],symptoms:symsText,aiMode:r.aiMode||false,age,sex,result:r});
@@ -3983,6 +4093,9 @@ function updateLiveDials(vals){
   // live-refresh vitals gauge if vitals tab is active
   const vitPanel=document.getElementById('tab-vitals');
   if(vitPanel&&vitPanel.classList.contains('active'))vgRefresh();
+  // live-refresh checker hero strip if checker tab is active
+  const chkPanel=document.getElementById('tab-checker');
+  if(chkPanel&&chkPanel.classList.contains('active'))chkRefreshHeroStrip();
 }
 
 // --- Vitals Gauge Rings ---
@@ -4537,6 +4650,8 @@ function runEvaluation(){
 initDark();
 if(lang==='fi'){document.getElementById('langBtn').textContent='🇬🇧 English';applyLang();}
 buildBodyParts();buildSymPanels();renderHistory();renderAidGrid();renderTips();renderReminders();
+// Init checker enhancements (tab may not be active yet, so just pre-render chips + hero)
+setTimeout(()=>{chkRefreshHeroStrip();buildQuickChips();},200);
 document.getElementById('histCard').style.display='block';
 // Check reminders every minute for browser notifications
 setInterval(()=>{
@@ -4692,6 +4807,16 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 .aic-send{width:34px;height:34px;border-radius:10px;background:var(--primary);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;}
 .aic-send:hover{background:var(--violet);}
 @media(max-width:480px){#aiChatFab{bottom:16px;right:16px;width:46px;height:46px;}#aiChatPanel{bottom:76px;right:8px;}}
+/* Quick symptom chips */
+.qchip:hover{opacity:.85;transform:scale(1.03);}
+.qchip:active{transform:scale(.97);}
+/* Checker hero strip mobile */
+@media(max-width:600px){#chkHeroStrip{flex-direction:column;gap:8px;}#chkFillBtn{width:100%;text-align:center;}}
+/* Result card animation prep */
+.cond-item{transition:opacity .3s ease,transform .3s ease;}
+/* Severity banner pulse for emergency */
+.sev-banner.emergency{animation:sevPulse 1.8s ease infinite;}
+@keyframes sevPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.0)}50%{box-shadow:0 0 0 6px rgba(239,68,68,.18)}}
 </style>
 </body>
 </html>
