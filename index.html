@@ -216,8 +216,10 @@ header::after{
   top:0;left:0;right:0;bottom:0;
   width:100%;height:100%;
   pointer-events:none;
-  opacity:0.35;
+  opacity:0.45;
   z-index:0;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.9) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,0.9) 78%,rgba(0,0,0,0.9) 100%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.9) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,0.9) 78%,rgba(0,0,0,0.9) 100%);
 }
 .ecg-path{
   fill:none;
@@ -566,6 +568,7 @@ html{scroll-behavior:smooth}
 /* BODY PARTS */
 .body-parts{display:flex;flex-wrap:wrap;gap:6px}
 .bp{
+  display:inline-flex;align-items:center;gap:5px;
   padding:5px 12px;
   border:1px solid var(--glass-border);
   border-radius:20px;
@@ -577,6 +580,7 @@ html{scroll-behavior:smooth}
   transition:border-color .12s,color .12s,background .12s;
   font-weight:500;
 }
+.bp svg{flex-shrink:0;opacity:0.75}
 .bp:hover{border-color:rgba(0,229,255,0.4);color:var(--primary);background:rgba(0,229,255,0.07)}
 .bp.sel{background:rgba(0,229,255,0.12);color:#00e5ff;border-color:rgba(0,229,255,0.4);font-weight:600}
 
@@ -1919,25 +1923,25 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 // DATA — 30 CONDITIONS
 // =====================================================
 const SYMPTOMS_BY_AREA={
-  head:{label:'🧠 Head',fi:'🧠 Pää',symptoms:['Headache','Migraine','Throbbing head pain','Pressure in head','Dizziness','Lightheadedness','Fainting','Memory problems','Confusion','Difficulty concentrating']},
-  eyes:{label:'👁️ Eyes',fi:'👁️ Silmät',symptoms:['Blurry vision','Red eyes','Eye pain','Itchy eyes','Watery eyes','Sensitivity to light','Double vision','Eye discharge','Swollen eyelids','Vision loss','Yellow eyes']},
-  nose:{label:'👃 Nose',fi:'👃 Nenä',symptoms:['Runny nose','Stuffy nose','Sneezing','Nosebleed','Loss of smell','Sinus pressure','Post-nasal drip','Facial pain']},
-  throat:{label:'🗣️ Throat',fi:'🗣️ Kurkku',symptoms:['Sore throat','Difficulty swallowing','Hoarse voice','Mouth sores','Swollen tonsils','Dry mouth','Swollen glands in neck','Loss of taste','Throat tightness']},
-  ears:{label:'👂 Ears',fi:'👂 Korvat',symptoms:['Ear pain','Ringing in ears','Hearing loss','Ear discharge','Feeling of fullness in ear','Itchy ears','Ear pressure']},
-  neck:{label:'🦒 Neck',fi:'🦒 Niska',symptoms:['Neck pain','Stiff neck','Neck swelling','Pain radiating to shoulder','Neck stiffness with fever']},
-  chest:{label:'💪 Chest',fi:'💪 Rinta',symptoms:['Chest pain','Chest tightness','Sharp chest pain','Pressure in chest','Pain spreading to arm/jaw']},
-  heart:{label:'❤️ Heart',fi:'❤️ Sydän',symptoms:['Palpitations','Fast heartbeat','Irregular heartbeat','Slow heartbeat','Swollen ankles','Fatigue with exertion','Racing heart at rest']},
-  lungs:{label:'🫁 Lungs',fi:'🫁 Keuhkot',symptoms:['Cough','Dry cough','Productive cough','Coughing blood','Shortness of breath','Wheezing','Difficulty breathing','Breathing at rest is hard','Chest rattling']},
-  stomach:{label:'🫃 Stomach',fi:'🫃 Vatsa',symptoms:['Stomach pain','Nausea','Vomiting','Bloating','Heartburn','Acid reflux','Loss of appetite','Stomach cramps','Upper abdominal pain','Belching']},
-  digestive:{label:'🌀 Digestive',fi:'🌀 Ruoansulatus',symptoms:['Diarrhea','Constipation','Blood in stool','Black/tarry stool','Excessive gas','Mucus in stool','Change in bowel habits','Painful bowel movements']},
-  urinary:{label:'💧 Urinary',fi:'💧 Virtsatie',symptoms:['Painful urination','Frequent urination','Blood in urine','Cloudy urine','Urgency to urinate','Inability to urinate','Lower back/side pain with urination','Leaking urine']},
-  skin:{label:'🩹 Skin',fi:'🩹 Iho',symptoms:['Rash','Itching','Hives','Skin redness','Blisters','Peeling skin','Yellowing of skin','Bruising easily','Wound not healing','Acne','Dry skin','Skin thickening']},
-  back:{label:'🔙 Back',fi:'🔙 Selkä',symptoms:['Lower back pain','Upper back pain','Back stiffness','Pain radiating down leg','Back pain with movement','Back pain at rest','Sciatica']},
-  joints:{label:'🦴 Joints',fi:'🦴 Nivelet',symptoms:['Joint pain','Swollen joints','Stiff joints (morning)','Muscle pain','Muscle weakness','Muscle cramps','Joint redness/warmth','Limited range of motion']},
-  legs:{label:'🦵 Legs',fi:'🦵 Jalat',symptoms:['Leg pain','Swollen legs','Swollen feet','Leg cramps','Numbness in legs','Tingling in feet','Difficulty walking','Cold feet','Leg heaviness']},
-  arms:{label:'💪 Arms',fi:'💪 Käsivarret',symptoms:['Arm pain','Hand pain','Numbness in hands','Tingling in fingers','Weakness in hands','Swollen hands','Cold hands','Hand tremor']},
-  mental:{label:'🧘 Mental',fi:'🧘 Mielenterveys',symptoms:['Anxiety','Panic attacks','Low mood','Feeling hopeless','Irritability','Sleep problems','Insomnia','Racing thoughts','Social withdrawal','Lack of motivation','Mood swings']},
-  general:{label:'🌡️ General',fi:'🌡️ Yleinen',symptoms:['Fever','Chills','Night sweats','Fatigue','Extreme tiredness','Weight loss (unexplained)','Weight gain (unexplained)','Swollen lymph nodes','General weakness','Not feeling well','Loss of appetite','Dehydration','Excessive thirst']}
+  head:{label:'Head',fi:'Pää',symptoms:['Headache','Migraine','Throbbing head pain','Pressure in head','Dizziness','Lightheadedness','Fainting','Memory problems','Confusion','Difficulty concentrating']},
+  eyes:{label:'Eyes',fi:'Silmät',symptoms:['Blurry vision','Red eyes','Eye pain','Itchy eyes','Watery eyes','Sensitivity to light','Double vision','Eye discharge','Swollen eyelids','Vision loss','Yellow eyes']},
+  nose:{label:'Nose',fi:'Nenä',symptoms:['Runny nose','Stuffy nose','Sneezing','Nosebleed','Loss of smell','Sinus pressure','Post-nasal drip','Facial pain']},
+  throat:{label:'Throat',fi:'Kurkku',symptoms:['Sore throat','Difficulty swallowing','Hoarse voice','Mouth sores','Swollen tonsils','Dry mouth','Swollen glands in neck','Loss of taste','Throat tightness']},
+  ears:{label:'Ears',fi:'Korvat',symptoms:['Ear pain','Ringing in ears','Hearing loss','Ear discharge','Feeling of fullness in ear','Itchy ears','Ear pressure']},
+  neck:{label:'Neck',fi:'Niska',symptoms:['Neck pain','Stiff neck','Neck swelling','Pain radiating to shoulder','Neck stiffness with fever']},
+  chest:{label:'Chest',fi:'Rinta',symptoms:['Chest pain','Chest tightness','Sharp chest pain','Pressure in chest','Pain spreading to arm/jaw']},
+  heart:{label:'Heart',fi:'Sydän',symptoms:['Palpitations','Fast heartbeat','Irregular heartbeat','Slow heartbeat','Swollen ankles','Fatigue with exertion','Racing heart at rest']},
+  lungs:{label:'Lungs',fi:'Keuhkot',symptoms:['Cough','Dry cough','Productive cough','Coughing blood','Shortness of breath','Wheezing','Difficulty breathing','Breathing at rest is hard','Chest rattling']},
+  stomach:{label:'Stomach',fi:'Vatsa',symptoms:['Stomach pain','Nausea','Vomiting','Bloating','Heartburn','Acid reflux','Loss of appetite','Stomach cramps','Upper abdominal pain','Belching']},
+  digestive:{label:'Digestive',fi:'Ruoansulatus',symptoms:['Diarrhea','Constipation','Blood in stool','Black/tarry stool','Excessive gas','Mucus in stool','Change in bowel habits','Painful bowel movements']},
+  urinary:{label:'Urinary',fi:'Virtsatie',symptoms:['Painful urination','Frequent urination','Blood in urine','Cloudy urine','Urgency to urinate','Inability to urinate','Lower back/side pain with urination','Leaking urine']},
+  skin:{label:'Skin',fi:'Iho',symptoms:['Rash','Itching','Hives','Skin redness','Blisters','Peeling skin','Yellowing of skin','Bruising easily','Wound not healing','Acne','Dry skin','Skin thickening']},
+  back:{label:'Back',fi:'Selkä',symptoms:['Lower back pain','Upper back pain','Back stiffness','Pain radiating down leg','Back pain with movement','Back pain at rest','Sciatica']},
+  joints:{label:'Joints',fi:'Nivelet',symptoms:['Joint pain','Swollen joints','Stiff joints (morning)','Muscle pain','Muscle weakness','Muscle cramps','Joint redness/warmth','Limited range of motion']},
+  legs:{label:'Legs',fi:'Jalat',symptoms:['Leg pain','Swollen legs','Swollen feet','Leg cramps','Numbness in legs','Tingling in feet','Difficulty walking','Cold feet','Leg heaviness']},
+  arms:{label:'Arms',fi:'Käsivarret',symptoms:['Arm pain','Hand pain','Numbness in hands','Tingling in fingers','Weakness in hands','Swollen hands','Cold hands','Hand tremor']},
+  mental:{label:'Mental',fi:'Mielenterveys',symptoms:['Anxiety','Panic attacks','Low mood','Feeling hopeless','Irritability','Sleep problems','Insomnia','Racing thoughts','Social withdrawal','Lack of motivation','Mood swings']},
+  general:{label:'General',fi:'Yleinen',symptoms:['Fever','Chills','Night sweats','Fatigue','Extreme tiredness','Weight loss (unexplained)','Weight gain (unexplained)','Swollen lymph nodes','General weakness','Not feeling well','Loss of appetite','Dehydration','Excessive thirst']}
 };
 
 const CONDITIONS=[
@@ -2195,11 +2199,11 @@ function calcBMI(){
   if(!h||!w||h<50||h>250||w<10||w>500){document.getElementById('bmiResult').style.display='none';return;}
   const bmi=w/((h/100)**2),bmiR=Math.round(bmi*10)/10;
   let cat,color,bg,advice;
-  if(bmi<18.5){cat=tl('Underweight','Alipainoinen');color='#3b82f6';bg='#eff6ff';advice=tl('Being underweight can affect energy, immunity, and bone health. Consider speaking with a doctor or nutritionist about healthy weight gain.','Alipainoisuus voi vaikuttaa energiaan, immuniteettiin ja luustoon. Harkitse lääkärin tai ravitsemusterapeutin konsultointia.');}
-  else if(bmi<25){cat=tl('Normal Weight','Normaali paino');color='#22c55e';bg='#f0fdf4';advice=tl('Your BMI is within the healthy range. Maintain it with a balanced diet, regular exercise (150+ min/week), and good sleep habits.','BMI-arvosi on terveellisellä alueella. Ylläpidä sitä tasapainoisella ruokavaliolla, säännöllisellä liikunnalla ja hyvällä unella.');}
-  else if(bmi<30){cat=tl('Overweight','Ylipainoinen');color='#f59e0b';bg='#fffbeb';advice=tl('Being overweight increases risk of diabetes, hypertension, and heart disease. Even 5–10% weight loss significantly improves health.','Ylipaino lisää diabeteksen, verenpainetaudin ja sydänsairauksien riskiä. Jo 5–10 % laihtuminen parantaa terveyttä merkittävästi.');}
-  else if(bmi<35){cat=tl('Obese (Class I)','Lihava (Luokka I)');color='#ef4444';bg='#fef2f2';advice=tl('Increased risk of serious health conditions. Consider speaking with your doctor about a structured weight management program.','Lisääntynyt riski vakaviin terveysongelmiin. Harkitse lääkärin konsultointia painonhallintaohjelmasta.');}
-  else{cat=tl('Obese (Class II–III)','Lihava (Luokka II–III)');color='#9333ea';bg='#fdf4ff';advice=tl('Severe obesity significantly increases health risks. Please speak with your doctor for a personalised management plan.','Vaikea lihavuus lisää terveysriskejä merkittävästi. Puhu lääkärille yksilöllisestä hoitosuunnitelmasta.');}
+  if(bmi<18.5){cat=tl('Underweight','Alipainoinen');color='#3b82f6';bg='rgba(59,130,246,0.1)';advice=tl('Being underweight can affect energy, immunity, and bone health. Consider speaking with a doctor or nutritionist about healthy weight gain.','Alipainoisuus voi vaikuttaa energiaan, immuniteettiin ja luustoon. Harkitse lääkärin tai ravitsemusterapeutin konsultointia.');}
+  else if(bmi<25){cat=tl('Normal Weight','Normaali paino');color='#22c55e';bg='rgba(34,197,94,0.1)';advice=tl('Your BMI is within the healthy range. Maintain it with a balanced diet, regular exercise (150+ min/week), and good sleep habits.','BMI-arvosi on terveellisellä alueella. Ylläpidä sitä tasapainoisella ruokavaliolla, säännöllisellä liikunnalla ja hyvällä unella.');}
+  else if(bmi<30){cat=tl('Overweight','Ylipainoinen');color='#f59e0b';bg='rgba(245,158,11,0.1)';advice=tl('Being overweight increases risk of diabetes, hypertension, and heart disease. Even 5–10% weight loss significantly improves health.','Ylipaino lisää diabeteksen, verenpainetaudin ja sydänsairauksien riskiä. Jo 5–10 % laihtuminen parantaa terveyttä merkittävästi.');}
+  else if(bmi<35){cat=tl('Obese (Class I)','Lihava (Luokka I)');color='#ef4444';bg='rgba(239,68,68,0.1)';advice=tl('Increased risk of serious health conditions. Consider speaking with your doctor about a structured weight management program.','Lisääntynyt riski vakaviin terveysongelmiin. Harkitse lääkärin konsultointia painonhallintaohjelmasta.');}
+  else{cat=tl('Obese (Class II–III)','Lihava (Luokka II–III)');color='#9333ea';bg='rgba(147,51,234,0.1)';advice=tl('Severe obesity significantly increases health risks. Please speak with your doctor for a personalised management plan.','Vaikea lihavuus lisää terveysriskejä merkittävästi. Puhu lääkärille yksilöllisestä hoitosuunnitelmasta.');}
   const hCm=hUnit==='ft'?parseFloat(document.getElementById('bmiH').value)*30.48+(parseFloat(document.getElementById('bmiHIn').value)||0)*2.54:h;
   const idealLow=Math.round(18.5*(hCm/100)**2),idealHigh=Math.round(24.9*(hCm/100)**2);
   document.getElementById('bmiResult').style.display='block';
@@ -2381,8 +2385,8 @@ function updateSymCount(){
 // CHECKER ENGINE
 function buildBodyParts(){
   const container=document.getElementById('bodyParts');if(!container)return;
-  const areas=[['head','🧠'],['eyes','👁️'],['nose','👃'],['throat','🗣️'],['ears','👂'],['neck','🦒'],['chest','💪'],['heart','❤️'],['lungs','🫁'],['stomach','🫃'],['digestive','🌀'],['urinary','💧'],['skin','🩹'],['back','🔙'],['joints','🦴'],['legs','🦵'],['arms','💪'],['mental','🧘'],['general','🌡️']];
-  container.innerHTML=areas.map(([area,icon])=>{const data=SYMPTOMS_BY_AREA[area];const label=lang==='fi'&&data.fi?data.fi:data.label;return`<div class="bp${selectedAreas.has(area)?' sel':''}" onclick="toggleArea(this,'${area}')" data-area="${area}" tabindex="0" role="checkbox" aria-checked="${selectedAreas.has(area)}" onkeydown="if(event.key==='Enter'||event.key===' ')toggleArea(this,'${area}')">${label}</div>`;}).join('');
+  const areas=[['head','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M9 21h6M12 14v7"/></svg>'],['eyes','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'],['nose','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v13M8 19a4 4 0 0 0 8 0"/><path d="M9 16c-1.5 0-3 1-3 3M15 16c1.5 0 3 1 3 3"/></svg>'],['throat','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h8M7 10h10M9 14h6M10 18h4"/></svg>'],['ears','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 4-3 5-3 9"/><path d="M10 17a2 2 0 0 0 4 0"/></svg>'],['neck','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6v8H9z"/><path d="M8 11c0 3 1 6 4 8s4 5 4 5M16 11c0 3-1 6-4 8"/></svg>'],['chest','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M12 6v12"/></svg>'],['heart','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'],['lungs','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M6 10c-2 1-4 3-4 7a3 3 0 0 0 6 0v-4M18 10c2 1 4 3 4 7a3 3 0 0 0-6 0v-4"/></svg>'],['stomach','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6c0 0-4 2-4 7s3 8 8 8 8-3 8-8-4-7-4-7"/><path d="M8 6h8"/></svg>'],['digestive','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 0 5 2 5 5s-2 4-2 7-1 6-5 6-5-3-5-6 2-4 2-7 2-5 5-5z"/></svg>'],['urinary','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="9" rx="5" ry="6"/><path d="M12 15v6M9 21h6"/></svg>'],['skin','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 7c0 5-4 10-8 15C8 17 4 12 4 7a8 8 0 0 1 16 0z"/></svg>'],['back','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4M4 10h4M16 10h4M4 14h4M16 14h4"/></svg>'],['joints','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v7M12 15v7M2 12h7M15 12h7"/></svg>'],['legs','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10l-2 8M16 3v10l2 8M8 10h8"/></svg>'],['arms','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8c0 0 2-2 7-2s7 2 7 2v2c0 0-2 2-7 2s-7-2-7-2V8z"/><path d="M5 10l-2 8M19 10l2 8"/></svg>'],['mental','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'],['general','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7h6V5a3 3 0 0 0-3-3z"/><path d="M9 12v4a3 3 0 0 0 6 0v-4"/></svg>']];
+  container.innerHTML=areas.map(([area,icon])=>{const data=SYMPTOMS_BY_AREA[area];const rawLabel=lang==='fi'&&data.fi?data.fi:data.label;const label=rawLabel.replace(/^[\u{1F300}-\u{1FFFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}️\s]+/u,'').trim();return`<div class="bp${selectedAreas.has(area)?' sel':''}" onclick="toggleArea(this,'${area}')" data-area="${area}" tabindex="0" role="checkbox" aria-checked="${selectedAreas.has(area)}" onkeydown="if(event.key==='Enter'||event.key===' ')toggleArea(this,'${area}')">${icon} ${label}</div>`;}).join('');
 }
 function toggleArea(el,area){
   el.classList.toggle('sel');el.setAttribute('aria-checked',el.classList.contains('sel'));
