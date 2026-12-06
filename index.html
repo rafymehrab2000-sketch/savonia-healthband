@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Health Symptom Checker</title>
+<title>AI HealthBand — Intelligent Health Monitoring</title>
 <meta name="description" content="Free offline AI health symptom checker with 30+ conditions, drug interactions, vital signs, BMI, first aid, IoT device simulator, and optional Gemini AI enhancement.">
-<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22AI+Health+Symptom+Checker%22%2C%22short_name%22%3A%22HealthCheck%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f0f4f8%22%2C%22theme_color%22%3A%22%231a56db%22%2C%22description%22%3A%22IoT+Health+Monitoring+%26+Symptom+Checker%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg+xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'+viewBox%3D'0+0+100+100'%253E%253Ctext+y%3D'.9em'+font-size%3D'90'%253E%25F0%259F%25A9%25BA%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22AI+HealthBand%22%2C%22short_name%22%3A%22HealthBand%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070c1b%22%2C%22theme_color%22%3A%22%2300e5ff%22%2C%22description%22%3A%22Intelligent+Health+Monitoring+%26+AI+Assistance+%C2%B7+IoT+%C2%B7+ESP32-S3+%C2%B7+MQTT%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg+xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'+viewBox%3D'0+0+100+100'%253E%253Ctext+y%3D'.9em'+font-size%3D'90'%253E%25E2%258C%259A%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="HealthCheck">
+<meta name="apple-mobile-web-app-title" content="AI HealthBand">
 <!-- mqtt.js for real MQTT over WebSocket (HiveMQ public broker) -->
 <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js" defer></script>
 <!-- Chart.js for live graphs -->
@@ -1732,6 +1732,28 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .ov-pillar-icon.yellow{background:rgba(251,191,36,0.1)}
 .ov-pillar strong{font-size:11px;font-weight:700;color:var(--text)}
 .ov-pillar span{font-size:10px;color:var(--text2);line-height:1.3}
+/* Dashboard grid responsive */
+@media(max-width:600px){
+  .ov-vitals{grid-template-columns:1fr 1fr!important;}
+  .ov-middle{grid-template-columns:1fr!important;}
+  .ov-bottom{grid-template-columns:1fr!important;}
+  .ov-pillars-grid{grid-template-columns:1fr!important;}
+  .vg-gauges{gap:8px}
+}
+/* Smooth tab transitions */
+.tab-panel{opacity:0;transform:translateY(6px);transition:opacity .22s ease,transform .22s ease;pointer-events:none;}
+.tab-panel.active{opacity:1;transform:translateY(0);pointer-events:auto;}
+/* Vitals Gauge Rings */
+.vg-card{padding:16px 20px}
+.vg-gauges{display:flex;gap:16px;justify-content:space-around;flex-wrap:wrap;padding:4px 0}
+.vg-gauge{position:relative;width:88px;display:flex;flex-direction:column;align-items:center;gap:0}
+.vg-svg{width:88px;height:88px;display:block;}
+.vg-track{fill:none;stroke:var(--border);stroke-width:6;stroke-linecap:round;}
+.vg-arc{fill:none;stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .6s ease,stroke .4s;}
+.vg-label-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;}
+.vg-val{font-size:16px;font-weight:800;color:var(--text);line-height:1.1}
+.vg-unit{font-size:9px;color:var(--text2);font-weight:600}
+.vg-name{font-size:9.5px;color:var(--text2);margin-top:6px;text-align:center}
 /* New dashboard classes */
 .ov-greet-title{font-size:17px;font-weight:800;color:var(--text);margin:0 0 2px}
 .ov-greet-sub{font-size:11.5px;color:var(--text2)}
@@ -2090,6 +2112,53 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 
 <!-- ===== VITALS TAB ===== -->
 <div class="tab-panel" id="tab-vitals" role="tabpanel">
+
+  <!-- IoT Live Gauge Row -->
+  <div class="card vg-card" id="vitalsGaugeCard">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <div>
+        <div style="font-weight:800;font-size:14px">📡 <span class="tl" data-en="IoT Live Snapshot" data-fi="IoT Live-kuva">IoT Live Snapshot</span></div>
+        <div style="font-size:11px;color:var(--text2)" id="vgSyncTime">—</div>
+      </div>
+      <button onclick="vgAutofill()" style="padding:5px 13px;background:var(--primary-light);border:1px solid var(--primary);color:var(--primary);border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">↓ <span class="tl" data-en="Fill inputs from device" data-fi="Täytä laitteelta">Fill inputs from device</span></button>
+    </div>
+    <div class="vg-gauges">
+      <div class="vg-gauge" id="vgHR">
+        <svg viewBox="0 0 80 80" class="vg-svg" aria-hidden="true">
+          <circle class="vg-track" cx="40" cy="40" r="30"/>
+          <circle class="vg-arc" id="vgArcHR" cx="40" cy="40" r="30" stroke="#ff4d6d"/>
+        </svg>
+        <div class="vg-label-wrap">
+          <div class="vg-val" id="vgValHR">—</div>
+          <div class="vg-unit">bpm</div>
+          <div class="vg-name">❤️ HR</div>
+        </div>
+      </div>
+      <div class="vg-gauge" id="vgSpO2">
+        <svg viewBox="0 0 80 80" class="vg-svg" aria-hidden="true">
+          <circle class="vg-track" cx="40" cy="40" r="30"/>
+          <circle class="vg-arc" id="vgArcSpO2" cx="40" cy="40" r="30" stroke="#00cfff"/>
+        </svg>
+        <div class="vg-label-wrap">
+          <div class="vg-val" id="vgValSpO2">—</div>
+          <div class="vg-unit">%</div>
+          <div class="vg-name">🫁 SpO₂</div>
+        </div>
+      </div>
+      <div class="vg-gauge" id="vgTemp">
+        <svg viewBox="0 0 80 80" class="vg-svg" aria-hidden="true">
+          <circle class="vg-track" cx="40" cy="40" r="30"/>
+          <circle class="vg-arc" id="vgArcTemp" cx="40" cy="40" r="30" stroke="#fbbf24"/>
+        </svg>
+        <div class="vg-label-wrap">
+          <div class="vg-val" id="vgValTemp">—</div>
+          <div class="vg-unit">°C</div>
+          <div class="vg-name">🌡️ Temp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <h2>🌡️ <span class="tl" data-en="Vital Signs Monitor" data-fi="Vitaalitoimintojen monitori">Vital Signs Monitor</span></h2>
     <p id="pedNote" class="ped-note">👶 <span class="tl" data-en="Paediatric mode — normal ranges adjusted for children" data-fi="Lastentila — viitearvot säädetty lapsille">Paediatric mode — normal ranges adjusted for children</span></p>
@@ -2391,6 +2460,18 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
         <div class="vl-status" id="lvAcc-s"></div>
       </div>
     </div>
+    <!-- Live trend mini-chart inside device band -->
+    <div id="deviceTrendWrap" style="margin:12px 0 4px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.75)">📈 Live Trend</span>
+        <div style="display:flex;gap:4px">
+          <button class="dv-ctab active" id="dvTab-hr" onclick="dvSwitchChart('hr',this)" style="padding:2px 9px;border-radius:5px;border:none;font-size:10.5px;font-weight:600;cursor:pointer;background:rgba(0,229,176,0.2);color:#00e5b0">HR</button>
+          <button class="dv-ctab" id="dvTab-spo2" onclick="dvSwitchChart('spo2',this)" style="padding:2px 9px;border-radius:5px;border:none;font-size:10.5px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)">SpO₂</button>
+          <button class="dv-ctab" id="dvTab-temp" onclick="dvSwitchChart('temp',this)" style="padding:2px 9px;border-radius:5px;border:none;font-size:10.5px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)">Temp</button>
+        </div>
+      </div>
+      <div style="position:relative;height:90px"><canvas id="deviceTrendChart"></canvas></div>
+    </div>
     <div class="dev-actions">
       <button class="dev-action-btn btn-start-sim" id="btnStartSim" onclick="startSimulator()">▶ Start Device</button>
       <button class="dev-action-btn btn-stop-sim" id="btnStopSim" onclick="stopSimulator()" style="display:none">⏹ Stop Device</button>
@@ -2640,7 +2721,7 @@ const curTab=document.querySelector('.tab-panel.active');if(curTab){const tid=cu
 function applyLang(){
   document.querySelectorAll('.tl').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)el.textContent=t;});
   if(lang==='fi'){document.documentElement.lang='fi';document.getElementById('app-title').textContent='AI Terveysoireiden Tarkistin';document.getElementById('app-subtitle').textContent='Älykäs lääketieteellinen arviointi · 30+ tilaa · 200+ oiretta';}
-  else{document.documentElement.lang='en';document.getElementById('app-title').textContent='AI Health Symptom Checker';document.getElementById('app-subtitle').textContent='Smart medical assessment · 30+ conditions · 200+ symptoms · Offline + AI';}
+  else{document.documentElement.lang='en';document.getElementById('app-title').textContent='AI HealthBand';document.getElementById('app-subtitle').textContent='Intelligent Health Monitoring &amp; AI Assistance · IoT · ESP32-S3 · MQTT';}
   buildBodyParts();buildSymPanels();
 }
 function tl(enText,fiText){return lang==='fi'?fiText:enText;}
@@ -2682,6 +2763,8 @@ function switchTab(tab){
   if(tab==='tips')renderTips();
   if(tab==='reminders')renderReminders();
   if(tab==='firstaid')renderAidGrid();
+  if(tab==='device')setTimeout(()=>{if(typeof dvInitChart==='function')dvInitChart(dvChartMetric||'hr');},60);
+  if(tab==='vitals')setTimeout(vgRefresh,60);
   // Update sidebar active
   document.querySelectorAll('.snav-item').forEach(b=>b.classList.remove('active'));
   const snavBtn=document.getElementById('snav-'+tab);
@@ -3813,6 +3896,10 @@ function gdprShowStorage(){
 // IoT DEVICE SIMULATOR
 // =========================================================
 let simInterval=null,simRunning=false,simJitter={};
+// Global vitals state — written by updateLiveDials, read by dashboard
+let lastHR=0,lastSpO2=0,lastTemp=0,lastSBP=0,lastDBP=0,lastMsgTime='';
+const vitalsHistory=[];  // ring-buffer max 60 entries [{hr,spo2,temp,ts}]
+const VITALS_HISTORY_MAX=60;
 const DEVICE_ID='SIM001';
 
 // Vitals reference ranges for colour coding
@@ -3874,6 +3961,122 @@ function updateLiveDials(vals){
   setBox('vlSpO2','lvSpO2','lvSpO2-s','spo2',spo2,'%');
   setBox('vlTemp','lvTemp','lvTemp-s','temp',temp,'°C');
   setBox('vlAcc','lvAcc','lvAcc-s','acc',acc,'m/s²');
+  // --- Update globals for dashboard ---
+  if(hr>0)lastHR=hr;
+  if(spo2>0)lastSpO2=spo2;
+  if(temp>0)lastTemp=temp;
+  lastMsgTime=new Date().toLocaleTimeString('en-GB',{hour12:false});
+  // push to ring-buffer
+  vitalsHistory.push({hr,spo2,temp,acc,ts:Date.now()});
+  if(vitalsHistory.length>VITALS_HISTORY_MAX)vitalsHistory.shift();
+  // live-refresh dashboard chart if dashboard tab is active
+  const dashPanel=document.getElementById('tab-dashboard');
+  if(dashPanel&&dashPanel.classList.contains('active')){
+    if(typeof ovInitChart==='function')ovInitChart(ovChartMetric||'hr');
+    _dashPatchVitalCards();
+  }
+  // live-refresh device tab mini-chart if device tab is active
+  const devPanel=document.getElementById('tab-device');
+  if(devPanel&&devPanel.classList.contains('active')){
+    if(typeof dvInitChart==='function')dvInitChart(dvChartMetric||'hr');
+  }
+  // live-refresh vitals gauge if vitals tab is active
+  const vitPanel=document.getElementById('tab-vitals');
+  if(vitPanel&&vitPanel.classList.contains('active'))vgRefresh();
+}
+
+// --- Vitals Gauge Rings ---
+function vgSetArc(arcId,pct,color){
+  const el=document.getElementById(arcId);if(!el)return;
+  const r=30,circ=2*Math.PI*r;
+  const fill=Math.max(0,Math.min(1,pct));
+  el.style.strokeDasharray=circ;
+  el.style.strokeDashoffset=circ*(1-fill);
+  if(color)el.style.stroke=color;
+}
+function vgRefresh(){
+  // HR: 0-200bpm → 0-1
+  const hrPct=lastHR>0?Math.min(1,lastHR/200):0;
+  const hrColor=lastHR<=0?'var(--border)':lastHR>100||lastHR<60?'#fbbf24':'#ff4d6d';
+  document.getElementById('vgValHR').textContent=lastHR>0?lastHR:'—';
+  vgSetArc('vgArcHR',hrPct,hrColor);
+  // SpO2: 50-100% → 0-1
+  const spoPct=lastSpO2>0?Math.min(1,(lastSpO2-50)/50):0;
+  const spoColor=lastSpO2<=0?'var(--border)':lastSpO2<95?'#ff4d6d':lastSpO2<97?'#fbbf24':'#00cfff';
+  document.getElementById('vgValSpO2').textContent=lastSpO2>0?lastSpO2:'—';
+  vgSetArc('vgArcSpO2',spoPct,spoColor);
+  // Temp: 35-42°C → 0-1
+  const tPct=lastTemp>0?Math.min(1,(lastTemp-35)/7):0;
+  const tColor=lastTemp<=0?'var(--border)':lastTemp>=38.5?'#ff4d6d':lastTemp>=37.5?'#fbbf24':'#fbbf24';
+  document.getElementById('vgValTemp').textContent=lastTemp>0?lastTemp.toFixed(1):'—';
+  vgSetArc('vgArcTemp',tPct,tColor);
+  // sync time
+  const st=document.getElementById('vgSyncTime');
+  if(st)st.textContent=lastMsgTime?(tl('Last sync:','Viimeksi:')+' '+lastMsgTime):tl('No device connected','Ei laitetta yhdistetty');
+}
+function vgAutofill(){
+  if(lastHR>0){const el=document.getElementById('v2-hr');if(el){el.value=lastHR;el.dispatchEvent(new Event('input'));}}
+  if(lastSpO2>0){const el=document.getElementById('v2-spo2');if(el){el.value=lastSpO2;el.dispatchEvent(new Event('input'));}}
+  if(lastTemp>0){const el=document.getElementById('v2-temp');if(el){el.value=lastTemp.toFixed(1);el.dispatchEvent(new Event('input'));}}
+  if(lastSBP>0&&lastDBP>0){const el=document.getElementById('v2-bp');if(el){el.value=lastSBP+'/'+lastDBP;el.dispatchEvent(new Event('input'));}}
+}
+
+// --- Device tab live trend chart ---
+let dvChartInstance=null,dvChartMetric='hr';
+function dvSwitchChart(metric,btn){
+  dvChartMetric=metric;
+  document.querySelectorAll('.dv-ctab').forEach(b=>{
+    b.style.background='rgba(255,255,255,0.08)';b.style.color='rgba(255,255,255,0.5)';
+  });
+  if(btn){const c={hr:'rgba(0,229,176,0.2)',spo2:'rgba(0,207,255,0.2)',temp:'rgba(251,191,36,0.2)'};const t={hr:'#00e5b0',spo2:'#00cfff',temp:'#fbbf24'};btn.style.background=c[metric]||c.hr;btn.style.color=t[metric]||t.hr;}
+  dvInitChart(metric);
+}
+function dvInitChart(metric){
+  const canvas=document.getElementById('deviceTrendChart');
+  if(!canvas||typeof Chart==='undefined')return;
+  const src=vitalsHistory.slice(-30);
+  let data=[];
+  if(metric==='hr')data=src.map(v=>v.hr||null);
+  else if(metric==='spo2')data=src.map(v=>v.spo2||null);
+  else data=src.map(v=>v.temp||null);
+  const labels=src.map((_,i)=>i===src.length-1?'Now':'');
+  const colorMap={hr:'#00e5b0',spo2:'#00cfff',temp:'#fbbf24'};
+  const color=colorMap[metric]||'#00e5b0';
+  if(dvChartInstance){dvChartInstance.destroy();dvChartInstance=null;}
+  dvChartInstance=new Chart(canvas,{
+    type:'line',
+    data:{labels,datasets:[{data,borderColor:color,backgroundColor:color+'18',fill:true,tension:0.4,pointRadius:0,borderWidth:1.5}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:200},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:true,grid:{color:'rgba(255,255,255,0.05)'},ticks:{font:{size:8},color:'rgba(255,255,255,0.4)',maxTicksLimit:3,callback:v=>metric==='hr'?v+'b':metric==='spo2'?v+'%':v+'°'}}}}
+  });
+}
+
+function _dashPatchVitalCards(){
+  // Patch text in existing vcard elements without full re-render
+  function statusOf(key,val){
+    if(!val||val<=0)return'unavail';
+    if(key==='hr')return(val<60||val>100)?'warn':'normal';
+    if(key==='spo2')return val<95?'alert':val<97?'warn':'normal';
+    if(key==='temp')return val>=38.5?'alert':val>=37.5?'warn':'normal';
+    return'normal';
+  }
+  const statusLabel={normal:{en:'Normal',fi:'Normaali'},warn:{en:'Needs attention',fi:'Tarvitsee huomiota'},alert:{en:'Alert',fi:'Hälytys'},unavail:{en:'Unavailable',fi:'Ei saatavilla'}};
+  function sl(k){return (typeof lang!=='undefined'&&lang==='fi')?statusLabel[k].fi:statusLabel[k].en;}
+  const cards=document.querySelectorAll('#dashContent .vcard');
+  if(cards.length<4)return;
+  const data=[
+    {key:'hr',val:lastHR,fmt:v=>v,unit:'bpm'},
+    {key:'spo2',val:lastSpO2,fmt:v=>v,unit:'%'},
+    {key:'temp',val:lastTemp,fmt:v=>v>0?v.toFixed(1):0,unit:'°C'},
+    {key:'bp',val:lastSBP,fmt:v=>v>0?v+'/'+(lastDBP||80):0,unit:'mmHg'},
+  ];
+  data.forEach(({key,val,fmt,unit},i)=>{
+    const card=cards[i];if(!card)return;
+    const vEl=card.querySelector('.vcard-val');
+    const sEl=card.querySelector('.vcard-status');
+    const st=statusOf(key,val);
+    if(vEl)vEl.innerHTML=(val>0?escHtml(String(fmt(val))):'—')+`<span class="vcard-unit">${unit}</span>`;
+    if(sEl){sEl.textContent=sl(st);sEl.className='vcard-status '+st;}
+  });
 }
 
 function buildMqttPayload(vals){
@@ -4342,8 +4545,153 @@ setInterval(()=>{
     reminders.forEach(r=>{const[rh,rm]=r.time.split(':').map(Number);if(rh===h&&rm===m){new Notification(`💊 ${tl('Medication Reminder','Lääkemuistutus')}`,{body:`${tl('Time to take:','Aika ottaa:')} ${r.med}`,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🩺</text></svg>'});}});
   }
 },60000);
-// Keyboard shortcut: ESC closes modal
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReport();});
+// Keyboard shortcut: ESC closes modal / AI chat
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeReport();aiChatClose();}});
+
+// =====================================================
+// FLOATING AI ASSISTANT
+// =====================================================
+let aiChatOpen=false,aiChatHistory=[];
+
+function aiChatToggle(){aiChatOpen?aiChatClose():aiChatShow();}
+function aiChatShow(){
+  aiChatOpen=true;
+  const p=document.getElementById('aiChatPanel');
+  if(p){p.style.display='flex';requestAnimationFrame(()=>p.classList.add('open'));}
+  document.getElementById('aiChatFab').classList.add('active');
+  document.getElementById('aiChatInput').focus();
+}
+function aiChatClose(){
+  aiChatOpen=false;
+  const p=document.getElementById('aiChatPanel');
+  if(p){p.classList.remove('open');setTimeout(()=>{if(!aiChatOpen)p.style.display='none';},280);}
+  document.getElementById('aiChatFab').classList.remove('active');
+}
+function aiChatChip(msg){
+  document.getElementById('aiChatInput').value=msg;
+  aiChatSend();
+}
+async function aiChatSend(){
+  const input=document.getElementById('aiChatInput');
+  const msg=input.value.trim();if(!msg)return;
+  input.value='';
+  aiChatAppend('user',msg);
+  const thinking=aiChatAppend('ai',tl('Thinking…','Ajatellaan…'),true);
+  try{
+    // Build context from current vitals
+    const vitCtx=lastHR>0?`Current vitals: HR ${lastHR}bpm, SpO₂ ${lastSpO2}%, Temp ${lastTemp}°C.`:'No live vitals connected.';
+    const hCtx=history.length>0?`Recent symptom checks: ${history.slice(-3).map(h=>h.symptoms||'—').join('; ')}.`:'No symptom history.';
+    const sysPrompt=`You are an empathetic AI health assistant embedded in AI HealthBand, an IoT health monitoring app. Be concise (max 120 words), helpful, and always recommend consulting a doctor for serious concerns.\n${vitCtx}\n${hCtx}`;
+    const contents=[{role:'user',parts:[{text:sysPrompt+'\n\nUser: '+msg}]}];
+    const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${geminiApiKey}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents,generationConfig:{temperature:0.4,maxOutputTokens:200}})
+    });
+    if(!resp.ok){const e=await resp.json();throw new Error(e.error?.message||'API error');}
+    const data=await resp.json();
+    const text=data.candidates?.[0]?.content?.parts?.[0]?.text||tl('No response.','Ei vastausta.');
+    thinking.remove();
+    aiChatAppend('ai',text);
+  }catch(e){
+    thinking.remove();
+    aiChatAppend('ai','⚠️ '+escHtml(e.message||tl('Error calling Gemini.','Virhe Geminin kutsussa.')));
+  }
+}
+function aiChatAppend(role,text,isLoading=false){
+  const box=document.getElementById('aiChatMessages');
+  const div=document.createElement('div');
+  div.className='aic-msg aic-'+role;
+  div.innerHTML=isLoading?`<span class="aic-dot"></span><span class="aic-dot"></span><span class="aic-dot"></span>`:escHtml(text).replace(/\n/g,'<br>');
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+  return div;
+}
+document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiChatSend();}});
 </script>
+
+<!-- Floating AI Chat -->
+<button id="aiChatFab" onclick="aiChatToggle()" aria-label="AI Assistant" title="AI Health Assistant">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9H3l3-3a9 9 0 0 1-3-6 9 9 0 0 1 9-9z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
+  <span class="aic-fab-label">AI</span>
+</button>
+
+<div id="aiChatPanel" style="display:none">
+  <div class="aic-header">
+    <div class="aic-header-info">
+      <div class="aic-avatar">🤖</div>
+      <div>
+        <div class="aic-title">AI Health Assistant</div>
+        <div class="aic-subtitle">Powered by Gemini · Not a doctor</div>
+      </div>
+    </div>
+    <button class="aic-close" onclick="aiChatClose()" aria-label="Close">✕</button>
+  </div>
+  <div class="aic-chips">
+    <button onclick="aiChatChip(tl('Analyze my current vitals','Analysoi nykyiset vitaaliarvoni'))">📊 Analyze vitals</button>
+    <button onclick="aiChatChip(tl('Give me a health tip for today','Anna terveysneuvoja tänään'))">💡 Health tip</button>
+    <button onclick="aiChatChip(tl('What do my symptoms indicate?','Mitä oireeni kertovat?'))">🔍 Check symptoms</button>
+  </div>
+  <div class="aic-messages" id="aiChatMessages">
+    <div class="aic-msg aic-ai">👋 Hi! I'm your AI Health Assistant. Ask me about your vitals, symptoms, or general health advice.</div>
+  </div>
+  <div class="aic-input-row">
+    <input type="text" id="aiChatInput" class="aic-input" placeholder="Ask about your health…" maxlength="300" autocomplete="off">
+    <button class="aic-send" onclick="aiChatSend()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<style>
+/* Floating AI FAB */
+#aiChatFab{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  width:52px;height:52px;border-radius:16px;
+  background:var(--primary);color:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:3px;flex-direction:column;
+  box-shadow:0 4px 20px rgba(0,229,255,0.35);
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+#aiChatFab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,229,255,0.5);}
+#aiChatFab.active{background:var(--red);box-shadow:0 4px 20px rgba(255,77,109,0.4);}
+.aic-fab-label{font-size:9px;font-weight:800;letter-spacing:.05em;line-height:1}
+/* Panel */
+#aiChatPanel{
+  position:fixed;bottom:88px;right:16px;z-index:199;
+  width:min(360px,calc(100vw - 24px));
+  max-height:calc(100vh - 120px);
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.5);
+  flex-direction:column;overflow:hidden;
+  transform:translateY(16px) scale(0.97);opacity:0;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .2s;
+}
+#aiChatPanel.open{transform:translateY(0) scale(1);opacity:1;}
+.aic-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);}
+.aic-header-info{display:flex;align-items:center;gap:10px;}
+.aic-avatar{font-size:20px;width:34px;height:34px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;}
+.aic-title{font-size:13px;font-weight:700;color:var(--text);}
+.aic-subtitle{font-size:10.5px;color:var(--text2);}
+.aic-close{background:none;border:none;color:var(--text2);font-size:16px;cursor:pointer;padding:4px 6px;border-radius:6px;line-height:1;}
+.aic-close:hover{background:var(--surface2);color:var(--text);}
+.aic-chips{display:flex;gap:5px;padding:9px 12px;overflow-x:auto;border-bottom:1px solid var(--border);}
+.aic-chips button{flex-shrink:0;padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;}
+.aic-chips button:hover{background:var(--primary-light);color:var(--primary);}
+.aic-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:140px;max-height:280px;}
+.aic-msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.5;word-break:break-word;}
+.aic-user{align-self:flex-end;background:var(--primary);color:#fff;border-radius:12px 12px 3px 12px;}
+.aic-ai{align-self:flex-start;background:var(--surface2);color:var(--text);border-radius:12px 12px 12px 3px;}
+/* Loading dots */
+.aic-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--text2);margin:0 1.5px;animation:aicBounce 1s ease-in-out infinite;}
+.aic-dot:nth-child(2){animation-delay:.15s;}
+.aic-dot:nth-child(3){animation-delay:.3s;}
+@keyframes aicBounce{0%,80%,100%{transform:scale(0.8);opacity:.5}40%{transform:scale(1.2);opacity:1}}
+.aic-input-row{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--border);}
+.aic-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 11px;font-size:12.5px;color:var(--text);font-family:var(--font-ui);outline:none;}
+.aic-input:focus{border-color:var(--primary);}
+.aic-send{width:34px;height:34px;border-radius:10px;background:var(--primary);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;}
+.aic-send:hover{background:var(--violet);}
+@media(max-width:480px){#aiChatFab{bottom:16px;right:16px;width:46px;height:46px;}#aiChatPanel{bottom:76px;right:8px;}}
+</style>
 </body>
 </html>
