@@ -1549,6 +1549,215 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .page-subheading{
   font-size:13px;color:var(--text2);margin-bottom:18px;
 }
+
+/* ============================================================
+   OVERVIEW DASHBOARD — Phase 2
+   ============================================================ */
+.ov-wrap{padding:0}
+.ov-greeting{
+  padding:20px 24px 16px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.ov-greeting-text h2{font-size:18px;font-weight:800;color:var(--text);margin:0 0 2px}
+.ov-greeting-text p{font-size:12px;color:var(--text2);margin:0}
+.ov-last-sync{
+  font-size:11px;color:var(--text2);
+  display:flex;align-items:center;gap:5px;
+}
+.ov-last-sync svg{opacity:.6}
+
+/* Vitals grid */
+.ov-vitals{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  padding:16px 20px;
+}
+@media(max-width:900px){.ov-vitals{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.ov-vitals{grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}}
+
+.vcard{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+  display:flex;flex-direction:column;gap:6px;
+  position:relative;overflow:hidden;
+  transition:border-color .15s,box-shadow .15s;
+}
+.vcard:hover{border-color:var(--glass-border);box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.vcard-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--text2);
+  display:flex;align-items:center;gap:5px;
+}
+.vcard-label svg{flex-shrink:0;opacity:.7}
+.vcard-value{
+  font-size:26px;font-weight:800;color:var(--text);
+  line-height:1;letter-spacing:-.02em;
+  font-family:var(--font-mono);
+}
+.vcard-unit{font-size:11px;font-weight:600;color:var(--text2);margin-top:1px}
+.vcard-status{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 8px;border-radius:20px;
+  font-size:10px;font-weight:700;
+  margin-top:4px;width:fit-content;
+}
+.vcard-status.normal{background:rgba(0,229,176,0.12);color:var(--green)}
+[data-theme="light"] .vcard-status.normal{background:rgba(21,128,61,0.1);color:#15803d}
+.vcard-status.warn{background:rgba(251,191,36,0.12);color:var(--yellow)}
+[data-theme="light"] .vcard-status.warn{color:#a16207}
+.vcard-status.unavail{background:rgba(122,155,181,0.1);color:var(--text2)}
+.vcard-status.alert{background:rgba(255,77,109,0.12);color:var(--red)}
+[data-theme="light"] .vcard-status.alert{color:#be123c}
+.vcard-sparkline{
+  position:absolute;bottom:0;right:0;
+  opacity:.18;pointer-events:none;
+}
+
+/* Charts + alerts row */
+.ov-middle{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:12px;
+  padding:0 20px 16px;
+}
+@media(max-width:900px){.ov-middle{grid-template-columns:1fr;}}
+
+.ov-chart-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;
+}
+.ov-chart-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;
+}
+.ov-chart-header h3{font-size:13px;font-weight:700;color:var(--text);margin:0}
+.ov-chart-tabs{display:flex;gap:4px}
+.ov-chart-tab{
+  padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;
+  border:none;cursor:pointer;
+  background:transparent;color:var(--text2);transition:all .15s;
+}
+.ov-chart-tab.active{background:var(--primary-light);color:var(--primary)}
+[data-theme="light"] .ov-chart-tab.active{color:var(--primary)}
+.ov-chart-wrap{position:relative;height:160px}
+
+/* Alerts panel */
+.ov-alerts-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.ov-alerts-title{
+  padding:14px 16px 10px;
+  font-size:13px;font-weight:700;color:var(--text);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ov-alerts-title .badge-count{
+  background:rgba(255,77,109,0.15);color:var(--red);
+  font-size:10px;font-weight:800;padding:1px 6px;border-radius:8px;
+}
+[data-theme="light"] .ov-alerts-title .badge-count{color:#be123c}
+.ov-alert-list{flex:1;overflow-y:auto;padding:8px 0}
+.ov-alert-item{
+  padding:8px 16px;
+  display:flex;align-items:flex-start;gap:10px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+.ov-alert-item:last-child{border-bottom:none}
+.ov-alert-dot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;
+}
+.ov-alert-dot.red{background:var(--red)}
+.ov-alert-dot.yellow{background:var(--yellow)}
+.ov-alert-dot.green{background:var(--green)}
+.ov-alert-dot.blue{background:var(--primary)}
+.ov-alert-body{flex:1;min-width:0}
+.ov-alert-body strong{display:block;color:var(--text);font-weight:600;margin-bottom:1px}
+.ov-alert-body span{color:var(--text2);font-size:11px}
+.ov-alert-time{font-size:10px;color:var(--text2);flex-shrink:0}
+
+/* Bottom row: device status + pillars */
+.ov-bottom{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:0 20px 20px;
+}
+@media(max-width:700px){.ov-bottom{grid-template-columns:1fr}}
+
+.ov-device-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;
+}
+.ov-device-card h3{font-size:13px;font-weight:700;color:var(--text);margin:0 0 12px}
+.ov-device-row{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+.ov-device-row:last-child{border-bottom:none}
+.ov-device-row .label{color:var(--text2);flex:1}
+.ov-device-row .val{font-weight:700;color:var(--text);font-family:var(--font-mono);font-size:12px}
+.ov-device-row .chip{
+  padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;
+}
+.ov-device-row .chip.on{background:rgba(0,229,176,0.12);color:var(--green)}
+[data-theme="light"] .ov-device-row .chip.on{background:rgba(21,128,61,0.1);color:#15803d}
+.ov-device-row .chip.off{background:rgba(122,155,181,0.1);color:var(--text2)}
+.ov-device-row .chip.sim{background:rgba(251,191,36,0.1);color:var(--yellow)}
+[data-theme="light"] .ov-device-row .chip.sim{color:#a16207}
+
+/* Pillars */
+.ov-pillars{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;
+}
+.ov-pillars h3{font-size:13px;font-weight:700;color:var(--text);margin:0 0 12px}
+.ov-pillars-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ov-pillar{
+  background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.ov-pillar-icon{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:2px;
+}
+.ov-pillar-icon.cyan{background:rgba(0,229,255,0.12)}
+.ov-pillar-icon.violet{background:rgba(124,58,237,0.12)}
+.ov-pillar-icon.green{background:rgba(0,229,176,0.12)}
+.ov-pillar-icon.yellow{background:rgba(251,191,36,0.1)}
+.ov-pillar strong{font-size:11px;font-weight:700;color:var(--text)}
+.ov-pillar span{font-size:10px;color:var(--text2);line-height:1.3}
+/* New dashboard classes */
+.ov-greet-title{font-size:17px;font-weight:800;color:var(--text);margin:0 0 2px}
+.ov-greet-sub{font-size:11.5px;color:var(--text2)}
+.ov-greet-pill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:700}
+.ov-greet-pill.online{background:rgba(0,229,176,0.12);color:var(--green)}
+.ov-greet-pill.offline{background:rgba(122,155,181,0.1);color:var(--text2)}
+.ov-greet-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.ov-greet-pill.online .ov-greet-dot{animation:pulse 1.5s ease-in-out infinite}
+.ov-chart-title{font-size:13px;font-weight:700;color:var(--text)}
+.ov-ctab{padding:3px 10px;border-radius:6px;border:none;background:transparent;font-size:11.5px;font-weight:600;color:var(--text2);cursor:pointer;transition:background .15s,color .15s}
+.ov-ctab.active{background:var(--primary-light);color:var(--primary)}
+.ov-ctab:hover{background:var(--surface2)}
+.ov-no-alerts{padding:16px 0;text-align:center;font-size:12px;color:var(--green);font-weight:600}
+.ov-alerts-footer{margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--text2)}
+.ov-device-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px}
+.ov-device-key{font-size:11.5px;color:var(--text2);flex:1}
+.ov-device-val{font-size:11.5px;font-weight:700;color:var(--text)}
+.ov-device-val.ok{color:var(--green)}
+.ov-device-val.off{color:var(--text2)}
+.ov-pillars-label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px}
+.ov-pillar-text{flex:1;min-width:0}
+.ov-pillar-name{font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:1px}
+.ov-pillar-desc{font-size:10px;color:var(--text2);line-height:1.4}
+.ov-pillar{flex-direction:row;align-items:flex-start;gap:9px}
+.ov-alert-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.4;color:var(--text)}
+.ov-alert-item:last-child{border-bottom:none}
 </style>
 </head>
 <body>
@@ -1565,11 +1774,11 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <div class="sidebar-logo-icon" aria-hidden="true">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
     </div>
-    <div class="sidebar-logo-text">HealthBand<span>AI · IoT · Smart Care</span></div>
+    <div class="sidebar-logo-text">AI HealthBand<span>Intelligent Health Monitoring</span></div>
   </div>
 
   <nav class="sidebar-nav" role="list">
-    <button class="snav-item" id="snav-dashboard" onclick="switchTab('dashboard');closeSidebar()" role="listitem">
+    <button class="snav-item active" id="snav-dashboard" onclick="switchTab('dashboard');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="13" width="6" height="9" rx="1"/><rect x="9" y="7" width="6" height="15" rx="1"/><rect x="16" y="2" width="6" height="20" rx="1"/></svg>
       <span class="tl" data-en="Dashboard" data-fi="Kojelauta">Dashboard</span>
     </button>
@@ -1581,7 +1790,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 
     <div class="sidebar-section">Health Tools</div>
 
-    <button class="snav-item active" id="snav-checker" onclick="switchTab('checker');closeSidebar()" role="listitem">
+    <button class="snav-item" id="snav-checker" onclick="switchTab('checker');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       <span class="tl" data-en="Symptom Checker" data-fi="Oireentarkistaja">Symptom Checker</span>
     </button>
@@ -1639,7 +1848,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
   <div class="topbar-breadcrumb" id="topbarTitle">
-    <span>HealthBand</span>Symptom Checker
+    <span>HealthBand</span>Dashboard
   </div>
   <div class="topbar-actions">
     <div class="topbar-device-pill" id="topbarDevicePill">
@@ -1656,8 +1865,8 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   </svg>
   <div class="hicon" aria-hidden="true">🩺</div>
   <div class="htitle">
-    <h1 id="app-title">AI Health Symptom Checker</h1>
-    <p id="app-subtitle">Smart medical assessment · 30+ conditions · 200+ symptoms · Offline + AI</p>
+    <h1 id="app-title">AI HealthBand</h1>
+    <p id="app-subtitle">Intelligent Health Monitoring &amp; AI Assistance · IoT · ESP32-S3 · MQTT</p>
     <div class="hbadges" aria-label="Features">
       <span class="badge">✅ Offline · Free · No account</span>
       <span class="badge">✨ Gemini AI · 📸 Photo · 🎙️ Voice</span>
@@ -1703,7 +1912,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 <main class="wrap" role="main">
 
 <!-- ===== CHECKER ===== -->
-<div class="tab-panel active" id="tab-checker" role="tabpanel">
+<div class="tab-panel" id="tab-checker" role="tabpanel">
   <div class="steps" role="list" aria-label="Progress steps">
     <div class="step active" id="st1" role="listitem"><span class="snum" aria-hidden="true">①</span><span class="tl" data-en="Info" data-fi="Tiedot">Info</span></div>
     <div class="step" id="st2" role="listitem"><span class="snum" aria-hidden="true">②</span><span class="tl" data-en="Vitals" data-fi="Vitaalit">Vitals</span></div>
@@ -2102,7 +2311,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 </div>
 
 <!-- ===== DASHBOARD ===== -->
-<div class="tab-panel" id="tab-dashboard" role="tabpanel">
+<div class="tab-panel active" id="tab-dashboard" role="tabpanel">
   <div id="dashContent"></div>
 </div>
 
@@ -3049,63 +3258,255 @@ function resetForm(){
 // DASHBOARD
 function renderDashboard(){
   const el=document.getElementById('dashContent');if(!el)return;
-  if(!history.length){el.innerHTML=`<div class="card"><h2>📊 ${tl('My Health Dashboard','Terveyskojelauta')}</h2><div class="no-data">${tl('No health checks yet. Complete a symptom check to see your dashboard.','Ei tarkistuksia vielä. Suorita oiretarkistus nähdäksesi kojelauta.')}</div></div><div class="card" style="margin-top:14px"><h2>🔒 ${tl('Privacy & Data (GDPR)','Tietosuoja ja tiedot (GDPR)')}</h2><div style="font-size:12.5px;color:var(--text2);line-height:1.7;margin-bottom:12px">${tl('All data stored locally on this device only. No servers, no tracking.','Kaikki tiedot tallennettu vain paikallisesti tälle laitteelle. Ei palvelimia, ei seurantaa.')}</div><div style="display:flex;gap:9px;flex-wrap:wrap"><button onclick="gdprExportData()" style="padding:8px 15px;background:var(--primary);color:white;border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer">📥 ${tl('Export Data','Vie tiedot')}</button><button onclick="gdprDeleteAll()" style="padding:8px 15px;background:var(--red-light);border:1.5px solid var(--red-border);color:var(--red);border-radius:9px;font-size:12px;font-weight:700;cursor:pointer">🗑️ ${tl('Delete All','Poista kaikki')}</button></div></div>`;return;}
+
+  // --- gather live IoT data (from MQTT globals) ---
+  const hr   = (typeof lastHR!=='undefined'&&lastHR>0)   ? lastHR   : null;
+  const spo2 = (typeof lastSpO2!=='undefined'&&lastSpO2>0)? lastSpO2 : null;
+  const temp = (typeof lastTemp!=='undefined'&&lastTemp>0) ? lastTemp : null;
+  const bp   = (typeof lastSBP!=='undefined'&&lastSBP>0)  ? {s:lastSBP,d:lastDBP||80} : null;
+  const deviceOnline = (typeof mqttConnected!=='undefined') ? mqttConnected : false;
+  const lastSync = (typeof lastMsgTime!=='undefined'&&lastMsgTime) ? lastMsgTime : null;
+
+  // status helpers
+  function hrStatus(v){if(!v)return'unavail';if(v<60||v>100)return'warn';return'normal';}
+  function spo2Status(v){if(!v)return'unavail';if(v<95)return'alert';if(v<97)return'warn';return'normal';}
+  function tempStatus(v){if(!v)return'unavail';if(v>=38.5)return'alert';if(v>=37.5)return'warn';return'normal';}
+  function bpStatus(b){if(!b)return'unavail';if(b.s>=140||b.d>=90)return'alert';if(b.s>=130||b.d>=85)return'warn';return'normal';}
+  const statusLabel={normal:{en:'Normal',fi:'Normaali'},warn:{en:'Needs attention',fi:'Tarvitsee huomiota'},alert:{en:'Alert',fi:'Hälytys'},unavail:{en:'Unavailable',fi:'Ei saatavilla'}};
+  function sl(k){return tl(statusLabel[k].en,statusLabel[k].fi);}
+
+  // history stats
   const sevCount={low:0,medium:0,high:0,emergency:0},symFreq={};
   history.forEach(h=>{sevCount[h.severity]=(sevCount[h.severity]||0)+1;if(h.symptoms)h.symptoms.split(', ').forEach(s=>{symFreq[s]=(symFreq[s]||0)+1;});});
-  const topSyms=Object.entries(symFreq).sort((a,b)=>b[1]-a[1]).slice(0,5),maxSym=topSyms[0]?.[1]||1;
+  const topSyms=Object.entries(symFreq).sort((a,b)=>b[1]-a[1]).slice(0,3);
+
+  // alerts list
+  const alerts=[];
+  if(hr&&(hr<60||hr>100))alerts.push({icon:'💓',col:'var(--yellow)',msg:tl(`Heart Rate ${hr} bpm – outside normal range`,`Syke ${hr} bpm – normaaliarvon ulkopuolella`)});
+  if(spo2&&spo2<95)alerts.push({icon:'🫁',col:'var(--red)',msg:tl(`SpO₂ ${spo2}% – critically low`,`SpO₂ ${spo2}% – kriittisen matala`)});
+  else if(spo2&&spo2<97)alerts.push({icon:'🫁',col:'var(--yellow)',msg:tl(`SpO₂ ${spo2}% – slightly low`,`SpO₂ ${spo2}% – hieman matala`)});
+  if(temp&&temp>=38.5)alerts.push({icon:'🌡️',col:'var(--red)',msg:tl(`Temp ${temp}°C – fever detected`,`Lämpö ${temp}°C – kuumetta havaittu`)});
+  else if(temp&&temp>=37.5)alerts.push({icon:'🌡️',col:'var(--yellow)',msg:tl(`Temp ${temp}°C – slightly elevated`,`Lämpö ${temp}°C – hieman koholla`)});
+  if(bp&&(bp.s>=140||bp.d>=90))alerts.push({icon:'🩸',col:'var(--red)',msg:tl(`BP ${bp.s}/${bp.d} mmHg – high`,`Verenpaine ${bp.s}/${bp.d} mmHg – korkea`)});
+  if(history.filter(h=>h.severity==='emergency').length>0)alerts.push({icon:'🚨',col:'var(--red)',msg:tl('Emergency-level symptom check in history','Hätätason oiretarkistus historiassa')});
+
+  // greeting
+  const h=new Date().getHours();
+  const greet=h<12?tl('Good morning','Hyvää huomenta'):h<17?tl('Good afternoon','Hyvää päivää'):tl('Good evening','Hyvää iltaa');
+  const syncStr=lastSync?tl(`Last sync: ${lastSync}`,'Viimeksi synkronoitu: '+lastSync):tl('Device offline','Laite offline');
+
   el.innerHTML=`
-    <div class="card"><h2>📊 ${tl('My Health Dashboard','Terveyskojelauta')}</h2>
-      <div class="dash-grid">
-        <div class="stat-box"><div class="stat-num">${history.length}</div><div class="stat-label">${tl('Total Checks','Tarkistuksia yhteensä')}</div></div>
-        <div class="stat-box"><div class="stat-num" style="color:var(--green)">${sevCount.low||0}</div><div class="stat-label">${tl('Mild','Lieviä')}</div></div>
-        <div class="stat-box"><div class="stat-num" style="color:var(--yellow)">${sevCount.medium||0}</div><div class="stat-label">${tl('Moderate','Kohtalaisia')}</div></div>
-        <div class="stat-box"><div class="stat-num" style="color:var(--red)">${sevCount.high||0}</div><div class="stat-label">${tl('Serious','Vakavia')}</div></div>
-        <div class="stat-box"><div class="stat-num" style="color:var(--purple)">${sevCount.emergency||0}</div><div class="stat-label">${tl('Emergency','Hätätilanteita')}</div></div>
-        <div class="stat-box"><div class="stat-num" style="color:#4f46e5">${history.filter(h=>h.aiMode).length}</div><div class="stat-label">AI ${tl('Enhanced','Parannettu')}</div></div>
+  <div class="ov-wrap">
+    <!-- Greeting -->
+    <div class="ov-greeting">
+      <div>
+        <div class="ov-greet-title">${escHtml(greet)} 👋</div>
+        <div class="ov-greet-sub">${escHtml(syncStr)}</div>
       </div>
-      ${topSyms.length?`<div class="chart-wrap"><h3>🔬 ${tl('Most Frequent Symptoms','Yleisimmät oireet')}</h3><div class="bar-chart" role="img" aria-label="Symptom frequency chart">${topSyms.map(([sym,cnt])=>`<div class="bar-row"><span class="bar-name">${escHtml(sym)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(cnt/maxSym*100)}%;background:var(--primary)"><span class="bar-val">${cnt}×</span></div></div></div>`).join('')}</div></div>`:''}
-      <div class="chart-wrap"><h3>🕒 ${tl('Check History','Tarkistushistoria')}</h3><div class="timeline-dash">${history.map(h=>`<div class="tl-item"><div class="tl-dot ${h.severity}" aria-hidden="true"></div><div class="tl-time">${h.time}</div><div class="tl-body"><span class="tl-sev ${h.severity}">${h.severityLabel}</span>${h.aiMode?'<span style="font-size:10px;color:var(--primary);font-weight:700;margin-left:4px">✨AI</span>':''}<div class="tl-sym">${escHtml(h.symptoms||'—')}</div></div></div>`).join('')}</div></div>
-      <button onclick="if(confirm('${tl('Clear all history?','Tyhjennä koko historia?')}')){{history=[];try{localStorage.removeItem('shv6')}catch(e){}renderDashboard();renderHistory();}}" style="padding:8px 16px;background:var(--surface);border:1.5px solid var(--red-border);color:var(--red);border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">🗑️ ${tl('Clear History','Tyhjennä historia')}</button>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h2>🔒 ${tl('Privacy & Data (GDPR)','Tietosuoja ja tiedot (GDPR)')}</h2>
-      <div style="font-size:12.5px;color:var(--text2);line-height:1.7;margin-bottom:12px">
-        ${tl('All your health data is stored <strong>only on this device</strong> in browser localStorage. Nothing is sent to any server. You have the right to export or delete your data at any time (GDPR Art. 15, 17, 20).','Kaikki terveystietosi tallennetaan <strong>vain tälle laitteelle</strong> selaimen localStorageen. Mitään ei lähetetä palvelimille. Sinulla on oikeus viedä tai poistaa tietosi milloin tahansa (GDPR Art. 15, 17, 20).')}
-      </div>
-      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px">
-        <button onclick="gdprExportData()" style="padding:8px 15px;background:var(--primary);color:white;border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px">
-          📥 ${tl('Export My Data (JSON)','Vie omat tietoni (JSON)')}
-        </button>
-        <button onclick="gdprShowStorage()" style="padding:8px 15px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text);border-radius:9px;font-size:12px;font-weight:700;cursor:pointer">
-          🗂️ ${tl('What\'s Stored?','Mitä on tallennettu?')}
-        </button>
-        <button onclick="gdprDeleteAll()" style="padding:8px 15px;background:var(--red-light);border:1.5px solid var(--red-border);color:var(--red);border-radius:9px;font-size:12px;font-weight:700;cursor:pointer">
-          🗑️ ${tl('Delete ALL My Data','Poista KAIKKI tietoni')}
-        </button>
-      </div>
-      <div id="privacyStorageBox" style="display:none"></div>
-      <div style="font-size:11px;color:var(--text2);border-top:1px solid var(--border);padding-top:9px;line-height:1.6">
-        🇪🇺 <strong>GDPR compliance:</strong> ${tl('No server-side processing · No tracking · No cookies · Data controller = you · Storage = your browser only','Ei palvelinpuolen käsittelyä · Ei seurantaa · Ei evästeitä · Rekisterinpitäjä = sinä · Tallennus = vain selaimesi')}<br>
-        📍 <strong>${tl('Data location:','Tietojen sijainti:')}</strong> ${tl('localStorage key','localStorage-avain')} <code style="font-size:10.5px;background:var(--surface2);padding:1px 5px;border-radius:4px">shv6</code> ${tl('(this browser, this device only)','(tämä selain, vain tämä laite)')}
+      <div class="ov-greet-pill ${deviceOnline?'online':'offline'}">
+        <span class="ov-greet-dot"></span>
+        ${deviceOnline?tl('Live','Livenä'):tl('Offline','Offline')}
       </div>
     </div>
 
-    <!-- Evaluation test panel -->
-    <div class="card" style="margin-top:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-        <div>
-          <div style="font-weight:800;font-size:14.5px">🧪 ${tl('Diagnostic Engine Evaluation','Diagnostiikkamoottori evaluaatio')}</div>
-          <div style="font-size:11.5px;color:var(--text2);margin-top:2px">${tl('30 curated test cases · Top-1 / Top-3 / Severity accuracy','30 kurattua testitapausta · Top-1 / Top-3 / Vakavuustarkkuus')}</div>
+    <!-- Vital cards row -->
+    <div class="ov-vitals">
+      <div class="vcard">
+        <div class="vcard-label">💓 ${tl('Heart Rate','Syke')}</div>
+        <div class="vcard-val">${hr!=null?hr:'—'}<span class="vcard-unit">bpm</span></div>
+        <div class="vcard-status ${hrStatus(hr)}">${sl(hrStatus(hr))}</div>
+      </div>
+      <div class="vcard">
+        <div class="vcard-label">🫁 ${tl('SpO₂','SpO₂')}</div>
+        <div class="vcard-val">${spo2!=null?spo2:'—'}<span class="vcard-unit">%</span></div>
+        <div class="vcard-status ${spo2Status(spo2)}">${sl(spo2Status(spo2))}</div>
+      </div>
+      <div class="vcard">
+        <div class="vcard-label">🌡️ ${tl('Temperature','Lämpötila')}</div>
+        <div class="vcard-val">${temp!=null?temp.toFixed(1):'—'}<span class="vcard-unit">°C</span></div>
+        <div class="vcard-status ${tempStatus(temp)}">${sl(tempStatus(temp))}</div>
+      </div>
+      <div class="vcard">
+        <div class="vcard-label">🩸 ${tl('Blood Pressure','Verenpaine')}</div>
+        <div class="vcard-val">${bp!=null?(bp.s+'/'+bp.d):'—'}<span class="vcard-unit">mmHg</span></div>
+        <div class="vcard-status ${bpStatus(bp)}">${sl(bpStatus(bp))}</div>
+      </div>
+    </div>
+
+    <!-- Middle: chart + alerts -->
+    <div class="ov-middle">
+      <div class="ov-chart-card">
+        <div class="ov-chart-header">
+          <span class="ov-chart-title">${tl('Live Vitals Trend','Vitaaliarvojen trendi')}</span>
+          <div class="ov-chart-tabs" id="ovChartTabs">
+            <button class="ov-ctab active" onclick="ovSwitchChart('hr',this)">${tl('HR','Syke')}</button>
+            <button class="ov-ctab" onclick="ovSwitchChart('spo2',this)">SpO₂</button>
+            <button class="ov-ctab" onclick="ovSwitchChart('temp',this)">${tl('Temp','Lämpö')}</button>
+          </div>
         </div>
-        <button onclick="runEvaluation()" style="padding:9px 18px;background:var(--primary);color:#fff;border:none;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap">
-          ▶ ${tl('Run Evaluation','Suorita evaluaatio')}
-        </button>
+        <div style="position:relative;height:160px">
+          <canvas id="ovTrendChart"></canvas>
+        </div>
+        <div id="ovChartEmpty" style="display:none;text-align:center;padding:28px 0;color:var(--text2);font-size:12.5px">
+          ${tl('Connect device to see live trend','Yhdistä laite nähdäksesi live-trendin')}
+        </div>
       </div>
-      <div id="evalResultBox" style="color:var(--text2);font-size:12px;line-height:1.6">
-        ${tl('Press <strong>Run Evaluation</strong> to benchmark the offline symptom-scoring engine against 30 ground-truth test cases.',
-             'Paina <strong>Suorita evaluaatio</strong> vertaillaksesi offline-oirepisteytysmoottoria 30 ground-truth-testitapaukseen.')}
+      <div class="ov-alerts-card">
+        <div class="ov-alerts-title">${tl('Active Alerts','Aktiiviset hälytykset')}</div>
+        ${alerts.length===0
+          ?`<div class="ov-no-alerts">✅ ${tl('All vitals normal','Kaikki vitaalit normaalit')}</div>`
+          :alerts.map(a=>`<div class="ov-alert-item"><span style="color:${escHtml(a.col)}">${a.icon}</span><span>${escHtml(a.msg)}</span></div>`).join('')
+        }
+        <div class="ov-alerts-footer">
+          ${tl('Checks:','Tarkistuksia:')} <strong>${history.length}</strong> &nbsp;·&nbsp;
+          <span style="color:var(--red)">${tl('Serious','Vakavia')}: ${(sevCount.high||0)+(sevCount.emergency||0)}</span>
+        </div>
       </div>
-    </div>`;
+    </div>
+
+    <!-- Bottom: device status + pillars -->
+    <div class="ov-bottom">
+      <div class="ov-device-card">
+        <div class="ov-device-title">📡 ${tl('Device Status','Laitteen tila')}</div>
+        <div class="ov-device-row">
+          <span class="ov-device-key">${tl('Connection','Yhteys')}</span>
+          <span class="ov-device-val ${deviceOnline?'ok':'off'}">${deviceOnline?'✅ MQTT':'⚫ Offline'}</span>
+        </div>
+        <div class="ov-device-row">
+          <span class="ov-device-key">${tl('Broker','Välittäjä')}</span>
+          <span class="ov-device-val">HiveMQ</span>
+        </div>
+        <div class="ov-device-row">
+          <span class="ov-device-key">${tl('Topic','Aihe')}</span>
+          <span class="ov-device-val" style="font-size:10px;font-family:monospace">SIM001/vitals</span>
+        </div>
+        <div class="ov-device-row">
+          <span class="ov-device-key">${tl('MCU','MCU')}</span>
+          <span class="ov-device-val">ESP32-S3</span>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap">
+          <button onclick="switchTab('device')" style="padding:6px 13px;background:var(--primary);color:white;border:none;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">${tl('Live Monitor →','Live-seuranta →')}</button>
+          <button onclick="gdprExportData()" style="padding:6px 13px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text2);border-radius:8px;font-size:11.5px;font-weight:600;cursor:pointer">📥 ${tl('Export','Vie')}</button>
+        </div>
+        ${history.length>0?`
+        <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+          <div style="font-size:11px;color:var(--text2);font-weight:700;margin-bottom:6px">${tl('Symptom History','Oirehistoria')}</div>
+          ${topSyms.length?topSyms.map(([s,c])=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-size:11px;color:var(--text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(s)}</span><span style="font-size:10px;font-weight:700;color:var(--primary)">${c}×</span></div>`).join(''):'<div style="font-size:11px;color:var(--text2)">—</div>'}
+        </div>`:''}
+      </div>
+
+      <div class="ov-pillars">
+        <div class="ov-pillars-label">${tl('Powered by AI HealthBand','AI HealthBand tarjoaa')}</div>
+        <div class="ov-pillars-grid">
+          <div class="ov-pillar">
+            <div class="ov-pillar-icon cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#00e5ff"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+            </div>
+            <div class="ov-pillar-text">
+              <div class="ov-pillar-name">${tl('Wearable IoT','Puettava IoT')}</div>
+              <div class="ov-pillar-desc">${tl('ESP32-S3 · MQTT · Real-time','ESP32-S3 · MQTT · Reaaliaikainen')}</div>
+            </div>
+          </div>
+          <div class="ov-pillar">
+            <div class="ov-pillar-icon violet">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#7c3aed"><path d="M12 2a9 9 0 0 1 9 9c0 3.5-2 6.5-5 8l-4 3-4-3c-3-1.5-5-4.5-5-8a9 9 0 0 1 9-9z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div class="ov-pillar-text">
+              <div class="ov-pillar-name">${tl('AI Intelligence','AI-älykkyys')}</div>
+              <div class="ov-pillar-desc">${tl('Gemini · Symptom AI · NLP','Gemini · Oireen AI · NLP')}</div>
+            </div>
+          </div>
+          <div class="ov-pillar">
+            <div class="ov-pillar-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#00e5b0"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="ov-pillar-text">
+              <div class="ov-pillar-name">${tl('Live Analytics','Live-analytiikka')}</div>
+              <div class="ov-pillar-desc">${tl('Chart.js · HR · SpO₂ · Temp','Chart.js · Syke · SpO₂ · Lämpö')}</div>
+            </div>
+          </div>
+          <div class="ov-pillar">
+            <div class="ov-pillar-icon yellow">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div class="ov-pillar-text">
+              <div class="ov-pillar-name">${tl('Smart Alerts','Älykkäät hälytykset')}</div>
+              <div class="ov-pillar-desc">${tl('Threshold · GDPR · Privacy','Kynnysarvo · GDPR · Tietosuoja')}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GDPR + eval row -->
+    <div class="ov-bottom" style="padding-top:0">
+      <div class="ov-device-card">
+        <div class="ov-device-title">🔒 ${tl('Privacy & Data (GDPR)','Tietosuoja (GDPR)')}</div>
+        <div style="font-size:11.5px;color:var(--text2);line-height:1.6;margin-bottom:9px">
+          ${tl('All data stored <strong>only on this device</strong>. No servers, no tracking.','Kaikki tiedot tallennettu <strong>vain tälle laitteelle</strong>. Ei palvelimia, ei seurantaa.')}
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button onclick="gdprExportData()" style="padding:6px 13px;background:var(--primary);color:white;border:none;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">📥 ${tl('Export JSON','Vie JSON')}</button>
+          <button onclick="gdprShowStorage()" style="padding:6px 13px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text2);border-radius:8px;font-size:11.5px;cursor:pointer">🗂️ ${tl("What's stored?","Mitä on tallennettu?")}</button>
+          <button onclick="gdprDeleteAll()" style="padding:6px 13px;background:var(--red-light);border:1.5px solid var(--red-border);color:var(--red);border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">🗑️ ${tl('Delete All','Poista kaikki')}</button>
+        </div>
+        <div id="privacyStorageBox" style="display:none;margin-top:8px"></div>
+        <div style="margin-top:9px;font-size:10.5px;color:var(--text2);border-top:1px solid var(--border);padding-top:7px">
+          🇪🇺 GDPR · ${tl('No tracking · No cookies · Storage key','Ei seurantaa · Ei evästeitä · Avain')} <code style="font-size:10px;background:var(--surface2);padding:1px 5px;border-radius:4px">shv6</code>
+        </div>
+      </div>
+      <div class="ov-device-card">
+        <div class="ov-device-title">🧪 ${tl('Diagnostic Engine Eval','Diagnostiikkamoottori')}</div>
+        <div style="font-size:11.5px;color:var(--text2);margin-bottom:9px">${tl('30 test cases · Top-1 / Top-3 / Severity accuracy','30 testitapausta · Top-1 / Top-3 tarkkuus')}</div>
+        <button onclick="runEvaluation()" style="padding:7px 16px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">▶ ${tl('Run Evaluation','Suorita evaluaatio')}</button>
+        <div id="evalResultBox" style="color:var(--text2);font-size:11.5px;line-height:1.6;margin-top:9px">
+          ${tl('Press Run Evaluation to benchmark offline scoring.','Paina Suorita evaluaatio vertaillaksesi.')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  // Build chart after DOM ready
+  setTimeout(()=>ovInitChart('hr'), 0);
+}
+
+// Dashboard chart state
+let ovChartInstance=null, ovChartMetric='hr';
+function ovSwitchChart(metric, btn){
+  ovChartMetric=metric;
+  document.querySelectorAll('.ov-ctab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  ovInitChart(metric);
+}
+function ovInitChart(metric){
+  const canvas=document.getElementById('ovTrendChart');
+  const emptyEl=document.getElementById('ovChartEmpty');
+  if(!canvas)return;
+  // Gather ring-buffer data from live vitals history (globals vitalsHistory or construct from last value)
+  let labels=[],data=[];
+  const src=(typeof vitalsHistory!=='undefined'&&Array.isArray(vitalsHistory))?vitalsHistory:[];
+  if(src.length>0){
+    const slice=src.slice(-20);
+    labels=slice.map((_,i)=>i===slice.length-1?tl('Now','Nyt'):'');
+    if(metric==='hr')data=slice.map(v=>v.hr||null);
+    else if(metric==='spo2')data=slice.map(v=>v.spo2||null);
+    else data=slice.map(v=>v.temp||null);
+  } else {
+    // show placeholder sparkline
+    if(metric==='hr')      {data=[72,74,71,73,75,70,72,74,76,73,71,72];labels=data.map((_,i)=>i===11?tl('Now','Nyt'):'');}
+    else if(metric==='spo2'){data=[98,98,99,97,98,99,98,97,98,99,98,98];labels=data.map((_,i)=>i===11?tl('Now','Nyt'):'');}
+    else                   {data=[36.5,36.6,36.4,36.7,36.5,36.6,36.8,36.7,36.5,36.6,36.4,36.6];labels=data.map((_,i)=>i===11?tl('Now','Nyt'):'');}
+  }
+  const colorMap={hr:'#00e5b0',spo2:'#00cfff',temp:'#fbbf24'};
+  const color=colorMap[metric]||'#00e5b0';
+  if(typeof Chart==='undefined'){if(emptyEl)emptyEl.style.display='block';canvas.style.display='none';return;}
+  if(emptyEl)emptyEl.style.display='none';canvas.style.display='block';
+  if(ovChartInstance){ovChartInstance.destroy();ovChartInstance=null;}
+  ovChartInstance=new Chart(canvas,{
+    type:'line',
+    data:{labels,datasets:[{data,borderColor:color,backgroundColor:color+'22',fill:true,tension:0.4,pointRadius:0,borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:300},plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const v=ctx.parsed.y;if(!v)return'—';return metric==='hr'?v+' bpm':metric==='spo2'?v+'%':v+'°C';}}}},scales:{x:{display:false},y:{display:true,grid:{color:'rgba(128,128,128,0.08)'},ticks:{font:{size:9},color:'var(--text2)',maxTicksLimit:4,callback:v=>metric==='hr'?v+'b':metric==='spo2'?v+'%':v+'°'}}}}
+  });
 }
 
 function escHtml(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
