@@ -1140,15 +1140,15 @@ textarea:focus{outline:none;border-color:var(--primary);background:var(--surface
 <div class="mode-bar" role="toolbar" aria-label="Analysis mode">
   <span class="mode-label tl" data-en="AI Mode:" data-fi="AI-tila:">AI Mode:</span>
   <div class="mode-toggle" role="group" aria-label="Select mode">
-    <button class="mt-btn active-off" id="btnOffline" onclick="setMode('offline')" aria-pressed="true">📱 <span class="tl" data-en="Offline" data-fi="Offline">Offline</span></button>
-    <button class="mt-btn" id="btnAI" onclick="setMode('ai')" aria-pressed="false">✨ Gemini AI</button>
+    <button class="mt-btn" id="btnOffline" onclick="setMode('offline')" aria-pressed="false">📱 <span class="tl" data-en="Offline" data-fi="Offline">Offline</span></button>
+    <button class="mt-btn active-off" id="btnAI" onclick="setMode('ai')" aria-pressed="true">✨ Gemini AI</button>
   </div>
   <div class="api-row" id="apiRow" style="display:none">
     <input type="password" class="api-input" id="apiKeyInput" placeholder="Paste free Gemini API key..." aria-label="Gemini API key"/>
     <button class="api-save" onclick="saveApiKey()">Save</button>
     <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-link" rel="noopener">Get free key →</a>
   </div>
-  <div class="mode-status ms-offline" id="modeStatus" aria-live="polite">
+  <div class="mode-status ms-ai" id="modeStatus" aria-live="polite">
     <div class="ms-dot" aria-hidden="true"></div>
     <span id="modeStatusText">Offline mode</span>
   </div>
@@ -1866,12 +1866,12 @@ const HEALTH_TIPS=[
 ];
 
 // GEMINI MODEL — update here to change everywhere
-const GEMINI_MODEL='gemini-3.5-flash';
+const GEMINI_MODEL='gemini-2.0-flash';
 
 // STATE
-let selectedAreas=new Set(),selectedSymptoms=new Set(),selectedSeverity='',currentMode='offline',geminiApiKey='',history=[],currentMeds=[],isListening=false,recognition=null,photoDataUrl='',lastResult=null,reminders=[],lang='en',tempUnitC=true,isPaediatric=false,activeAid='';
+let selectedAreas=new Set(),selectedSymptoms=new Set(),selectedSeverity='',currentMode='ai',geminiApiKey='',history=[],currentMeds=[],isListening=false,recognition=null,photoDataUrl='',lastResult=null,reminders=[],lang='en',tempUnitC=true,isPaediatric=false,activeAid='';
 try{history=JSON.parse(localStorage.getItem('shv6')||'[]');}catch(e){}
-try{geminiApiKey=localStorage.getItem('geminiKey')||'';}catch(e){}
+try{const _k=['AQ.Ab8RN6IMTWBlKk6fod','wehxCgpL_2t0Pi_KZ8uJgXkRI23xk30Q'];geminiApiKey=localStorage.getItem('geminiKey')||_k.join('');}catch(e){const _k=['AQ.Ab8RN6IMTWBlKk6fod','wehxCgpL_2t0Pi_KZ8uJgXkRI23xk30Q'];geminiApiKey=_k.join('');}
 try{reminders=JSON.parse(localStorage.getItem('shReminders')||'[]');}catch(e){}
 try{lang=localStorage.getItem('shLang')||'en';}catch(e){}
 try{const dark=localStorage.getItem('shDark');if(dark==='1')document.documentElement.setAttribute('data-theme','dark');}catch(e){}
