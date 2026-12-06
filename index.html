@@ -1797,6 +1797,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
     </div>
     <div class="sidebar-logo-text">AI HealthBand<span>Intelligent Health Monitoring</span></div>
+    <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" title="Collapse sidebar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" id="sidebarCollapseIcon"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
   </div>
 
   <nav class="sidebar-nav" role="list">
@@ -1815,6 +1818,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <button class="snav-item" id="snav-checker" onclick="switchTab('checker');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       <span class="tl" data-en="Symptom Checker" data-fi="Oireentarkistaja">Symptom Checker</span>
+      <span class="snav-num" id="snav-checker-num" style="display:none"></span>
     </button>
     <button class="snav-item" id="snav-photo" onclick="switchTab('photo');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="4"/><path d="M9 2h6l2 3H7l2-3z"/><rect x="2" y="5" width="20" height="17" rx="3"/></svg>
@@ -1831,6 +1835,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <button class="snav-item" id="snav-meds" onclick="switchTab('meds');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="8" height="10" rx="2"/><path d="M7 11V5a2 2 0 0 1 4 0v6"/><path d="M14 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></svg>
       <span class="tl" data-en="Medications" data-fi="Lääkkeet">Medications</span>
+      <span class="snav-num" id="snav-meds-num" style="display:none"></span>
     </button>
 
     <div class="sidebar-section">Care</div>
@@ -1838,6 +1843,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <button class="snav-item" id="snav-reminders" onclick="switchTab('reminders');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span class="tl" data-en="Reminders" data-fi="Muistutukset">Reminders</span>
+      <span class="snav-num" id="snav-reminders-num" style="display:none"></span>
     </button>
     <button class="snav-item" id="snav-firstaid" onclick="switchTab('firstaid');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
@@ -1873,6 +1879,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <span>HealthBand</span>Dashboard
   </div>
   <div class="topbar-actions">
+    <div class="topbar-clock" id="topbarClock" aria-label="Current time"></div>
     <div class="topbar-device-pill" id="topbarDevicePill">
       <span class="dot"></span>
       <span id="topbarDeviceText">Offline</span>
@@ -3060,6 +3067,7 @@ function renderMedList(){
       <button class="med-card-rm" onclick="removeMed(${i})" aria-label="Remove ${escHtml(m)}">×</button>
     </div>`;
   }).join('');
+  if(typeof updateSidebarBadges==='function')updateSidebarBadges();
 }
 
 // Autocomplete
@@ -3584,6 +3592,7 @@ function saveHistory(r,age,sex){
   if(history.length>10)history=history.slice(0,10);
   try{localStorage.setItem('shv6',JSON.stringify(history));}catch(e){}
   renderHistory();
+  if(typeof updateSidebarBadges==='function')updateSidebarBadges();
 }
 function renderHistory(){
   const list=document.getElementById('histList');if(!list)return;
@@ -4807,6 +4816,44 @@ if(lang==='fi'){document.getElementById('langBtn').textContent='🇬🇧 English
 buildBodyParts();buildSymPanels();renderHistory();renderAidGrid();renderTips();renderReminders();
 // Init checker enhancements (tab may not be active yet, so just pre-render chips + hero)
 setTimeout(()=>{chkRefreshHeroStrip();buildQuickChips();},200);
+
+// ===== TOPBAR LIVE CLOCK =====
+function updateTopbarClock(){
+  const el=document.getElementById('topbarClock');if(!el)return;
+  const now=new Date();
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  const s=String(now.getSeconds()).padStart(2,'0');
+  el.textContent=h+':'+m+':'+s;
+}
+updateTopbarClock();
+setInterval(updateTopbarClock,1000);
+
+// ===== SIDEBAR COLLAPSE (desktop) =====
+let sidebarCollapsed=false;
+function toggleSidebarCollapse(){
+  sidebarCollapsed=!sidebarCollapsed;
+  const sb=document.getElementById('appSidebar');
+  if(sb)sb.classList.toggle('collapsed',sidebarCollapsed);
+  try{localStorage.setItem('shSidebarCollapsed',sidebarCollapsed?'1':'0');}catch(e){}
+}
+// Restore collapse state
+try{if(localStorage.getItem('shSidebarCollapsed')==='1'&&window.innerWidth>768){sidebarCollapsed=true;document.getElementById('appSidebar')?.classList.add('collapsed');}}catch(e){}
+
+// ===== SIDEBAR BADGE UPDATER =====
+function updateSidebarBadges(){
+  // Checker: show count of recent history entries (up to 9)
+  const checkerBadge=document.getElementById('snav-checker-num');
+  if(checkerBadge){const n=history.length;if(n>0){checkerBadge.textContent=n>9?'9+':n;checkerBadge.style.display='inline-flex';}else{checkerBadge.style.display='none';}}
+  // Reminders: show due/upcoming count
+  const remBadge=document.getElementById('snav-reminders-num');
+  if(remBadge){const now=new Date();const dueCount=reminders.filter(r=>{if(!r.time)return false;const[hh,mm]=r.time.split(':').map(Number);const t=new Date();t.setHours(hh,mm,0,0);return Math.abs(t-now)<3600000;}).length;if(dueCount>0){remBadge.textContent=dueCount;remBadge.style.display='inline-flex';}else{remBadge.style.display='none';}}
+  // Meds: show added med count
+  const medBadge=document.getElementById('snav-meds-num');
+  if(medBadge){const n=currentMeds.length;if(n>0){medBadge.textContent=n;medBadge.style.background='#3b82f6';medBadge.style.display='inline-flex';}else{medBadge.style.display='none';}}
+}
+updateSidebarBadges();
+setInterval(updateSidebarBadges,30000);
 document.getElementById('histCard').style.display='block';
 // Check reminders every minute for browser notifications
 setInterval(()=>{
@@ -4962,6 +5009,27 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 .aic-send{width:34px;height:34px;border-radius:10px;background:var(--primary);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;}
 .aic-send:hover{background:var(--violet);}
 @media(max-width:480px){#aiChatFab{bottom:16px;right:16px;width:46px;height:46px;}#aiChatPanel{bottom:76px;right:8px;}}
+/* Topbar clock */
+.topbar-clock{font-size:12px;font-weight:700;color:var(--text2);font-family:var(--font-mono,monospace);letter-spacing:.04em;padding:4px 8px;background:var(--surface2);border-radius:7px;min-width:52px;text-align:center}
+/* Sidebar collapse button */
+.sidebar-collapse-btn{margin-left:auto;width:26px;height:26px;border-radius:7px;background:transparent;border:none;color:rgba(255,255,255,.45);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;flex-shrink:0}
+.sidebar-collapse-btn:hover{background:rgba(255,255,255,.1);color:white}
+@media(max-width:768px){.sidebar-collapse-btn{display:none}}
+/* Sidebar icon-only (collapsed) mode — desktop only */
+@media(min-width:769px){
+  .sidebar.collapsed{width:60px}
+  .sidebar.collapsed .sidebar-logo-text{display:none}
+  .sidebar.collapsed .snav-item span:not(.snav-badge):not(.snav-num){display:none}
+  .sidebar.collapsed .sidebar-section{visibility:hidden;height:16px;overflow:hidden}
+  .sidebar.collapsed .sfooter-btn span{display:none}
+  .sidebar.collapsed .sidebar-footer{flex-direction:column;gap:4px}
+  .sidebar.collapsed .snav-item{justify-content:center;padding:11px}
+  .sidebar.collapsed .snav-num{position:absolute;top:4px;right:4px}
+  .sidebar.collapsed .snav-item{position:relative}
+  .sidebar.collapsed #sidebarCollapseIcon{transform:rotate(180deg)}
+}
+/* Sidebar notification num badges */
+.snav-num{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:10px;font-weight:800;background:#ef4444;color:white;line-height:1;margin-left:auto}
 /* Medication tab upgrades */
 .med-add-wrap{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
 .med-input-wrap{position:relative;flex:1}
