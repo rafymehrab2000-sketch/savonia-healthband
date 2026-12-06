@@ -1141,7 +1141,7 @@ textarea:focus{outline:none;border-color:var(--primary);background:var(--surface
   <span class="mode-label tl" data-en="AI Mode:" data-fi="AI-tila:">AI Mode:</span>
   <div class="mode-toggle" role="group" aria-label="Select mode">
     <button class="mt-btn" id="btnOffline" onclick="setMode('offline')" aria-pressed="false">📱 <span class="tl" data-en="Offline" data-fi="Offline">Offline</span></button>
-    <button class="mt-btn active-off" id="btnAI" onclick="setMode('ai')" aria-pressed="true">✨ Gemini AI</button>
+    <button class="mt-btn active-ai" id="btnAI" onclick="setMode('ai')" aria-pressed="true">✨ Gemini AI</button>
   </div>
   <div class="api-row" id="apiRow" style="display:none">
     <input type="password" class="api-input" id="apiKeyInput" placeholder="Paste free Gemini API key..." aria-label="Gemini API key"/>
@@ -1150,7 +1150,7 @@ textarea:focus{outline:none;border-color:var(--primary);background:var(--surface
   </div>
   <div class="mode-status ms-ai" id="modeStatus" aria-live="polite">
     <div class="ms-dot" aria-hidden="true"></div>
-    <span id="modeStatusText">Offline mode</span>
+    <span id="modeStatusText">Gemini AI ready ✓</span>
   </div>
 </div>
 
