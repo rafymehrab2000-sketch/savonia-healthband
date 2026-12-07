@@ -5683,16 +5683,16 @@ async function aiaSend(){
     currentMeds.length?`${currentMeds.length} active medications`:'',
   ].filter(Boolean).join(', ');
 
-  const geminiKey=localStorage.getItem('geminiKey')||'';
-  if(!geminiKey){
-    aiaAppendMsg('bot',tl('Please set your Gemini API key in the Vitals tab to enable AI responses. Without it, I can still show your health data in the context panel on the right.','Aseta Gemini API-avaimesi Vitaalit-välilehdellä ottaaksesi AI-vastaukset käyttöön. Ilman sitä voin silti näyttää terveystietosi oikealla puolella.'));
+  // Use in-memory geminiApiKey (includes hardcoded fallback), not raw localStorage
+  if(!geminiApiKey){
+    aiaAppendMsg('bot',tl('Gemini AI is not available. Please contact support.','Gemini AI ei ole käytettävissä.'));
     return;
   }
 
   const thinking=aiaAppendMsg('thinking',tl('Thinking...','Ajattelee...'));
   const systemPrompt=`You are a helpful, friendly AI health assistant for a wearable health monitoring app. The user's current vitals and context: ${contextStr||'No live data available'}. Keep responses concise, clear and empathetic. Always remind users to consult a doctor for medical decisions.`;
   try{
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`,{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents:[{role:'user',parts:[{text:systemPrompt+'\n\nUser: '+msg}]}],generationConfig:{maxOutputTokens:400,temperature:.7}})
     });
