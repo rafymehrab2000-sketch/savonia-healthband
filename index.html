@@ -2366,29 +2366,29 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       Cover the rear camera with your fingertip. The app reads the red-channel pulse to estimate heart rate.
     </p>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-      <button id="ppgStartBtn" onclick="ppgStart()" style="padding:9px 18px;background:var(--red);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer">
+      <button id="ppgStartBtn" onclick="ppgStart()" class="vt-btn vt-btn-red">
         ❤️ <span class="tl" data-en="Start Measurement" data-fi="Aloita mittaus">Start Measurement</span>
       </button>
-      <button id="ppgStopBtn" onclick="ppgStop()" style="display:none;padding:9px 18px;background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-weight:700;cursor:pointer">
+      <button id="ppgStopBtn" onclick="ppgStop()" class="vt-btn vt-btn-ghost" style="display:none">
         ■ <span class="tl" data-en="Stop" data-fi="Lopeta">Stop</span>
       </button>
       <div id="ppgStatus" style="font-size:13px;color:var(--text2)"></div>
     </div>
     <video id="ppgVideo" autoplay playsinline muted style="display:none;width:1px;height:1px;position:absolute;opacity:0" aria-hidden="true"></video>
     <canvas id="ppgCanvas" width="1" height="1" style="display:none" aria-hidden="true"></canvas>
-    <div id="ppgLiveBox" style="display:none;background:var(--red-light);border:2px solid var(--red-border);border-radius:12px;padding:14px;text-align:center">
-      <div id="ppgBpm" style="font-size:40px;font-weight:900;color:var(--red);line-height:1">--</div>
-      <div style="font-size:12px;font-weight:700;color:var(--red);margin-top:3px">BPM</div>
-      <div id="ppgBar" style="margin-top:10px;height:34px;background:var(--surface2);border-radius:8px;overflow:hidden;position:relative">
+    <div id="ppgLiveBox" class="ppg-live-box" style="display:none">
+      <div id="ppgBpm" class="ppg-live-bpm">--</div>
+      <div class="ppg-live-unit">BPM</div>
+      <div class="ppg-wave-wrap" id="ppgBar">
         <canvas id="ppgWave" width="400" height="34" style="width:100%;height:34px"></canvas>
       </div>
       <div id="ppgCountdown" style="margin-top:7px;font-size:11.5px;color:var(--text2)"></div>
     </div>
-    <div id="ppgResult" style="display:none;margin-top:11px;background:var(--green-light);border:1.5px solid var(--green-border);border-radius:10px;padding:12px;text-align:center">
-      <div id="ppgFinalBpm" style="font-size:32px;font-weight:900;color:var(--green)">--</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green)">BPM</div>
+    <div id="ppgResult" class="ppg-result-box" style="display:none">
+      <div id="ppgFinalBpm" class="ppg-result-bpm">--</div>
+      <div class="ppg-result-unit">BPM</div>
       <div id="ppgFinalNote" style="font-size:12px;color:var(--text2);margin-top:5px"></div>
-      <button onclick="document.getElementById('v2-hr').value=document.getElementById('ppgFinalBpm').textContent;checkVital2('hr')" style="margin-top:9px;padding:7px 16px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">
+      <button onclick="document.getElementById('v2-hr').value=document.getElementById('ppgFinalBpm').textContent;checkVital2('hr')" class="vt-btn vt-btn-red" style="margin-top:9px;font-size:12px">
         ↑ <span class="tl" data-en="Use in Vitals Monitor" data-fi="Käytä vitaalimittarissa">Use in Vitals Monitor</span>
       </button>
     </div>
@@ -2406,10 +2406,10 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       Uses your phone's accelerometer. Detects a sudden impact (&gt;2.5 g) followed by 2 s of stillness — a fall signature.
     </p>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-      <button id="fallStartBtn" onclick="fallDetectionStart()" style="padding:9px 18px;background:var(--yellow);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer">
+      <button id="fallStartBtn" onclick="fallDetectionStart()" class="vt-btn vt-btn-yellow">
         🤸 <span class="tl" data-en="Enable Fall Detection" data-fi="Ota kaatumistunnistus käyttöön">Enable Fall Detection</span>
       </button>
-      <button id="fallStopBtn" onclick="fallDetectionStop()" style="display:none;padding:9px 18px;background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-weight:700;cursor:pointer">
+      <button id="fallStopBtn" onclick="fallDetectionStop()" class="vt-btn vt-btn-ghost" style="display:none">
         ■ <span class="tl" data-en="Disable" data-fi="Poista käytöstä">Disable</span>
       </button>
       <div id="fallStatus" style="font-size:12.5px;color:var(--text2)"></div>
@@ -4081,7 +4081,7 @@ function renderDashboard(){
         <div class="ov-alerts-title">${tl('Active Alerts','Aktiiviset hälytykset')}</div>
         ${alerts.length===0
           ?`<div class="ov-no-alerts">✅ ${tl('All vitals normal','Kaikki vitaalit normaalit')}</div>`
-          :alerts.map(a=>`<div class="ov-alert-item"><span style="color:${escHtml(a.col)}">${a.icon}</span><span>${escHtml(a.msg)}</span></div>`).join('')
+          :alerts.map(a=>`<div class="ov-alert-item"><span class="${a.col.includes('--red')?'ov-alert-icon-red':'ov-alert-icon-yellow'}">${a.icon}</span><span>${escHtml(a.msg)}</span></div>`).join('')
         }
         ${nextRem?`<div class="dash-next-rem">
           <span style="font-size:14px">⏰</span>
@@ -4089,7 +4089,7 @@ function renderDashboard(){
             <div style="font-size:11.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(nextRem.med)}</div>
             <div style="font-size:10.5px;color:var(--text2)">${nextRem.time} · ${nextRem.diff>0?tl(`in ${nextRem.diff<60?nextRem.diff+' min':Math.round(nextRem.diff/60)+'h'}`,'pian'):tl('overdue','myöhässä')}</div>
           </div>
-          <button onclick="switchTab('reminders')" style="font-size:11px;padding:4px 8px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:var(--text2);cursor:pointer">${tl('View','Näytä')}</button>
+          <button onclick="switchTab('reminders')" class="dash-btn-secondary" style="font-size:11px;padding:4px 8px">${tl('View','Näytä')}</button>
         </div>`:''}
         <div class="ov-alerts-footer">
           ${tl('Checks:','Tarkistuksia:')} <strong>${history.length}</strong> &nbsp;·&nbsp;
@@ -4119,8 +4119,8 @@ function renderDashboard(){
           <span class="ov-device-val">ESP32-S3</span>
         </div>
         <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap">
-          <button onclick="switchTab('device')" style="padding:6px 13px;background:var(--primary);color:white;border:none;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">${tl('Live Monitor →','Live-seuranta →')}</button>
-          <button onclick="gdprExportData()" style="padding:6px 13px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text2);border-radius:8px;font-size:11.5px;font-weight:600;cursor:pointer">📥 ${tl('Export','Vie')}</button>
+          <button onclick="switchTab('device')" class="dash-btn-primary">${tl('Live Monitor →','Live-seuranta →')}</button>
+          <button onclick="gdprExportData()" class="dash-btn-secondary">📥 ${tl('Export','Vie')}</button>
         </div>
         ${history.length>0?`
         <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
@@ -5559,6 +5559,48 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:420px){.topbar-breadcrumb{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}}
 /* Smooth sidebar transitions */
 .sidebar{transition:transform .24s cubic-bezier(.4,0,.2,1),width .24s cubic-bezier(.4,0,.2,1);}
+
+/* === Phase 17: PPG / Fall detection / action button classes === */
+
+/* PPG sensor live and result boxes */
+.ppg-live-box{
+  background:var(--red-light);
+  border:2px solid var(--red-border);
+  border-radius:14px;padding:16px;text-align:center;
+  margin-top:10px;
+}
+.ppg-live-bpm{font-size:44px;font-weight:900;color:var(--red);line-height:1}
+.ppg-live-unit{font-size:12px;font-weight:700;color:var(--red);margin-top:3px}
+.ppg-wave-wrap{margin-top:10px;height:34px;background:var(--surface2);border-radius:8px;overflow:hidden;position:relative}
+.ppg-result-box{
+  background:var(--green-light);
+  border:1.5px solid var(--green-border);
+  border-radius:14px;padding:14px;text-align:center;
+  margin-top:12px;
+}
+.ppg-result-bpm{font-size:36px;font-weight:900;color:var(--green);line-height:1}
+.ppg-result-unit{font-size:12px;font-weight:700;color:var(--green);margin-top:3px}
+
+/* Generic action button classes used across Vitals / Dashboard */
+.vt-btn{
+  padding:9px 18px;border:none;border-radius:9px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  transition:opacity .15s,transform .1s;
+}
+.vt-btn:active{transform:scale(.97)}
+.vt-btn-red{background:var(--red);color:#fff;}
+.vt-btn-yellow{background:var(--yellow);color:#fff;}
+.vt-btn-ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border);}
+
+/* Dashboard inline buttons */
+.dash-btn-primary{padding:6px 13px;background:var(--primary);color:#000;border:none;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;transition:opacity .15s;}
+.dash-btn-primary:hover{opacity:.85}
+.dash-btn-secondary{padding:6px 13px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text2);border-radius:8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:background .15s;}
+.dash-btn-secondary:hover{background:var(--border)}
+
+/* Alert item color via CSS var, avoid inline style="color:..." */
+.ov-alert-icon-red{color:var(--red)}
+.ov-alert-icon-yellow{color:var(--yellow)}
 </style>
 </body>
 </html>
