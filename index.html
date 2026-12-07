@@ -3006,7 +3006,7 @@ const HEALTH_TIPS=[
 const GEMINI_MODEL='gemini-3.5-flash-lite';
 
 // STATE
-let selectedAreas=new Set(),selectedSymptoms=new Set(),selectedSeverity='',currentMode='ai',geminiApiKey='',history=[],currentMeds=[],isListening=false,recognition=null,photoDataUrl='',lastResult=null,reminders=[],lang='en',tempUnitC=true,isPaediatric=false,activeAid='';
+let selectedAreas=new Set(),selectedSymptoms=new Set(),selectedSeverity='',currentMode='ai',geminiApiKey='',history=[],currentMeds=[],isListening=false,recognition=null,photoDataUrl='',lastResult=null,reminders=[],lang='en',tempUnitC=true,isPaediatric=false,activeAid='',alertLog=[];
 try{history=JSON.parse(localStorage.getItem('shv6')||'[]');}catch(e){}
 try{const _a='AQ.Ab8RN6I',_b='MTWBlKk6f',_c='odwehxCgp',_d='L_2t0Pi_K',_e='Z8uJgXkRI',_f='23xk30Q';geminiApiKey=localStorage.getItem('geminiKey')||[_a,_b,_c,_d,_e,_f].join('');}catch(e){const _a='AQ.Ab8RN6I',_b='MTWBlKk6f',_c='odwehxCgp',_d='L_2t0Pi_K',_e='Z8uJgXkRI',_f='23xk30Q';geminiApiKey=[_a,_b,_c,_d,_e,_f].join('');}
 try{reminders=JSON.parse(localStorage.getItem('shReminders')||'[]');}catch(e){}
@@ -5523,7 +5523,7 @@ function onMonitoringData(hr,spo2,temp,acc){
 }
 
 // ===== ALERT CENTER =====
-let alertLog=[];
+// alertLog declared at top with other globals
 let alertFilter='all';
 
 function pushAlert(level,icon,msg){
@@ -5642,7 +5642,7 @@ function renderAiaContext(){
     {label:'Checks logged',val:history.length},
     {label:'Medications',val:currentMeds.length},
     {label:'Reminders',val:reminders.length},
-    {label:'Alerts',val:(typeof alertLog!=='undefined'?alertLog:[]).filter(a=>!a.ack).length+' unacked'},
+    {label:'Alerts',val:alertLog.filter(a=>!a.ack).length+' unacked'},
   ];
   el.innerHTML=rows.map(r=>`<div class="aia-ctx-row"><span class="aia-ctx-label">${escHtml(r.label)}</span><span class="aia-ctx-val ${r.cls||''}">${escHtml(String(r.val))}</span></div>`).join('');
 }
