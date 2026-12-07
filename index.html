@@ -5642,7 +5642,7 @@ function renderAiaContext(){
     {label:'Checks logged',val:history.length},
     {label:'Medications',val:currentMeds.length},
     {label:'Reminders',val:reminders.length},
-    {label:'Alerts',val:alertLog.filter(a=>!a.ack).length+' unacked'},
+    {label:'Alerts',val:(typeof alertLog!=='undefined'?alertLog:[]).filter(a=>!a.ack).length+' unacked'},
   ];
   el.innerHTML=rows.map(r=>`<div class="aia-ctx-row"><span class="aia-ctx-label">${escHtml(r.label)}</span><span class="aia-ctx-val ${r.cls||''}">${escHtml(String(r.val))}</span></div>`).join('');
 }
