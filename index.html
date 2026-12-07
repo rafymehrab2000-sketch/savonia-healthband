@@ -1592,13 +1592,15 @@ header{display:none!important}
 }
 
 /* ============================================================
-   OVERVIEW DASHBOARD — Phase 2
+   OVERVIEW DASHBOARD — Redesign
    ============================================================ */
-.ov-wrap{padding:0}
+.ov-wrap{padding:20px 24px;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:0}
 .ov-greeting{
-  padding:20px 24px 16px;
+  padding:20px 0 18px;
   border-bottom:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,rgba(0,180,216,.04) 0%,transparent 60%);
+  margin-bottom:18px;
 }
 .ov-greeting-text h2{font-size:18px;font-weight:800;color:var(--text);margin:0 0 2px}
 .ov-greeting-text p{font-size:12px;color:var(--text2);margin:0}
@@ -1613,10 +1615,10 @@ header{display:none!important}
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
-  padding:16px 20px;
+  padding:0 0 18px;
 }
 @media(max-width:900px){.ov-vitals{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:500px){.ov-vitals{grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}}
+@media(max-width:500px){.ov-vitals{grid-template-columns:repeat(2,1fr);gap:8px}}
 
 .vcard{
   background:var(--surface);
@@ -1657,13 +1659,21 @@ header{display:none!important}
   position:absolute;bottom:0;right:0;
   opacity:.18;pointer-events:none;
 }
+/* Dashboard section headers */
+.ov-section-hdr{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;padding:0 0 8px;margin-top:4px}
+/* Colored top accent bars — Medivora reference style */
+.vcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;background:var(--border)}
+.vcard-hr::before{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+.vcard-spo2::before{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+.vcard-temp::before{background:linear-gradient(90deg,#f97316,#fb923c)}
+.vcard-bp::before{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
 
 /* Charts + alerts row */
 .ov-middle{
   display:grid;
   grid-template-columns:1fr 320px;
   gap:12px;
-  padding:0 20px 16px;
+  padding:0 0 16px;
 }
 @media(max-width:900px){.ov-middle{grid-template-columns:1fr;}}
 
@@ -1725,7 +1735,7 @@ header{display:none!important}
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
-  padding:0 20px 20px;
+  padding:0 0 20px;
 }
 @media(max-width:700px){.ov-bottom{grid-template-columns:1fr}}
 
@@ -3994,6 +4004,7 @@ function renderDashboard(){
     </div>
 
     <!-- Quick actions -->
+    <div class="ov-section-hdr">${tl('Quick Actions','Pikavalinnat')}</div>
     <div class="dash-quick-actions">
       <button class="dash-qa-btn" onclick="switchTab('checker')">
         <span class="dash-qa-icon">🩺</span>
@@ -4014,30 +4025,32 @@ function renderDashboard(){
     </div>
 
     <!-- Vital cards row -->
+    <div class="ov-section-hdr">${tl('Live Vitals','Livenä vitaalit')}</div>
     <div class="ov-vitals">
-      <div class="vcard">
+      <div class="vcard vcard-hr">
         <div class="vcard-label">💓 ${tl('Heart Rate','Syke')}</div>
-        <div class="vcard-val">${hr!=null?hr:'—'}<span class="vcard-unit">bpm</span></div>
+        <div class="vcard-value">${hr!=null?hr:'—'}<span class="vcard-unit">bpm</span></div>
         <div class="vcard-status ${hrStatus(hr)}">${sl(hrStatus(hr))}</div>
       </div>
-      <div class="vcard">
+      <div class="vcard vcard-spo2">
         <div class="vcard-label">🫁 ${tl('SpO₂','SpO₂')}</div>
-        <div class="vcard-val">${spo2!=null?spo2:'—'}<span class="vcard-unit">%</span></div>
+        <div class="vcard-value">${spo2!=null?spo2:'—'}<span class="vcard-unit">%</span></div>
         <div class="vcard-status ${spo2Status(spo2)}">${sl(spo2Status(spo2))}</div>
       </div>
-      <div class="vcard">
+      <div class="vcard vcard-temp">
         <div class="vcard-label">🌡️ ${tl('Temperature','Lämpötila')}</div>
-        <div class="vcard-val">${temp!=null?temp.toFixed(1):'—'}<span class="vcard-unit">°C</span></div>
+        <div class="vcard-value">${temp!=null?temp.toFixed(1):'—'}<span class="vcard-unit">°C</span></div>
         <div class="vcard-status ${tempStatus(temp)}">${sl(tempStatus(temp))}</div>
       </div>
-      <div class="vcard">
+      <div class="vcard vcard-bp">
         <div class="vcard-label">🩸 ${tl('Blood Pressure','Verenpaine')}</div>
-        <div class="vcard-val">${bp!=null?(bp.s+'/'+bp.d):'—'}<span class="vcard-unit">mmHg</span></div>
+        <div class="vcard-value">${bp!=null?(bp.s+'/'+bp.d):'—'}<span class="vcard-unit">mmHg</span></div>
         <div class="vcard-status ${bpStatus(bp)}">${sl(bpStatus(bp))}</div>
       </div>
     </div>
 
     <!-- Middle: chart + alerts -->
+    <div class="ov-section-hdr">${tl('Trends & Alerts','Trendit & Hälytykset')}</div>
     <div class="ov-middle">
       <div class="ov-chart-card">
         <div class="ov-chart-header">
@@ -4714,7 +4727,7 @@ function _dashPatchVitalCards(){
   ];
   data.forEach(({key,val,fmt,unit},i)=>{
     const card=cards[i];if(!card)return;
-    const vEl=card.querySelector('.vcard-val');
+    const vEl=card.querySelector('.vcard-value');
     const sEl=card.querySelector('.vcard-status');
     const st=statusOf(key,val);
     if(vEl)vEl.innerHTML=(val>0?escHtml(String(fmt(val))):'—')+`<span class="vcard-unit">${unit}</span>`;
@@ -5754,9 +5767,9 @@ const _origDispatchVitals=typeof dispatchVitals==='function'?dispatchVitals:null
 .dash-score-lbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:1px;opacity:.85;}
 .dash-quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
 @media(max-width:600px){.dash-quick-actions{grid-template-columns:repeat(2,1fr);}}
-.dash-qa-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;cursor:pointer;color:var(--text);font-size:11.5px;font-weight:600;transition:border-color .15s,background .15s,transform .15s;text-align:center;}
-.dash-qa-btn:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-2px);}
-.dash-qa-icon{font-size:20px;}
+.dash-qa-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;cursor:pointer;color:var(--text);font-size:11.5px;font-weight:600;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;text-align:center;}
+.dash-qa-btn:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,180,216,.12);}
+.dash-qa-icon{font-size:22px;line-height:1;}
 .dash-qa-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:8px;background:rgba(239,68,68,.15);color:#ef4444;font-size:10px;font-weight:800;padding:0 3px;margin-left:3px;vertical-align:middle;}
 .dash-next-rem{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;margin:8px 0;}
 
@@ -5917,6 +5930,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mon-card-range{font-size:11px;color:var(--text3);margin-bottom:12px}
 .mon-chart-wrap{position:relative;height:70px}
 .mon-footer{display:flex;justify-content:center;padding-top:8px}
+/* Colored top accent bars on monitoring cards */
+.mon-card{position:relative;overflow:hidden;}
+.mon-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0}
+#monCardHR::before{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+#monCardSpO2::before{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+#monCardTemp::before{background:linear-gradient(90deg,#f97316,#fb923c)}
+#monCardAcc::before{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
+/* Bigger value display on monitoring cards */
+.mon-card-val{font-size:40px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px;font-family:var(--font-mono,monospace);letter-spacing:-.02em}
+.mon-card-unit{font-size:15px;font-weight:500;color:var(--text2);margin-left:5px}
 
 /* ===== ALERT CENTER TAB ===== */
 .alc-wrap{padding:20px;max-width:960px;margin:0 auto}
@@ -5936,12 +5959,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .alc-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .alc-filter-btn{padding:5px 14px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
 .alc-filter-btn.active,.alc-filter-btn:hover{background:var(--primary);border-color:var(--primary);color:#fff}
-.alc-list{display:flex;flex-direction:column;gap:10px}
-.alc-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:box-shadow .15s}
-.alc-item:hover{box-shadow:0 2px 12px rgba(0,0,0,.07)}
-.alc-item.alc-critical{border-left:4px solid #ef4444}
-.alc-item.alc-warning{border-left:4px solid #f59e0b}
-.alc-item.alc-ack{opacity:.6}
+.alc-list{display:flex;flex-direction:column;gap:8px}
+.alc-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:box-shadow .15s;position:relative;overflow:hidden}
+.alc-item:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.alc-item.alc-critical{border-left:4px solid #ef4444;background:rgba(239,68,68,.03)}
+.alc-item.alc-warning{border-left:4px solid #f59e0b;background:rgba(245,158,11,.03)}
+.alc-item.alc-ack{opacity:.55}
+[data-theme="light"] .alc-item.alc-critical{background:rgba(239,68,68,.04)}
+[data-theme="light"] .alc-item.alc-warning{background:rgba(245,158,11,.04)}
 .alc-item-icon{font-size:22px;flex-shrink:0}
 .alc-item-body{flex:1;min-width:0}
 .alc-item-msg{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px}
@@ -5958,7 +5983,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .aia-wrap{display:flex;gap:16px;padding:20px;height:calc(100vh - 90px);max-width:960px;margin:0 auto;box-sizing:border-box}
 @media(max-width:700px){.aia-wrap{flex-direction:column;height:auto}}
 .aia-left{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.aia-right{width:240px;flex-shrink:0;display:flex;flex-direction:column;gap:0}
+.aia-right{width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
 @media(max-width:700px){.aia-right{width:100%}}
 .aia-chat-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border)}
 .aia-avatar{font-size:28px;line-height:1}
@@ -5978,8 +6003,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .aia-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);flex-shrink:0}
 .aia-input{flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13.5px;outline:none;font-family:inherit}
 .aia-input:focus{border-color:var(--primary)}
-.aia-panel-title{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;padding:14px 14px 0}
-.aia-context-list{display:flex;flex-direction:column;gap:6px;padding:0 14px;overflow-y:auto}
+.aia-panel-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;padding:14px 14px 0;border-top:1px solid var(--border)}
+.aia-panel-title:first-child{border-top:none}
+.aia-context-list{display:flex;flex-direction:column;gap:4px;padding:0 14px;overflow-y:auto}
 .aia-ctx-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
 .aia-ctx-label{font-size:11.5px;color:var(--text2)}
 .aia-ctx-val{font-size:12px;font-weight:700;color:var(--text)}
