@@ -920,16 +920,18 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 
 /* PHOTO */
 .photo-zone{
-  border:1.5px dashed rgba(0,229,255,0.2);
-  border-radius:10px;
-  padding:20px;
+  border:2px dashed var(--primary);
+  border-radius:16px;
+  padding:28px 20px;
   text-align:center;
   cursor:pointer;
-  transition:border-color .2s,background .2s;
-  background:rgba(255,255,255,0.02);
+  transition:border-color .2s,background .2s,transform .15s;
+  background:color-mix(in srgb,var(--primary) 4%,var(--surface2));
   margin-bottom:12px;
+  position:relative;
 }
-.photo-zone:hover,.photo-zone.drag{border-color:rgba(0,229,255,0.5);background:rgba(0,229,255,0.05)}
+.photo-zone:hover{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--surface2));transform:translateY(-1px)}
+.photo-zone.drag{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,var(--surface2));transform:scale(1.01);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 20%,transparent)}
 .photo-zone input{display:none}
 .photo-preview{max-width:260px;max-height:190px;border-radius:10px;margin:10px auto;display:block;box-shadow:0 2px 10px rgba(0,0,0,0.12)}
 .photo-analyze-btn{
@@ -2110,9 +2112,11 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6" class="tl" data-en="Upload a clear photo of a skin condition. Requires Gemini AI mode." data-fi="Lataa selkeä kuva iho-oireesta. Vaatii Gemini AI -tilan.">Upload a clear photo of a skin condition. Requires Gemini AI mode.</p>
     <div class="photo-zone" id="photoZone" onclick="document.getElementById('photoInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)" role="button" tabindex="0" aria-label="Upload skin photo">
       <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)">
-      <div id="photoPlaceholder"><div style="font-size:38px;margin-bottom:7px">📷</div>
-        <div style="font-size:13.5px;font-weight:700;color:#4f46e5" class="tl" data-en="Click to upload or drag & drop" data-fi="Klikkaa ladataksesi tai raahaa & pudota">Click to upload or drag & drop</div>
-        <div style="font-size:11.5px;color:var(--text2);margin-top:3px">JPG, PNG, WEBP · Max 10MB</div>
+      <div id="photoPlaceholder">
+        <div style="font-size:46px;margin-bottom:10px;filter:drop-shadow(0 2px 6px rgba(99,102,241,.3))">📷</div>
+        <div style="font-size:14px;font-weight:800;color:var(--primary);margin-bottom:4px" class="tl" data-en="Click to upload or drag & drop" data-fi="Klikkaa ladataksesi tai raahaa & pudota">Click to upload or drag & drop</div>
+        <div style="font-size:12px;color:var(--text2)">JPG · PNG · WEBP &nbsp;·&nbsp; Max 10 MB</div>
+        <div style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:5px 13px;background:var(--primary);color:white;border-radius:20px;font-size:12px;font-weight:700">📁 Browse files</div>
       </div>
       <img id="photoPreview" class="photo-preview" style="display:none" alt="Uploaded skin photo">
     </div>
@@ -2403,13 +2407,37 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       </div>
     </div>
     <div id="bmiResult" style="display:none">
-      <div class="bmi-result" id="bmiResultBox">
-        <div class="bmi-num" id="bmiNum"></div><div class="bmi-cat" id="bmiCat"></div><div class="bmi-range" id="bmiRange"></div>
+      <!-- BMI Arc Gauge -->
+      <div style="display:flex;justify-content:center;margin-bottom:4px">
+        <svg id="bmiGaugeSvg" viewBox="0 0 220 130" width="220" height="130" aria-hidden="true">
+          <!-- arc segments: underweight, normal, overweight, obese -->
+          <path d="M20,110 A90,90 0 0,1 60.4,34.6" fill="none" stroke="#3b82f6" stroke-width="16" stroke-linecap="round"/>
+          <path d="M60.4,34.6 A90,90 0 0,1 142.7,22.2" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="round"/>
+          <path d="M142.7,22.2 A90,90 0 0,1 185.5,55.5" fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round"/>
+          <path d="M185.5,55.5 A90,90 0 0,1 200,110" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
+          <!-- needle -->
+          <line id="bmiNeedle" x1="110" y1="110" x2="110" y2="30" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round" transform="rotate(0,110,110)" opacity="0"/>
+          <circle cx="110" cy="110" r="5" fill="var(--text)"/>
+          <!-- value label -->
+          <text id="bmiGaugeNum" x="110" y="98" text-anchor="middle" font-size="22" font-weight="900" fill="var(--text)" font-family="var(--font-mono,monospace)"></text>
+          <text id="bmiGaugeCat" x="110" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text2)"></text>
+        </svg>
       </div>
-      <div class="bmi-scale"><div style="background:#3b82f6;flex:1.5"></div><div style="background:#22c55e;flex:2"></div><div style="background:#f59e0b;flex:1.5"></div><div style="background:#ef4444;flex:2"></div></div>
-      <div class="bmi-labels"><span>Under 18.5</span><span>18.5–25</span><span>25–30</span><span>30+</span></div>
-      <div class="bmi-labels" style="margin-top:2px"><span class="tl" data-en="Underweight" data-fi="Alipainoinen">Underweight</span><span class="tl" data-en="Normal" data-fi="Normaali">Normal</span><span class="tl" data-en="Overweight" data-fi="Ylipainoinen">Overweight</span><span class="tl" data-en="Obese" data-fi="Lihava">Obese</span></div>
-      <div id="bmiAdvice" style="margin-top:12px;border-radius:12px;padding:12px;font-size:13px;line-height:1.7"></div>
+      <!-- ideal weight range bar -->
+      <div id="bmiIdealBar" style="margin:4px 0 10px;display:none">
+        <div style="font-size:11.5px;font-weight:700;color:var(--text2);margin-bottom:5px" id="bmiIdealLabel"></div>
+        <div style="position:relative;height:8px;border-radius:4px;background:var(--border)">
+          <div id="bmiIdealFill" style="position:absolute;top:0;bottom:0;border-radius:4px;background:#22c55e;transition:all .4s ease"></div>
+          <div id="bmiWeightPtr" style="position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;border:2.5px solid white;box-shadow:0 1px 4px rgba(0,0,0,.2);transform:translateX(-50%);transition:left .4s ease"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text2);margin-top:3px">
+          <span id="bmiIdealMin"></span><span id="bmiIdealMax"></span>
+        </div>
+      </div>
+      <div id="bmiResultBox" style="border-radius:14px;padding:12px 16px;margin-bottom:10px;border:2px solid;text-align:center">
+        <div class="bmi-range" id="bmiRange"></div>
+      </div>
+      <div id="bmiAdvice" style="margin-top:0;border-radius:12px;padding:12px;font-size:13px;line-height:1.7"></div>
     </div>
   </div>
 </div>
@@ -3019,12 +3047,37 @@ function calcBMI(){
   const hCm=hUnit==='ft'?parseFloat(document.getElementById('bmiH').value)*30.48+(parseFloat(document.getElementById('bmiHIn').value)||0)*2.54:h;
   const idealLow=Math.round(18.5*(hCm/100)**2),idealHigh=Math.round(24.9*(hCm/100)**2);
   document.getElementById('bmiResult').style.display='block';
-  document.getElementById('bmiResultBox').style.cssText=`background:${bg};border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;border:2px solid ${color}`;
-  document.getElementById('bmiNum').textContent=bmiR;document.getElementById('bmiNum').style.color=color;
-  document.getElementById('bmiCat').textContent=cat;document.getElementById('bmiCat').style.color=color;
+  document.getElementById('bmiResultBox').style.cssText=`background:${bg};border-radius:14px;padding:12px 16px;margin-bottom:10px;border:2px solid ${color};text-align:center`;
   document.getElementById('bmiRange').textContent=tl(`Healthy weight for your height: ${idealLow}–${idealHigh} kg`,`Terveellinen paino pituudellesi: ${idealLow}–${idealHigh} kg`);
-  document.getElementById('bmiAdvice').style.cssText=`background:${bg};border:1.5px solid ${color};border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:var(--text3)`;
+  document.getElementById('bmiRange').style.cssText='font-size:13px;font-weight:600;color:var(--text2)';
+  document.getElementById('bmiAdvice').style.cssText=`background:${bg};border:1.5px solid ${color};border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:var(--text)`;
   document.getElementById('bmiAdvice').textContent=advice;
+  // === Gauge needle ===
+  // map BMI 10–45 to angle -90 (left) to +90 (right) degrees
+  const bmiMin=10,bmiMax=45;
+  const needleAngle=-90+Math.min(Math.max((bmi-bmiMin)/(bmiMax-bmiMin),0),1)*180;
+  const needle=document.getElementById('bmiNeedle');
+  if(needle){needle.setAttribute('transform',`rotate(${needleAngle},110,110)`);needle.style.opacity='1';needle.style.stroke=color;}
+  const gaugeNum=document.getElementById('bmiGaugeNum'),gaugeCat=document.getElementById('bmiGaugeCat');
+  if(gaugeNum){gaugeNum.textContent=bmiR;gaugeNum.setAttribute('fill',color);}
+  if(gaugeCat){gaugeCat.textContent=cat;gaugeCat.setAttribute('fill',color);}
+  // === Ideal weight bar ===
+  const wCurrent=wUnit==='lbs'?w/0.453592:w; // actual weight in kg
+  const rangeMin=idealLow-10,rangeMax=idealHigh+10;
+  const pct=(v)=>Math.min(Math.max((v-rangeMin)/(rangeMax-rangeMin)*100,0),100);
+  const idealBarEl=document.getElementById('bmiIdealBar');
+  if(idealBarEl){
+    idealBarEl.style.display='block';
+    document.getElementById('bmiIdealLabel').textContent=tl(`Your weight: ${Math.round(wCurrent)} kg  ·  Ideal: ${idealLow}–${idealHigh} kg`,`Painosi: ${Math.round(wCurrent)} kg  ·  Tavoite: ${idealLow}–${idealHigh} kg`);
+    document.getElementById('bmiIdealMin').textContent=rangeMin+' kg';
+    document.getElementById('bmiIdealMax').textContent=rangeMax+' kg';
+    const fill=document.getElementById('bmiIdealFill');
+    fill.style.left=pct(idealLow)+'%';
+    fill.style.width=(pct(idealHigh)-pct(idealLow))+'%';
+    const ptr=document.getElementById('bmiWeightPtr');
+    ptr.style.left=pct(wCurrent)+'%';
+    ptr.style.background=color;
+  }
 }
 
 // REMINDERS
