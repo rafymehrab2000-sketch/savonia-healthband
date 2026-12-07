@@ -2670,8 +2670,8 @@ header{display:none!important}
         <div id="aiaContext" class="aia-context-list"></div>
       </div>
       <div class="aia-right-section">
-        <div class="aia-right-sec-title">⚙️ <span class="tl" data-en="Gemini Setup" data-fi="Gemini">Gemini</span></div>
-        <button class="btn btn-sm btn-ghost" onclick="switchTab('vitals')" style="margin-top:8px;width:100%;font-size:12px">🔑 <span class="tl" data-en="Configure API Key" data-fi="Aseta avain">Configure API Key</span></button>
+        <div class="aia-right-sec-title">⚙️ <span class="tl" data-en="Gemini Status" data-fi="Gemini-tila">Gemini Status</span></div>
+        <div id="aiaGeminiStatus" class="aia-gem-status" style="margin-top:8px;display:flex;align-items:center;gap:6px;font-size:12px"></div>
       </div>
       <div class="aia-insight-card">
         <div class="aia-insight-title tl" data-en="AI Health Insights" data-fi="AI-terveysvinkit">AI Health Insights</div>
@@ -3099,8 +3099,10 @@ function setMode(mode){
   document.getElementById('btnAI').className='mt-btn'+(mode==='ai'?' active-ai':'');
   document.getElementById('btnOffline').setAttribute('aria-pressed',mode==='offline');
   document.getElementById('btnAI').setAttribute('aria-pressed',mode==='ai');
-  document.getElementById('apiRow').style.display=mode==='ai'?'flex':'none';
-  if(mode==='ai'&&geminiApiKey)document.getElementById('apiKeyInput').value='•'.repeat(20);
+  // Only show the API row if switching to AI mode AND there is no key at all
+  const apiRow=document.getElementById('apiRow');
+  if(apiRow)apiRow.style.display=(mode==='ai'&&!geminiApiKey)?'flex':'none';
+  if(mode==='ai'&&geminiApiKey){const inp=document.getElementById('apiKeyInput');if(inp)inp.value='•'.repeat(20);}
   const ms=document.getElementById('modeStatus'),mst=document.getElementById('modeStatusText');
   if(mode==='offline'){ms.className='mode-status ms-offline';mst.textContent=tl('Offline mode','Offline-tila');}
   else{ms.className='mode-status ms-ai';mst.textContent=geminiApiKey?tl('Gemini AI ready ✓','Gemini AI valmis ✓'):tl('Enter API key','Syötä API-avain');}
@@ -5647,8 +5649,8 @@ function renderAiaContext(){
 
 function renderAiaGeminiStatus(){
   const el=document.getElementById('aiaGeminiStatus');if(!el)return;
-  const key=localStorage.getItem('geminiKey')||'';
-  el.innerHTML=key?`<div class="aia-gem-dot"></div><span>${tl('Gemini connected','Gemini yhdistetty')}</span>`:`<div class="aia-gem-dot off"></div><span>${tl('No Gemini key set','Gemini-avainta ei asetettu')}</span>`;
+  // Use in-memory geminiApiKey (which includes hardcoded fallback), not raw localStorage
+  el.innerHTML=geminiApiKey?`<div class="aia-gem-dot"></div><span>${tl('Gemini connected','Gemini yhdistetty')}</span>`:`<div class="aia-gem-dot off"></div><span>${tl('No Gemini key set','Gemini-avainta ei asetettu')}</span>`;
 }
 
 function aiaNewChat(){
