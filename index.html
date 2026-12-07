@@ -563,6 +563,10 @@ html{scroll-behavior:smooth}
 .fg input:focus,.fg select:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,229,255,0.04)}
 .ped-note{background:var(--yellow-light);border:1.5px solid var(--yellow-border);border-radius:10px;padding:8px 12px;font-size:12px;color:#92400e;margin-bottom:10px;display:none}
 [data-theme="dark"] .ped-note{color:var(--yellow)}
+[data-theme="dark"] .fg select{background:var(--surface2);color:var(--text);border-color:rgba(0,229,255,0.2)}
+[data-theme="dark"] .fg select option{background:var(--surface2);color:var(--text)}
+[data-theme="light"] .fg select{background:#fff;color:var(--text);border-color:rgba(5,150,80,0.2)}
+[data-theme="light"] .fg select option{background:#fff;color:var(--text)}
 
 /* AGE RECOMMENDATION BANNER */
 .age-band{border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;margin-bottom:12px;display:none;line-height:1.5}
@@ -661,6 +665,7 @@ html{scroll-behavior:smooth}
 .timeline-sym{flex:1;color:var(--text3)}
 .timeline-when{padding:3px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:11.5px;background:var(--surface2);color:var(--text);cursor:pointer}
 .timeline-when:focus{outline:none;border-color:var(--primary)}
+.timeline-when option{background:var(--surface2);color:var(--text)}
 
 /* SYMPTOM SEARCH */
 .sym-search-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
@@ -6193,6 +6198,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .alc-chip-pend.active,.alc-chip-pend:hover{background:#ef4444;border-color:#ef4444;color:#fff}
 .alc-chip-acked.active,.alc-chip-acked:hover{background:#22c55e;border-color:#22c55e;color:#fff}
 .alc-select{width:100%;padding:7px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer;outline:none;font-family:inherit}
+.alc-select option{background:var(--surface2);color:var(--text)}
 .alc-clear-btn{width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer}
 .alc-clear-btn:hover{border-color:#ef4444;color:#ef4444}
 /* Table */
