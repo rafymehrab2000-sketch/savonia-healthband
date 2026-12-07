@@ -5692,7 +5692,7 @@ async function aiaSend(){
   const thinking=aiaAppendMsg('thinking',tl('Thinking...','Ajattelee...'));
   const systemPrompt=`You are a helpful, friendly AI health assistant for a wearable health monitoring app. The user's current vitals and context: ${contextStr||'No live data available'}. Keep responses concise, clear and empathetic. Always remind users to consult a doctor for medical decisions.`;
   try{
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`,{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents:[{role:'user',parts:[{text:systemPrompt+'\n\nUser: '+msg}]}],generationConfig:{maxOutputTokens:400,temperature:.7}})
     });
