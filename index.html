@@ -1894,7 +1894,7 @@ header{display:none!important}
 
   <div class="sidebar-footer">
     <button class="sfooter-btn" onclick="toggleLang()" id="langBtn" aria-label="Toggle language">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a9 9 0 0 1 0 20"/></svg>
+      <span id="langFlagIcon" style="font-size:16px;line-height:1">🇫🇮</span>
       <span id="langBtnLabel">🇫🇮 Suomi</span>
     </button>
     <button class="sfooter-btn" onclick="toggleDark()" id="darkBtn" aria-label="Toggle dark mode">
@@ -2771,7 +2771,7 @@ try{lang=localStorage.getItem('shLang')||'en';}catch(e){}
 try{const dark=localStorage.getItem('shDark');if(dark==='1')document.documentElement.setAttribute('data-theme','dark');}catch(e){}
 
 // LANGUAGE
-function toggleLang(){lang=lang==='en'?'fi':'en';localStorage.setItem('shLang',lang);applyLang();const lbl=document.getElementById('langBtnLabel');if(lbl)lbl.textContent=lang==='en'?'🇫🇮 Suomi':'🇬🇧 English';// update topbar title for current tab
+function toggleLang(){lang=lang==='en'?'fi':'en';localStorage.setItem('shLang',lang);applyLang();const lbl=document.getElementById('langBtnLabel');if(lbl)lbl.textContent=lang==='en'?'🇫🇮 Suomi':'🇬🇧 English';const flg=document.getElementById('langFlagIcon');if(flg)flg.textContent=lang==='en'?'🇫🇮':'🇬🇧';// update topbar title for current tab
 const curTab=document.querySelector('.tab-panel.active');if(curTab){const tid=curTab.id.replace('tab-','');const titles=TAB_TITLES[tid];const tb=document.getElementById('topbarTitle');if(titles&&tb)tb.innerHTML='<span>HealthBand</span>'+(lang==='fi'?titles.fi:titles.en);}}
 function applyLang(){
   document.querySelectorAll('.tl').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)el.textContent=t;});
@@ -5050,7 +5050,7 @@ function runEvaluation(){
 
 // INIT
 initDark();
-if(lang==='fi'){const _lbl=document.getElementById('langBtnLabel');if(_lbl)_lbl.textContent='🇬🇧 English';applyLang();}
+if(lang==='fi'){const _lbl=document.getElementById('langBtnLabel');if(_lbl)_lbl.textContent='🇬🇧 English';const _flg=document.getElementById('langFlagIcon');if(_flg)_flg.textContent='🇬🇧';applyLang();}
 buildBodyParts();buildSymPanels();renderHistory();renderAidGrid();renderTips();renderReminders();
 // Init checker enhancements (tab may not be active yet, so just pre-render chips + hero)
 setTimeout(()=>{chkRefreshHeroStrip();buildQuickChips();},200);
