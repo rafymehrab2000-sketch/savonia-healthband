@@ -2397,8 +2397,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       <button onclick="addReminder()" style="padding:9px 16px;background:var(--primary);color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;height:38px">+ <span class="tl" data-en="Add" data-fi="Lisää">Add</span></button>
     </div>
     <div id="reminderList" class="reminder-list" aria-live="polite"></div>
-    <div style="background:var(--surface2);border-radius:10px;padding:11px;margin-top:14px;font-size:12px;color:var(--text2);line-height:1.6">
-      💡 <span class="tl" data-en="Reminders are stored on this device only. Enable browser notifications for real-time alerts." data-fi="Muistutukset tallennetaan vain tälle laitteelle. Ota selaimen ilmoitukset käyttöön reaaliaikaisille hälytyksille.">Reminders are stored on this device only. Enable browser notifications for real-time alerts.</span>
+    <div id="remNotifBar" style="display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:10px;padding:11px 13px;margin-top:14px;font-size:12px;color:var(--text2);line-height:1.5;flex-wrap:wrap">
+      <span style="flex:1;min-width:0">🔔 <span class="tl" data-en="Enable browser notifications for real-time medication alerts." data-fi="Ota selaimen ilmoitukset käyttöön lääkemuistutuksia varten.">Enable browser notifications for real-time medication alerts.</span></span>
+      <button id="remNotifBtn" onclick="remRequestNotif()" style="padding:6px 13px;background:var(--primary);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap" class="tl" data-en="Enable Notifications" data-fi="Ota ilmoitukset käyttöön">Enable Notifications</button>
     </div>
   </div>
 </div>
@@ -2962,13 +2963,58 @@ function removeReminder(id){reminders=reminders.filter(r=>r.id!==id);saveReminde
 function saveReminders(){try{localStorage.setItem('shReminders',JSON.stringify(reminders));}catch(e){}}
 function renderReminders(){
   const list=document.getElementById('reminderList');if(!list)return;
-  if(!reminders.length){list.innerHTML=`<div style="text-align:center;padding:20px;color:var(--text2);font-size:13px">${tl('No reminders set yet.','Ei asetettuja muistutuksia.')}</div>`;return;}
+  // Update notification bar state
+  const bar=document.getElementById('remNotifBar'),btn=document.getElementById('remNotifBtn');
+  if(bar&&btn){
+    if(!('Notification'in window)||Notification.permission==='denied'){bar.style.display='none';}
+    else if(Notification.permission==='granted'){bar.innerHTML='<span style="color:var(--ok,#22c55e)">✅ <span class="tl" data-en="Notifications enabled." data-fi="Ilmoitukset käytössä.">Notifications enabled.</span></span>';}
+  }
+  if(!reminders.length){
+    list.innerHTML=`<div class="rem-empty"><div style="font-size:36px;margin-bottom:8px">⏰</div><div style="font-weight:600;margin-bottom:4px;color:var(--text)">${tl('No reminders yet','Ei muistutuksia vielä')}</div><div style="font-size:12px;color:var(--text2)">${tl('Add your first medication reminder above.','Lisää ensimmäinen lääkemuistutuksesi yllä.')}</div></div>`;
+    return;
+  }
   const now=new Date(),nowMins=now.getHours()*60+now.getMinutes();
   list.innerHTML=reminders.map(r=>{
-    const [h,m]=r.time.split(':').map(Number);const rMins=h*60+m;
-    const diff=rMins-nowMins;const isDue=Math.abs(diff)<=30;
-    return`<div class="reminder-item"><div><div class="reminder-name">💊 ${escHtml(r.med)}</div><div class="reminder-time">🕐 ${r.time} daily</div></div><span class="reminder-status ${isDue?'reminder-due':'reminder-ok'}">${isDue?tl('Due soon','Kohta aika'):tl('Scheduled','Ajastettu')}</span><button class="reminder-del" onclick="removeReminder(${r.id})" aria-label="Remove reminder">×</button></div>`;
+    const [h,m]=r.time.split(':').map(Number);
+    const rMins=h*60+m;
+    let diff=rMins-nowMins;
+    // wrap around midnight
+    if(diff<-720)diff+=1440;
+    if(diff>720)diff-=1440;
+    const absDiff=Math.abs(diff);
+    const isPast=diff<0&&absDiff>5;
+    const isDue=absDiff<=30;
+    // countdown label
+    let cdLabel,cdClass;
+    if(absDiff<=2){cdLabel=tl('Due now!','Nyt!');cdClass='rem-status-now';}
+    else if(isDue&&!isPast){cdLabel=tl(`in ${absDiff} min`,`${absDiff} min kuluttua`);cdClass='rem-status-soon';}
+    else if(isPast&&absDiff<120){cdLabel=tl(`${absDiff} min ago`,`${absDiff} min sitten`);cdClass='rem-status-past';}
+    else{
+      const hrs=Math.round(absDiff/60);
+      cdLabel=diff>0?tl(`in ${hrs}h`,`${hrs}h kuluttua`):tl(`${hrs}h ago`,`${hrs}h sitten`);
+      cdClass='rem-status-ok';
+    }
+    const pct=Math.max(0,Math.min(100,100-absDiff/720*100));
+    const med=escHtml(r.med);
+    const icon=(MED_INFO&&MED_INFO[r.med.toLowerCase()])?MED_INFO[r.med.toLowerCase()].icon:'💊';
+    return`<div class="rem-card ${isDue&&!isPast?'rem-card-due':''}">
+  <div class="rem-card-icon">${icon}</div>
+  <div class="rem-card-body">
+    <div class="rem-card-name">${med}</div>
+    <div class="rem-card-time">🕐 ${r.time} · daily</div>
+    <div class="rem-progress-wrap"><div class="rem-progress-bar" style="width:${pct}%"></div></div>
+  </div>
+  <div class="rem-card-right">
+    <span class="rem-status ${cdClass}">${cdLabel}</span>
+    <button class="rem-del-btn" onclick="removeReminder(${r.id})" aria-label="Remove reminder" title="Remove">✕</button>
+  </div>
+</div>`;
   }).join('');
+}
+async function remRequestNotif(){
+  if(!('Notification'in window))return;
+  await Notification.requestPermission();
+  renderReminders();
 }
 async function requestNotificationPermission(){if('Notification'in window&&Notification.permission==='default'){await Notification.requestPermission();}}
 
@@ -2981,16 +3027,60 @@ function renderTips(){
 // FIRST AID
 function renderAidGrid(){
   const grid=document.getElementById('aidGrid');if(!grid||grid.children.length>0)return;
-  const aidCards=[{key:'cpr',icon:'❤️‍🔥',title:'CPR'},{key:'choking',icon:'😮‍💨',title:tl('Choking','Tukehtuminen')},{key:'burn',icon:'🔥',title:tl('Burns','Palovammat')},{key:'cut',icon:'🩹',title:tl('Bleeding','Verenvuoto')},{key:'fracture',icon:'🦴',title:tl('Fractures','Murtumat')},{key:'seizure',icon:'⚡',title:tl('Seizures','Kouristukset')},{key:'stroke',icon:'🧠',title:tl('Stroke','Aivohalvaus')},{key:'heartattack',icon:'💔',title:tl('Heart Attack','Sydänkohtaus')},{key:'allergic',icon:'🐝',title:tl('Anaphylaxis','Anafylaksia')},{key:'diabetic',icon:'🍬',title:tl('Diabetic','Diabeettinen')},{key:'nosebleed',icon:'🩸',title:tl('Nosebleed','Nenäverenvuoto')},{key:'drowning',icon:'🌊',title:tl('Drowning','Hukkuminen')}];
-  grid.innerHTML=aidCards.map(c=>`<div class="aid-card" onclick="showAid('${c.key}')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')showAid('${c.key}')"><div class="aid-icon" aria-hidden="true">${c.icon}</div><div class="aid-title">${c.title}</div></div>`).join('');
+  const aidCards=[
+    {key:'cpr',icon:'❤️‍🔥',title:'CPR',color:'#ef4444'},
+    {key:'choking',icon:'😮‍💨',title:tl('Choking','Tukehtuminen'),color:'#f97316'},
+    {key:'burn',icon:'🔥',title:tl('Burns','Palovammat'),color:'#f59e0b'},
+    {key:'cut',icon:'🩹',title:tl('Bleeding','Verenvuoto'),color:'#ef4444'},
+    {key:'fracture',icon:'🦴',title:tl('Fractures','Murtumat'),color:'#8b5cf6'},
+    {key:'seizure',icon:'⚡',title:tl('Seizures','Kouristukset'),color:'#f59e0b'},
+    {key:'stroke',icon:'🧠',title:tl('Stroke','Aivohalvaus'),color:'#ec4899'},
+    {key:'heartattack',icon:'💔',title:tl('Heart Attack','Sydänkohtaus'),color:'#ef4444'},
+    {key:'allergic',icon:'🐝',title:tl('Anaphylaxis','Anafylaksia'),color:'#f97316'},
+    {key:'diabetic',icon:'🍬',title:tl('Diabetic Emrg.','Diabeettinen'),color:'#3b82f6'},
+    {key:'nosebleed',icon:'🩸',title:tl('Nosebleed','Nenäverenvuoto'),color:'#ef4444'},
+    {key:'drowning',icon:'🌊',title:tl('Drowning','Hukkuminen'),color:'#06b6d4'}
+  ];
+  grid.innerHTML=aidCards.map(c=>`<div class="aid-card" onclick="showAid('${c.key}')" tabindex="0" role="button" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')showAid('${c.key}')" data-aid-key="${c.key}"><div class="aid-icon" aria-hidden="true" style="color:${c.color}">${c.icon}</div><div class="aid-title">${c.title}</div></div>`).join('');
 }
 function showAid(key){
   const data=AID_DATA[key];if(!data)return;
-  if(activeAid===key){document.getElementById('aidPanel').className='aid-panel';document.querySelectorAll('.aid-card').forEach(c=>c.classList.remove('active'));activeAid='';return;}
-  activeAid=key;document.querySelectorAll('.aid-card').forEach(c=>c.classList.remove('active'));
-  document.querySelectorAll('.aid-card').forEach(c=>{if(c.querySelector('.aid-title')?.textContent===data.title.split('—')[0].trim()||c.onclick?.toString().includes(`'${key}'`))c.classList.add('active');});
-  document.getElementById('aidPanel').className='aid-panel show';
-  document.getElementById('aidPanel').innerHTML=`<div class="aid-emergency" role="alert">${data.emergency}</div><div style="font-size:13.5px;font-weight:800;color:var(--text);margin-bottom:11px">${data.title}</div>${data.steps.map((s,i)=>`<div class="aid-step"><div class="aid-num" aria-hidden="true">${i+1}</div><div class="aid-text">${s}</div></div>`).join('')}`;
+  const panel=document.getElementById('aidPanel');
+  // toggle
+  if(activeAid===key){
+    panel.className='aid-panel';
+    panel.style.maxHeight='0';
+    document.querySelectorAll('.aid-card').forEach(c=>{c.classList.remove('active');c.setAttribute('aria-expanded','false');});
+    activeAid='';
+    return;
+  }
+  activeAid=key;
+  document.querySelectorAll('.aid-card').forEach(c=>{
+    const isThis=c.dataset.aidKey===key;
+    c.classList.toggle('active',isThis);
+    c.setAttribute('aria-expanded',isThis?'true':'false');
+  });
+  // scroll panel into view
+  panel.className='aid-panel show';
+  panel.innerHTML=`
+<div class="aid-panel-header">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:28px">${data.icon||''}</span>
+    <div>
+      <div style="font-size:15px;font-weight:800;color:var(--text)">${data.title}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:1px">${data.steps.length} ${tl('steps','vaihetta')}</div>
+    </div>
+  </div>
+  <button onclick="showAid('${key}')" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--text2);padding:4px 8px" aria-label="Close">✕</button>
+</div>
+<div class="aid-emergency" role="alert">${data.emergency}</div>
+<div class="aid-steps-list">
+${data.steps.map((s,i)=>`<div class="aid-step-card">
+  <div class="aid-step-num" aria-hidden="true">${i+1}</div>
+  <div class="aid-step-text">${s}</div>
+</div>`).join('')}
+</div>`;
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
 }
 
 // MEDICATION CHECKER
@@ -5062,6 +5152,36 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 /* Severity banner pulse for emergency */
 .sev-banner.emergency{animation:sevPulse 1.8s ease infinite;}
 @keyframes sevPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.0)}50%{box-shadow:0 0 0 6px rgba(239,68,68,.18)}}
+
+/* ===== REMINDER CARDS ===== */
+.rem-empty{text-align:center;padding:28px 20px;color:var(--text2);font-size:13px;}
+.rem-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;margin-bottom:9px;background:var(--surface2);transition:border-color .2s,box-shadow .2s;}
+.rem-card-due{border-color:rgba(251,146,60,.5);box-shadow:0 0 0 3px rgba(251,146,60,.08);animation:remPulse 2s ease infinite;}
+@keyframes remPulse{0%,100%{box-shadow:0 0 0 3px rgba(251,146,60,.08)}50%{box-shadow:0 0 0 6px rgba(251,146,60,.18)}}
+.rem-card-icon{font-size:26px;flex-shrink:0;width:32px;text-align:center;}
+.rem-card-body{flex:1;min-width:0;}
+.rem-card-name{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rem-card-time{font-size:12px;color:var(--text2);margin-top:2px;}
+.rem-progress-wrap{height:3px;background:var(--border);border-radius:2px;margin-top:7px;overflow:hidden;}
+.rem-progress-bar{height:100%;background:var(--primary);border-radius:2px;transition:width .6s ease;}
+.rem-card-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.rem-status{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;}
+.rem-status-now{background:rgba(239,68,68,.15);color:#ef4444;}
+.rem-status-soon{background:rgba(251,146,60,.15);color:#f97316;}
+.rem-status-past{background:rgba(107,114,128,.12);color:var(--text2);}
+.rem-status-ok{background:rgba(34,197,94,.12);color:#22c55e;}
+.rem-del-btn{background:none;border:none;cursor:pointer;color:var(--text2);font-size:14px;padding:2px 4px;border-radius:6px;transition:color .15s,background .15s;}
+.rem-del-btn:hover{color:#ef4444;background:rgba(239,68,68,.1);}
+
+/* ===== FIRST AID UPGRADED ===== */
+.aid-panel-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);}
+.aid-steps-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.aid-step-card{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);}
+.aid-step-num{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--primary);color:white;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.aid-step-text{font-size:13px;color:var(--text);line-height:1.55;}
+.aid-card[data-aid-key]{transition:transform .15s,box-shadow .15s;}
+.aid-card[data-aid-key]:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.aid-card.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(0,180,216,.18);}
 </style>
 </body>
 </html>
