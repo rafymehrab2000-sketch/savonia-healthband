@@ -2214,6 +2214,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
         </div>
         <span class="temp-unit-toggle" onclick="toggleTempUnit()" title="Toggle °C / °F">⇄</span>
         <div class="vital-status" id="vs2-temp" aria-live="polite"></div>
+        <div class="vrange-bar-wrap"><div class="vrange-bar" id="vbar-temp"></div><div class="vrange-pointer" id="vptr-temp"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:3px" id="ref-temp">Normal: 36.1–37.2°C</div>
       </div>
       <div class="vital-box" id="vb2-hr">
@@ -2223,6 +2224,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
           <span class="vital-unit">bpm</span>
         </div>
         <div class="vital-status" id="vs2-hr" aria-live="polite"></div>
+        <div class="vrange-bar-wrap"><div class="vrange-bar" id="vbar-hr"></div><div class="vrange-pointer" id="vptr-hr"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:3px" id="ref-hr">Normal: 60–100 bpm</div>
       </div>
       <div class="vital-box" id="vb2-bp">
@@ -2231,6 +2233,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
           <input class="vital-input" type="text" id="v2-bp" placeholder="120/80" style="width:90px" oninput="checkVital2('bp')" aria-label="Blood pressure">
         </div>
         <div class="vital-status" id="vs2-bp" aria-live="polite"></div>
+        <div class="vrange-bar-wrap"><div class="vrange-bar" id="vbar-bp"></div><div class="vrange-pointer" id="vptr-bp"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:3px" id="ref-bp">Normal: &lt;120/80 mmHg</div>
       </div>
       <div class="vital-box" id="vb2-spo2">
@@ -2240,6 +2243,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
           <span class="vital-unit">%</span>
         </div>
         <div class="vital-status" id="vs2-spo2" aria-live="polite"></div>
+        <div class="vrange-bar-wrap"><div class="vrange-bar" id="vbar-spo2"></div><div class="vrange-pointer" id="vptr-spo2"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:3px" id="ref-spo2">Normal: 95–100%</div>
       </div>
       <div class="vital-box" id="vb2-rr">
@@ -2249,6 +2253,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
           <span class="vital-unit">br/min</span>
         </div>
         <div class="vital-status" id="vs2-rr" aria-live="polite"></div>
+        <div class="vrange-bar-wrap"><div class="vrange-bar" id="vbar-rr"></div><div class="vrange-pointer" id="vptr-rr"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:3px" id="ref-rr">Normal: 12–20 br/min</div>
       </div>
       <div class="vital-box" id="vb2-bg">
@@ -2258,6 +2263,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
           <span class="vital-unit">mmol/L</span>
         </div>
         <div class="vital-status" id="vs2-bg" aria-live="polite"></div>
+        <div class="vrange-bar-wrap"><div class="vrange-bar" id="vbar-bg"></div><div class="vrange-pointer" id="vptr-bg"></div></div>
         <div style="font-size:10px;color:var(--text2);margin-top:3px" id="ref-bg">Normal: 4.0–7.8 mmol/L</div>
       </div>
     </div>
@@ -2328,25 +2334,21 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 
   <div class="card">
     <h2>📋 <span class="tl" data-en="Reference Guide" data-fi="Viiteopas">Reference Guide</span></h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
-      <div style="background:var(--green-light);border-radius:10px;padding:12px;font-size:12px;line-height:1.9;border:1px solid var(--green-border)">
-        <strong style="color:var(--green)">✅ <span class="tl" data-en="Normal Ranges (Adults)" data-fi="Viitearvot (aikuiset)">Normal Ranges (Adults)</span></strong><br>
-        <span class="tl" data-en="Temperature: 36.1–37.2°C" data-fi="Lämpötila: 36.1–37.2°C">Temperature: 36.1–37.2°C</span><br>
-        <span class="tl" data-en="Heart Rate: 60–100 bpm" data-fi="Syke: 60–100 bpm">Heart Rate: 60–100 bpm</span><br>
-        <span class="tl" data-en="Blood Pressure: &lt;120/80 mmHg" data-fi="Verenpaine: &lt;120/80 mmHg">Blood Pressure: &lt;120/80 mmHg</span><br>
-        SpO₂: 95–100%<br>
-        <span class="tl" data-en="Resp. Rate: 12–20 /min" data-fi="Hengitystaajuus: 12–20 /min">Resp. Rate: 12–20 /min</span><br>
-        <span class="tl" data-en="Blood Glucose (fasting): 3.9–5.6 mmol/L" data-fi="Verensokeri (paasto): 3.9–5.6 mmol/L">Blood Glucose (fasting): 3.9–5.6 mmol/L</span>
-      </div>
-      <div style="background:var(--red-light);border-radius:10px;padding:12px;font-size:12px;line-height:1.9;border:1px solid var(--red-border)">
-        <strong style="color:var(--red)">🚨 <span class="tl" data-en="Call 112 If:" data-fi="Soita 112 jos:">Call 112 If:</span></strong><br>
-        <span class="tl" data-en="Temp &gt;40°C or &lt;35°C" data-fi="Lämpö &gt;40°C tai &lt;35°C">Temp &gt;40°C or &lt;35°C</span><br>
-        <span class="tl" data-en="HR &gt;150 or &lt;40 bpm" data-fi="Syke &gt;150 tai &lt;40 bpm">HR &gt;150 or &lt;40 bpm</span><br>
-        <span class="tl" data-en="BP &gt;180/120 mmHg" data-fi="Verenpaine &gt;180/120 mmHg">BP &gt;180/120 mmHg</span><br>
-        SpO₂ &lt;90%<br>
-        <span class="tl" data-en="Resp. Rate &gt;30 /min" data-fi="Hengitystaajuus &gt;30 /min">Resp. Rate &gt;30 /min</span><br>
-        <span class="tl" data-en="Blood Glucose &lt;3.0 or &gt;20 mmol/L" data-fi="Verensokeri &lt;3.0 tai &gt;20 mmol/L">Blood Glucose &lt;3.0 or &gt;20 mmol/L</span>
-      </div>
+    <div style="font-size:11px;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#ef4444"></span> <span class="tl" data-en="Danger" data-fi="Vaara">Danger</span></span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#f97316"></span> <span class="tl" data-en="Warning" data-fi="Varoitus">Warning</span></span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#22c55e"></span> <span class="tl" data-en="Normal" data-fi="Normaali">Normal</span></span>
+    </div>
+    <div class="ref-guide-list">
+      <div class="ref-row"><div class="ref-label">🌡️ <span class="tl" data-en="Temperature" data-fi="Lämpötila">Temperature</span></div><div class="ref-range-wrap"><div class="ref-range" style="background:linear-gradient(to right,#ef4444 0% 12%,#f97316 12% 24%,#22c55e 24% 72%,#f97316 72% 84%,#ef4444 84% 100%)"></div></div><div class="ref-vals">35–40°C</div></div>
+      <div class="ref-row"><div class="ref-label">❤️ <span class="tl" data-en="Heart Rate" data-fi="Syke">Heart Rate</span></div><div class="ref-range-wrap"><div class="ref-range" style="background:linear-gradient(to right,#ef4444 0% 8%,#f97316 8% 20%,#22c55e 20% 70%,#f97316 70% 90%,#ef4444 90% 100%)"></div></div><div class="ref-vals">40–150 bpm</div></div>
+      <div class="ref-row"><div class="ref-label">💪 <span class="tl" data-en="Blood Pressure" data-fi="Verenpaine">Blood Pressure</span></div><div class="ref-range-wrap"><div class="ref-range" style="background:linear-gradient(to right,#f97316 0% 15%,#22c55e 15% 55%,#f97316 55% 80%,#ef4444 80% 100%)"></div></div><div class="ref-vals">&lt;180 mmHg</div></div>
+      <div class="ref-row"><div class="ref-label">🩸 SpO₂</div><div class="ref-range-wrap"><div class="ref-range" style="background:linear-gradient(to right,#ef4444 0% 40%,#f97316 40% 60%,#22c55e 60% 100%)"></div></div><div class="ref-vals">80–100%</div></div>
+      <div class="ref-row"><div class="ref-label">🫁 <span class="tl" data-en="Resp. Rate" data-fi="Hengitystaajuus">Resp. Rate</span></div><div class="ref-range-wrap"><div class="ref-range" style="background:linear-gradient(to right,#f97316 0% 20%,#22c55e 20% 70%,#f97316 70% 87%,#ef4444 87% 100%)"></div></div><div class="ref-vals">10–30 /min</div></div>
+      <div class="ref-row"><div class="ref-label">🩸 <span class="tl" data-en="Blood Glucose" data-fi="Verensokeri">Blood Glucose</span></div><div class="ref-range-wrap"><div class="ref-range" style="background:linear-gradient(to right,#ef4444 0% 10%,#f97316 10% 22%,#22c55e 22% 60%,#f97316 60% 80%,#ef4444 80% 100%)"></div></div><div class="ref-vals">3–15 mmol/L</div></div>
+    </div>
+    <div style="margin-top:10px;background:var(--red-light);border:1px solid var(--red-border);border-radius:10px;padding:11px;font-size:12px;color:var(--red);font-weight:600">
+      🚨 <span class="tl" data-en="Call 112: Temp &gt;40°C/&lt;35°C · HR &gt;150/&lt;40 · BP &gt;180/120 · SpO₂ &lt;90% · RR &gt;30 · Glucose &lt;3/&gt;20" data-fi="Soita 112: Lämpö &gt;40°C/&lt;35°C · Syke &gt;150/&lt;40 · BP &gt;180/120 · SpO₂ &lt;90% · Hengitys &gt;30 · Sokeri &lt;3/&gt;20">Call 112: Temp &gt;40°C/&lt;35°C · HR &gt;150/&lt;40 · BP &gt;180/120 · SpO₂ &lt;90% · RR &gt;30 · Glucose &lt;3/&gt;20</span>
     </div>
   </div>
 </div>
@@ -2874,7 +2876,41 @@ function onAgeChange(){
 
 // VITALS
 function checkVital(id){_checkVitalCore(id,'v-','vb-','vs-');updateVitalWarnings();}
-function checkVital2(id){_checkVitalCore(id,'v2-','vb2-','vs2-');renderVitalSummary();}
+function checkVital2(id){_checkVitalCore(id,'v2-','vb2-','vs2-');_updateVitalRangeBar(id);renderVitalSummary();}
+
+function _updateVitalRangeBar(id){
+  const bar=document.getElementById('vbar-'+id);
+  const ptr=document.getElementById('vptr-'+id);
+  if(!bar||!ptr)return;
+  const rawVal=document.getElementById('v2-'+id)?.value;
+  if(!rawVal){bar.style.background='';ptr.style.left='-99px';return;}
+  // config: [minDisplay, dangerLo, warnLo, normalLo, normalHi, warnHi, dangerHi, maxDisplay]
+  const CFG={
+    temp:{min:34,max:42,zones:[34,35,36.1,37.2,38,38.5,40,42],val:()=>tempUnitC?parseFloat(rawVal):getTempC(rawVal)},
+    hr:{min:30,max:180,zones:[30,40,60,60,100,120,150,180],val:()=>parseInt(rawVal)},
+    spo2:{min:80,max:100,zones:[80,88,90,95,100,100,100,100],val:()=>parseInt(rawVal)},
+    rr:{min:4,max:40,zones:[4,8,10,12,20,25,30,40],val:()=>parseInt(rawVal)},
+    bg:{min:1,max:25,zones:[1,3,3.9,4,7.8,11,15,25],val:()=>parseFloat(rawVal)},
+    bp:{min:60,max:200,zones:[60,80,100,90,120,140,180,200],val:()=>{const p=rawVal.split('/');return parseInt(p[0])||0;}}
+  };
+  const c=CFG[id];if(!c)return;
+  const v=c.val();if(isNaN(v))return;
+  const[mn,dLo,wLo,,nHi,wHi,dHi,mx]=c.zones;
+  const range=mx-mn;
+  // 5-segment gradient bar
+  const segs=[
+    {from:mn,to:dLo,color:'#ef4444'},
+    {from:dLo,to:wLo,color:'#f97316'},
+    {from:wLo,to:nHi,color:'#22c55e'},
+    {from:nHi,to:wHi,color:'#f97316'},
+    {from:wHi,to:mx,color:'#ef4444'}
+  ].map(s=>`${s.color} ${Math.round((s.from-mn)/range*100)}% ${Math.round((s.to-mn)/range*100)}%`).join(',');
+  bar.style.background=`linear-gradient(to right,${segs})`;
+  const pct=Math.max(0,Math.min(100,(v-mn)/range*100));
+  ptr.style.left=`calc(${pct}% - 5px)`;
+  const box=document.getElementById('vb2-'+id);
+  ptr.style.background=box?.classList.contains('danger')?'#ef4444':box?.classList.contains('warn')?'#f59e0b':'#22c55e';
+}
 function _checkVitalCore(id,vp,bp,sp){
   const rawVal=document.getElementById(vp+id)?.value,box=document.getElementById(bp+id),status=document.getElementById(sp+id);
   if(!box||!status)return;if(!rawVal){box.className='vital-box';status.innerHTML='';return;}
@@ -2918,7 +2954,16 @@ function renderVitalSummary(){
     if(box.classList.contains('danger'))danger.push(`${label}: ${status.textContent}`);
     else if(box.classList.contains('warn'))warn.push(`${label}: ${status.textContent}`);
   });
-  if(!danger.length&&!warn.length){summary.innerHTML=`<div style="background:var(--green-light);border:1.5px solid var(--green-border);border-radius:12px;padding:13px;color:var(--green);font-weight:600;font-size:13px">✅ ${tl('All entered vital signs appear within normal ranges.','Kaikki syötetyt vitaalit näyttävät olevan viitealueella.')}</div>`;return;}
+  const entered=['temp','hr','bp','spo2','rr','bg'].filter(id=>{const v=document.getElementById('v2-'+id)?.value;return v&&v.trim();}).length;
+  if(!danger.length&&!warn.length&&entered>0){
+    summary.innerHTML=`<div style="background:var(--green-light);border:1.5px solid var(--green-border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <div style="font-size:28px;animation:pulse 2s ease infinite">💚</div>
+      <div><div style="font-weight:800;font-size:14px;color:var(--green)">${tl('All vitals normal','Kaikki vitaalit normaalit')}</div>
+      <div style="font-size:11.5px;color:var(--text2);margin-top:2px">${entered} ${tl('reading','lukema')}${entered>1?tl('s','a')} ${tl('within healthy ranges','viitealueella')}</div></div>
+    </div>`;
+    return;
+  }
+  if(!danger.length&&!warn.length){summary.innerHTML='';return;}
   let html='';
   if(danger.length)html+=`<div class="flags" style="margin-bottom:9px"><h3>🆘 ${tl('Emergency — Seek Immediate Care','Hätätilanne — Hakeudu välittömästi hoitoon')}</h3>${danger.map(d=>`<div class="flag-item"><span>🔴</span>${d}</div>`).join('')}<div style="margin-top:7px;font-weight:800;color:#be123c;font-size:13px">${tl('Call 112 immediately','Soita 112 välittömästi')}</div></div>`;
   if(warn.length)html+=`<div style="background:var(--yellow-light);border:1.5px solid var(--yellow-border);border-radius:12px;padding:13px;color:#92400e"><strong style="display:block;margin-bottom:5px">⚠️ ${tl('Abnormal — Monitor Closely','Poikkeava — Seuraa tarkasti')}</strong>${warn.map(w=>`<div style="padding:2px 0;font-size:12.5px">⚠️ ${w}</div>`).join('')}</div>`;
@@ -5204,6 +5249,19 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 /* Severity banner pulse for emergency */
 .sev-banner.emergency{animation:sevPulse 1.8s ease infinite;}
 @keyframes sevPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.0)}50%{box-shadow:0 0 0 6px rgba(239,68,68,.18)}}
+
+/* ===== VITALS RANGE BAR (Phase 11) ===== */
+.vrange-bar-wrap{position:relative;height:6px;border-radius:3px;background:var(--border);margin:6px 0 2px;overflow:visible;}
+.vrange-bar{position:absolute;inset:0;border-radius:3px;}
+.vrange-pointer{position:absolute;top:-3px;width:10px;height:12px;border-radius:2px;transition:left .3s ease,background .3s;left:-99px;}
+/* Reference Guide range strips */
+.ref-guide-list{display:flex;flex-direction:column;gap:8px;}
+.ref-row{display:grid;grid-template-columns:140px 1fr 70px;align-items:center;gap:10px;}
+@media(max-width:520px){.ref-row{grid-template-columns:1fr;gap:3px;border-bottom:1px solid var(--border);padding-bottom:7px;}}
+.ref-label{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;}
+.ref-range-wrap{height:10px;border-radius:5px;overflow:hidden;background:var(--border);}
+.ref-range{height:100%;width:100%;border-radius:5px;}
+.ref-vals{font-size:10.5px;color:var(--text2);text-align:right;white-space:nowrap;}
 
 /* ===== DASHBOARD PHASE 10 ===== */
 .dash-score-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:2.5px solid currentColor;flex-shrink:0;transition:transform .2s;}
