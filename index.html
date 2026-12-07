@@ -1279,6 +1279,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .tip-card-body{padding:14px}
 .tip-card-header{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
 .tip-card-icon-wrap{font-size:24px;flex-shrink:0}
+.tip-card-img{width:100%;height:110px;object-fit:cover;display:block}
+.tip-card-img-wrap{overflow:hidden;height:110px;background:var(--surface)}
+[data-theme="dark"] .tip-card-img{filter:brightness(0.85)}
 .tip-card-titles{flex:1;min-width:0}
 .tip-card-toggle{font-size:16px;color:var(--text2);transition:transform .2s;flex-shrink:0}
 .tip-card-toggle.open{transform:rotate(180deg)}
@@ -2993,18 +2996,18 @@ const AID_DATA={
 };
 
 const HEALTH_TIPS=[
-  {icon:'☀️',title:'Vitamin D in Finland',body:'Finland\'s long winter means very little sunlight from October to March. Take 20–50 µg (800–2000 IU) of Vitamin D3 daily during winter. The Finnish Institute for Health and Welfare (THL) recommends supplementation for all adults over winter.',tag:'Finland',tagClass:'tip-finland'},
-  {icon:'🤧',title:'Flu Vaccine — Free in Finland',body:'Finland offers a free annual flu vaccine to everyone over 65, healthcare workers, and high-risk groups. The vaccine is usually available from October. Book at your local health centre (terveyskeskus).',tag:'Finland',tagClass:'tip-finland'},
-  {icon:'🫁',title:'Winter Air Quality',body:'In Lapland and northern Finland, wood smoke particulates can reach high levels in winter. If you have asthma or respiratory conditions, check the Finnish Meteorological Institute\'s air quality index (ilmanlaatu.fi) on cold, still winter days.',tag:'Winter',tagClass:'tip-winter'},
-  {icon:'🧠',title:'Mental Health in Dark Months',body:'Seasonal Affective Disorder (SAD) is significantly more common in Nordic countries. Light therapy (10,000 lux lightbox for 30 min/morning) is clinically proven to help. Exercise and social connection are also effective. Mieli ry: 09 2525 0111.',tag:'Finland',tagClass:'tip-finland'},
-  {icon:'💧',title:'Stay Hydrated',body:'Adults need 2–2.5 litres of fluid daily. Finnish tap water is among the cleanest in the world — drink freely from the tap. Dehydration worsens headaches, fatigue, and cognitive performance.',tag:'General',tagClass:'tip-general'},
-  {icon:'🚶',title:'Move Every Hour',body:'Sitting for more than 30 minutes at a time significantly increases cardiovascular risk. Set a timer to stand and move for at least 2 minutes every hour. Finland\'s walking and cycling paths are excellent year-round.',tag:'General',tagClass:'tip-general'},
-  {icon:'🫀',title:'Blood Pressure Checks',body:'High blood pressure often has no symptoms. Adults should check blood pressure at least once a year. Free blood pressure machines are available at many Finnish pharmacies (apteekki). Aim for under 120/80 mmHg.',tag:'General',tagClass:'tip-general'},
-  {icon:'🦷',title:'Dental Health (Hammashoito)',body:'In Finland, dental care for adults under 18 is free. Adults can access subsidised dental care at public health centres. Poor oral health is linked to cardiovascular disease and diabetes — visit a dentist every 1–2 years.',tag:'Finland',tagClass:'tip-finland'},
-  {icon:'🛌',title:'Sleep Hygiene',body:'Adults need 7–9 hours of quality sleep. Keep a consistent schedule (even weekends), keep the bedroom cool and dark, avoid screens 1 hour before bed. Sleep deprivation impairs immunity, cognition, and cardiovascular health.',tag:'General',tagClass:'tip-general'},
-  {icon:'🥗',title:'Nordic Diet',body:'The Nordic diet (rich in fatty fish, whole grains, berries, root vegetables, rapeseed oil) is associated with reduced cardiovascular risk. Finnish rye bread, salmon, and local berries are excellent nutritional choices.',tag:'Finland',tagClass:'tip-finland'},
-  {icon:'🚭',title:'No Smoking (Tupakoimattomuus)',body:'Finland has one of the strongest tobacco control policies in Europe. Smoking is banned in most public spaces. If you smoke, Nicorette (nicotiinipurukumi) and prescription varenicline are both available. Call Stumppi: 0800 148 484.',tag:'Finland',tagClass:'tip-finland'},
-  {icon:'🩺',title:'Health Check-ups',body:'In Finland, your local terveyskeskus (health centre) provides comprehensive health check-ups. Register with your local health centre if you haven\'t already — you have the right to municipal health services based on your residence.',tag:'Finland',tagClass:'tip-finland'},
+  {icon:'☀️',img:'https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=400&q=70&fit=crop',imgAlt:'Snowy Finnish winter forest with low sunlight',title:'Vitamin D in Finland',body:'Finland\'s long winter means very little sunlight from October to March. Take 20–50 µg (800–2000 IU) of Vitamin D3 daily during winter. The Finnish Institute for Health and Welfare (THL) recommends supplementation for all adults over winter.',tag:'Finland',tagClass:'tip-finland'},
+  {icon:'🤧',img:'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&q=70&fit=crop',imgAlt:'Nurse administering a vaccine',title:'Flu Vaccine — Free in Finland',body:'Finland offers a free annual flu vaccine to everyone over 65, healthcare workers, and high-risk groups. The vaccine is usually available from October. Book at your local health centre (terveyskeskus).',tag:'Finland',tagClass:'tip-finland'},
+  {icon:'🫁',img:'https://images.unsplash.com/photo-1491466424936-e304919aada7?w=400&q=70&fit=crop',imgAlt:'Lapland snow-covered pine forest and winter sky',title:'Winter Air Quality',body:'In Lapland and northern Finland, wood smoke particulates can reach high levels in winter. If you have asthma or respiratory conditions, check the Finnish Meteorological Institute\'s air quality index (ilmanlaatu.fi) on cold, still winter days.',tag:'Winter',tagClass:'tip-winter'},
+  {icon:'🧠',img:'https://images.unsplash.com/photo-1578496781379-7dcfb995293d?w=400&q=70&fit=crop',imgAlt:'Bright light therapy lamp on a desk',title:'Mental Health in Dark Months',body:'Seasonal Affective Disorder (SAD) is significantly more common in Nordic countries. Light therapy (10,000 lux lightbox for 30 min/morning) is clinically proven to help. Exercise and social connection are also effective. Mieli ry: 09 2525 0111.',tag:'Finland',tagClass:'tip-finland'},
+  {icon:'💧',img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=70&fit=crop',imgAlt:'Crystal clear Finnish lake water',title:'Stay Hydrated',body:'Adults need 2–2.5 litres of fluid daily. Finnish tap water is among the cleanest in the world — drink freely from the tap. Dehydration worsens headaches, fatigue, and cognitive performance.',tag:'General',tagClass:'tip-general'},
+  {icon:'🚶',img:'https://images.unsplash.com/photo-1476611338391-6f395a0dd82e?w=400&q=70&fit=crop',imgAlt:'Person walking on a snowy forest path in Finland',title:'Move Every Hour',body:'Sitting for more than 30 minutes at a time significantly increases cardiovascular risk. Set a timer to stand and move for at least 2 minutes every hour. Finland\'s walking and cycling paths are excellent year-round.',tag:'General',tagClass:'tip-general'},
+  {icon:'🫀',img:'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400&q=70&fit=crop',imgAlt:'Doctor measuring blood pressure at a clinic',title:'Blood Pressure Checks',body:'High blood pressure often has no symptoms. Adults should check blood pressure at least once a year. Free blood pressure machines are available at many Finnish pharmacies (apteekki). Aim for under 120/80 mmHg.',tag:'General',tagClass:'tip-general'},
+  {icon:'🦷',img:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=70&fit=crop',imgAlt:'Dentist treating a patient',title:'Dental Health (Hammashoito)',body:'In Finland, dental care for adults under 18 is free. Adults can access subsidised dental care at public health centres. Poor oral health is linked to cardiovascular disease and diabetes — visit a dentist every 1–2 years.',tag:'Finland',tagClass:'tip-finland'},
+  {icon:'🛌',img:'https://images.unsplash.com/photo-1455642305367-68834a9e6184?w=400&q=70&fit=crop',imgAlt:'Cosy Finnish cabin bedroom with northern lights outside',title:'Sleep Hygiene',body:'Adults need 7–9 hours of quality sleep. Keep a consistent schedule (even weekends), keep the bedroom cool and dark, avoid screens 1 hour before bed. Sleep deprivation impairs immunity, cognition, and cardiovascular health.',tag:'General',tagClass:'tip-general'},
+  {icon:'🥗',img:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=70&fit=crop',imgAlt:'Grilled salmon with Finnish rye bread and berries',title:'Nordic Diet',body:'The Nordic diet (rich in fatty fish, whole grains, berries, root vegetables, rapeseed oil) is associated with reduced cardiovascular risk. Finnish rye bread, salmon, and local berries are excellent nutritional choices.',tag:'Finland',tagClass:'tip-finland'},
+  {icon:'🚭',img:'https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=400&q=70&fit=crop',imgAlt:'No smoking sign in a public space',title:'No Smoking (Tupakoimattomuus)',body:'Finland has one of the strongest tobacco control policies in Europe. Smoking is banned in most public spaces. If you smoke, Nicorette (nicotiinipurukumi) and prescription varenicline are both available. Call Stumppi: 0800 148 484.',tag:'Finland',tagClass:'tip-finland'},
+  {icon:'🩺',img:'https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=400&q=70&fit=crop',imgAlt:'Finnish health centre reception',title:'Health Check-ups',body:'In Finland, your local terveyskeskus (health centre) provides comprehensive health check-ups. Register with your local health centre if you haven\'t already — you have the right to municipal health services based on your residence.',tag:'Finland',tagClass:'tip-finland'},
 ];
 
 // GEMINI MODEL — update here to change everywhere
@@ -3318,11 +3321,13 @@ function renderTips(filter){
   grid.innerHTML=tips.map((t,i)=>{
     const acc=_tipAccent(t.tagClass);
     const uid=`tc${i}_${t.tagClass}`;
+    const imgHtml=t.img?`<div class="tip-card-img-wrap"><img class="tip-card-img" src="${t.img}" alt="${escHtml(t.imgAlt||t.title)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`:'';
     return `<div class="tip-card">
+      ${imgHtml}
       <div class="tip-card-accent" style="background:${acc}"></div>
       <div class="tip-card-body">
         <div class="tip-card-header" onclick="document.getElementById('${uid}').classList.toggle('open');this.querySelector('.tip-card-toggle').classList.toggle('open')" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">
-          <div class="tip-card-icon-wrap" aria-hidden="true">${t.icon}</div>
+          ${!t.img?`<div class="tip-card-icon-wrap" aria-hidden="true">${t.icon}</div>`:''}
           <div class="tip-card-titles">
             <div class="tip-title">${escHtml(t.title)}</div>
             <span class="tip-tag ${t.tagClass}">${t.tag}</span>
