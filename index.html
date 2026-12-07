@@ -430,8 +430,14 @@ header::after{
 
 /* LAYOUT */
 .wrap{max-width:1020px;margin:22px auto;padding:0 18px}
-.tab-panel{display:none}.tab-panel.active{display:block}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:tabFadeIn .18s ease}
+@keyframes tabFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.tab-panel.active{animation:none}*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 html{scroll-behavior:smooth}
+/* Skip-to-content link for keyboard users */
+.skip-link{position:absolute;top:-40px;left:12px;background:var(--primary);color:#fff;padding:6px 14px;border-radius:0 0 8px 8px;font-size:13px;font-weight:700;z-index:9999;transition:top .15s}
+.skip-link:focus{top:0}
 
 /* STEPS */
 .steps{
@@ -473,11 +479,12 @@ html{scroll-behavior:smooth}
   box-shadow:var(--shadow);
   margin-bottom:14px;
   border:1px solid var(--glass-border);
-  transition:box-shadow .2s,border-color .2s;
+  transition:box-shadow .2s,border-color .2s,transform .2s;
 }
 .card:hover{
   box-shadow:var(--shadow-hover);
   border-color:rgba(0,229,255,0.2);
+  transform:translateY(-1px);
 }
 .card h2{
   font-size:14.5px;
@@ -1768,9 +1775,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   .ov-pillars-grid{grid-template-columns:1fr!important;}
   .vg-gauges{gap:8px}
 }
-/* Smooth tab transitions */
-.tab-panel{opacity:0;transform:translateY(6px);transition:opacity .22s ease,transform .22s ease;pointer-events:none;}
-.tab-panel.active{opacity:1;transform:translateY(0);pointer-events:auto;}
+/* Smooth tab transitions — handled at top of CSS via animation */
 /* Vitals Gauge Rings */
 .vg-card{padding:16px 20px}
 .vg-gauges{display:flex;gap:16px;justify-content:space-around;flex-wrap:wrap;padding:4px 0}
@@ -1811,6 +1816,8 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 
 <!-- Mobile sidebar overlay -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
@@ -1966,7 +1973,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   </div>
 </div>
 
-<main class="wrap" role="main">
+<main class="wrap" role="main" id="mainContent">
 
 <!-- ===== CHECKER ===== -->
 <div class="tab-panel" id="tab-checker" role="tabpanel">
@@ -2864,6 +2871,8 @@ function switchTab(tab){
   const idx=tabs.indexOf(tab);if(idx<0)return;
   document.querySelectorAll('.nav-tab')[idx].classList.add('active');
   document.getElementById('tab-'+tab).classList.add('active');
+  // scroll content area to top
+  const cs=document.querySelector('.content-scroll');if(cs)cs.scrollTop=0;
   document.getElementById('histCard').style.display=tab==='checker'?'block':'none';
   if(tab==='dashboard')renderDashboard();
   if(tab==='tips')renderTips();
@@ -5438,6 +5447,36 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 .aid-card[data-aid-key]{transition:transform .15s,box-shadow .15s;}
 .aid-card[data-aid-key]:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1);}
 .aid-card.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(0,180,216,.18);}
+
+/* ===== GLOBAL PHASE 14 POLISH ===== */
+/* Tighter card padding on small phones */
+@media(max-width:420px){
+  .card{padding:14px 12px;border-radius:14px;}
+  .content-scroll{padding:10px;}
+}
+/* BMI grid stacks on very small screens */
+@media(max-width:380px){.bmi-grid{grid-template-columns:1fr;}}
+/* Vitals range bar wraps correctly on small screens */
+@media(max-width:420px){.ref-row{grid-template-columns:100px 1fr 60px;gap:6px;}}
+/* Scenario row wraps gracefully */
+@media(max-width:380px){.scenario-row{gap:5px;}.sc-btn{font-size:11px;padding:5px 8px;}}
+/* Tip filter row scrolls horizontally on tiny screens */
+@media(max-width:380px){
+  .tips-filter-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+  .tips-filter-row::-webkit-scrollbar{display:none;}
+}
+/* Reminder card body wraps on mobile */
+@media(max-width:420px){.rem-card{flex-wrap:wrap;}.rem-card-right{margin-left:auto;}}
+/* BMI gauge scales down on mobile */
+@media(max-width:380px){#bmiGaugeSvg{width:180px;height:106px;}}
+/* Log lines readable on small screens */
+@media(max-width:420px){.dev-log{font-size:11px;}}
+/* Focus rings more visible */
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2.5px solid var(--primary);outline-offset:3px;}
+/* Topbar title clips with ellipsis on small screens */
+@media(max-width:420px){.topbar-breadcrumb{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}}
+/* Smooth sidebar transitions */
+.sidebar{transition:transform .24s cubic-bezier(.4,0,.2,1),width .24s cubic-bezier(.4,0,.2,1);}
 </style>
 </body>
 </html>
