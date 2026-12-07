@@ -1240,6 +1240,32 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .log-warn{color:var(--yellow)}
 .log-danger{color:var(--red)}
 .log-ok{color:var(--green)}
+.log-sys{color:var(--text2);font-style:italic}
+.log-recv{color:#06b6d4}
+.log-line{display:flex;align-items:flex-start;gap:7px;padding:3px 0;border-bottom:1px solid var(--border);line-height:1.5}
+.log-line:last-child{border-bottom:none}
+.log-icon{flex-shrink:0;font-size:13px;margin-top:1px}
+.log-body{flex:1;min-width:0}
+.log-payload{margin-top:4px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:11px;color:var(--text2);cursor:pointer;white-space:pre-wrap;word-break:break-all;display:none}
+.log-payload.open{display:block}
+.log-payload-toggle{font-size:10.5px;color:var(--primary);cursor:pointer;margin-top:3px;display:inline-block;user-select:none}
+.sc-btn.sc-active{box-shadow:0 0 0 2.5px var(--primary);font-weight:900}
+/* Tips category filter */
+.tips-filter-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tip-filter-chip{padding:4px 13px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text2);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.tip-filter-chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* Upgraded tip card */
+.tip-card{background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:0;overflow:hidden;transition:border-color .15s}
+.tip-card:hover{border-color:var(--primary)}
+.tip-card-accent{height:4px}
+.tip-card-body{padding:14px}
+.tip-card-header{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.tip-card-icon-wrap{font-size:24px;flex-shrink:0}
+.tip-card-titles{flex:1;min-width:0}
+.tip-card-toggle{font-size:16px;color:var(--text2);transition:transform .2s;flex-shrink:0}
+.tip-card-toggle.open{transform:rotate(180deg)}
+.tip-card-detail{font-size:12.5px;color:var(--text2);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:none}
+.tip-card-detail.open{display:block}
 
 .mqtt-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(79,70,229,.12);border:1.5px solid rgba(79,70,229,.3);color:#4f46e5;border-radius:14px;padding:3px 10px;font-size:10.5px;font-weight:700;margin-top:8px}
 [data-theme="dark"] .mqtt-badge{color:#818cf8;border-color:#818cf8;background:rgba(129,140,248,.1)}
@@ -2410,7 +2436,13 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 <div class="tab-panel" id="tab-tips" role="tabpanel">
   <div class="card">
     <h2>💡 <span class="tl" data-en="Health Tips & Prevention" data-fi="Terveysvinkit & ennaltaehkäisy">Health Tips & Prevention</span></h2>
-    <p style="font-size:13px;color:var(--text2);margin-bottom:16px" class="tl" data-en="Evidence-based health tips, including Finland-specific guidance." data-fi="Näyttöön perustuvat terveysvinkit, mukaan lukien Suomi-spesifit neuvot.">Evidence-based health tips, including Finland-specific guidance.</p>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px" class="tl" data-en="Evidence-based health tips, including Finland-specific guidance." data-fi="Näyttöön perustuvat terveysvinkit, mukaan lukien Suomi-spesifit neuvot.">Evidence-based health tips, including Finland-specific guidance.</p>
+    <div class="tips-filter-row" id="tipsFilterRow">
+      <button class="tip-filter-chip active" onclick="filterTips('all')" data-filter="all">All</button>
+      <button class="tip-filter-chip" onclick="filterTips('Finland')" data-filter="Finland">🇫🇮 Finland</button>
+      <button class="tip-filter-chip" onclick="filterTips('General')" data-filter="General">💊 General</button>
+      <button class="tip-filter-chip" onclick="filterTips('Winter')" data-filter="Winter">❄️ Winter</button>
+    </div>
     <div class="tips-grid" id="tipsGrid"></div>
   </div>
 </div>
@@ -3064,9 +3096,37 @@ async function remRequestNotif(){
 async function requestNotificationPermission(){if('Notification'in window&&Notification.permission==='default'){await Notification.requestPermission();}}
 
 // HEALTH TIPS
-function renderTips(){
+let _tipFilter='all';
+const TIP_ACCENT={'tip-finland':'#2563eb','tip-general':'#059669','tip-winter':'#7c3aed'};
+function _tipAccent(tagClass){return TIP_ACCENT[tagClass]||'#6366f1';}
+function renderTips(filter){
+  if(filter!==undefined)_tipFilter=filter;
   const grid=document.getElementById('tipsGrid');if(!grid)return;
-  grid.innerHTML=HEALTH_TIPS.map(t=>`<div class="tip-card"><div class="tip-icon" aria-hidden="true">${t.icon}</div><div class="tip-title">${t.title}</div><div class="tip-body">${t.body}</div><span class="tip-tag ${t.tagClass}">${t.tag}</span></div>`).join('');
+  const tips=_tipFilter==='all'?HEALTH_TIPS:HEALTH_TIPS.filter(t=>t.tag===_tipFilter);
+  if(!tips.length){grid.innerHTML='<div style="text-align:center;padding:28px 0;color:var(--text2)">No tips for this category.</div>';return;}
+  grid.innerHTML=tips.map((t,i)=>{
+    const acc=_tipAccent(t.tagClass);
+    const uid=`tc${i}_${t.tagClass}`;
+    return `<div class="tip-card">
+      <div class="tip-card-accent" style="background:${acc}"></div>
+      <div class="tip-card-body">
+        <div class="tip-card-header" onclick="document.getElementById('${uid}').classList.toggle('open');this.querySelector('.tip-card-toggle').classList.toggle('open')" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">
+          <div class="tip-card-icon-wrap" aria-hidden="true">${t.icon}</div>
+          <div class="tip-card-titles">
+            <div class="tip-title">${escHtml(t.title)}</div>
+            <span class="tip-tag ${t.tagClass}">${t.tag}</span>
+          </div>
+          <span class="tip-card-toggle" aria-hidden="true">▼</span>
+        </div>
+        <div class="tip-card-detail" id="${uid}">${escHtml(t.body)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterTips(cat){
+  _tipFilter=cat;
+  document.querySelectorAll('.tip-filter-chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===cat));
+  renderTips();
 }
 
 // FIRST AID
@@ -4564,15 +4624,32 @@ function buildMqttPayload(vals){
   };
 }
 
-function appendLog(msg,cls=''){
+function appendLog(msg,cls='',payload=null){
   const log=document.getElementById('devLog');
   const ts=new Date().toLocaleTimeString('en-GB',{hour12:false});
   if(log.querySelector('span[style]'))log.innerHTML='';
+  // determine icon and final class by message content / cls hint
+  let icon='📌',lineClass='log-sys';
+  const m=msg+'';
+  if(cls==='log-ok'||m.includes('PUBLISH')||m.includes('Connected')||m.includes('Subscribed')||m.includes('started')){icon='📤';lineClass='log-ok';}
+  if(m.includes('📥')||m.includes('RECEIVE')||m.includes('[REAL]')&&m.includes('←')){icon='📥';lineClass='log-recv';}
+  if(cls==='log-warn'||m.includes('warn')||m.includes('⚠️')){icon='⚠️';lineClass='log-warn';}
+  if(cls==='log-danger'||m.includes('error')||m.includes('Error')||m.includes('failed')||m.includes('FAIL')){icon='❌';lineClass='log-danger';}
+  if(m.includes('Connecting')){icon='🔄';lineClass='log-sys';}
+  if(m.includes('Disconnected')||m.includes('disconnect')){icon='🔌';lineClass='log-warn';}
+  if(m.includes('Scenario')){icon='🎬';lineClass='log-ok';}
+  if(m.includes('Started')||m.includes('stopped')||m.includes('Device SIM')){icon='⚙️';lineClass='log-sys';}
+  // detect JSON payload in msg itself
+  let payloadStr=null;
+  if(payload){try{payloadStr=JSON.stringify(typeof payload==='string'?JSON.parse(payload):payload,null,2);}catch(e){payloadStr=payload;}}
+  else{const jsonStart=m.indexOf('{');if(jsonStart>0){const rawJson=m.slice(jsonStart);try{payloadStr=JSON.stringify(JSON.parse(rawJson),null,2);msg=m.slice(0,jsonStart).trim();}catch(e){}}}
+  const uid='lp'+Date.now()+Math.random().toString(36).slice(2,6);
+  const payHtml=payloadStr?`<span class="log-payload-toggle" onclick="document.getElementById('${uid}').classList.toggle('open');this.textContent=this.textContent.includes('▶')?'▼ Hide payload':'▶ Show payload'">▶ Show payload</span><pre class="log-payload" id="${uid}">${escHtml(payloadStr)}</pre>`:'';
   const line=document.createElement('div');
-  line.innerHTML=`<span class="log-ts">[${ts}]</span> <span class="${cls}">${escHtml(msg)}</span>`;
+  line.className='log-line';
+  line.innerHTML=`<span class="log-icon">${icon}</span><div class="log-body"><span class="log-ts">[${ts}]</span> <span class="${lineClass}">${escHtml(String(msg))}</span>${payHtml}</div>`;
   log.appendChild(line);
   log.scrollTop=log.scrollHeight;
-  // keep max 60 lines
   while(log.children.length>60)log.removeChild(log.firstChild);
 }
 
@@ -4675,7 +4752,10 @@ function setScenario(key){
   document.getElementById('slTemp').value=s.temp;
   document.getElementById('slAcc').value=s.acc;
   updateSliderDisplay();
-  appendLog(`Scenario loaded: ${s.label}`,'log-ok');
+  // highlight active scenario button
+  document.querySelectorAll('.sc-btn').forEach(b=>b.classList.remove('sc-active'));
+  const activeBtn=document.querySelector(`.sc-btn.sc-${key}`);if(activeBtn)activeBtn.classList.add('sc-active');
+  appendLog(`🎬 Scenario loaded: ${s.label}`,'log-ok');
   if(key==='fall'){
     document.getElementById('devStatusPill').className='dev-status-pill dev-pill-fall';
     document.getElementById('devStatusText').textContent='🚨 FALL DETECTED';
