@@ -2031,7 +2031,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   <!-- IoT Vitals Hero Strip -->
   <div id="chkHeroStrip" style="background:linear-gradient(135deg,rgba(0,229,255,0.07) 0%,rgba(0,180,216,0.04) 100%);border:1px solid rgba(0,229,255,0.15);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
     <div style="display:flex;gap:10px;flex:1;min-width:0;flex-wrap:wrap" id="chkVitalChips"></div>
-    <button onclick="chkAutofillVitals()" id="chkFillBtn" style="flex-shrink:0;background:var(--primary);color:#000;border:none;border-radius:9px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:opacity .2s">↓ Fill from device</button>
+    <button onclick="chkAutofillVitals()" id="chkFillBtn" class="btn btn-primary btn-sm" style="flex-shrink:0">↓ Fill from device</button>
   </div>
 
   <div class="steps" role="list" aria-label="Progress steps">
@@ -2154,8 +2154,8 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <div class="print-header">AI Health Symptom Checker — Health Report — Generated: <span id="printDate"></span></div>
     <div style="display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap">
       <button class="btn-new" onclick="resetForm()">← <span class="tl" data-en="New Check" data-fi="Uusi tarkistus">New Check</span></button>
-      <button onclick="showShareReport()" style="padding:8px 18px;background:var(--green);color:white;border:none;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer">📋 <span class="tl" data-en="Share Report" data-fi="Jaa raportti">Share Report</span></button>
-      <button onclick="window.print()" style="padding:8px 18px;background:var(--primary);color:white;border:none;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer">🖨️ <span class="tl" data-en="Print" data-fi="Tulosta">Print</span></button>
+      <button onclick="showShareReport()" class="btn btn-green">📋 <span class="tl" data-en="Share Report" data-fi="Jaa raportti">Share Report</span></button>
+      <button onclick="window.print()" class="btn btn-primary">🖨️ <span class="tl" data-en="Print" data-fi="Tulosta">Print</span></button>
       <a href="https://www.google.com/maps/search/emergency+hospital+near+me" target="_blank" rel="noopener" style="padding:8px 18px;background:#ef4444;color:white;border-radius:10px;font-size:12.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center">🗺️ <span class="tl" data-en="Find Hospital" data-fi="Löydä sairaala">Find Hospital</span></a>
     </div>
     <div class="card"><div id="resultContent"></div></div>
@@ -2232,7 +2232,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       </div>
     </div>
 
-    <button onclick="checkInteractions()" id="checkIntBtn" style="padding:12px 24px;background:var(--primary);color:#000;border:none;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;width:100%;margin-top:4px;transition:opacity .2s;opacity:.6" disabled>
+    <button onclick="checkInteractions()" id="checkIntBtn" class="btn btn-primary btn-lg" style="margin-top:4px;opacity:.6" disabled>
       🔍 <span class="tl" data-en="Check Interactions" data-fi="Tarkista yhteisvaikutukset">Check Interactions</span>
     </button>
 
@@ -2250,7 +2250,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
         <div style="font-weight:800;font-size:14px">📡 <span class="tl" data-en="IoT Live Snapshot" data-fi="IoT Live-kuva">IoT Live Snapshot</span></div>
         <div style="font-size:11px;color:var(--text2)" id="vgSyncTime">—</div>
       </div>
-      <button onclick="vgAutofill()" style="padding:5px 13px;background:var(--primary-light);border:1px solid var(--primary);color:var(--primary);border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">↓ <span class="tl" data-en="Fill inputs from device" data-fi="Täytä laitteelta">Fill inputs from device</span></button>
+      <button onclick="vgAutofill()" class="btn btn-outline-primary btn-sm">↓ <span class="tl" data-en="Fill inputs from device" data-fi="Täytä laitteelta">Fill inputs from device</span></button>
     </div>
     <div class="vg-gauges">
       <div class="vg-gauge" id="vgHR">
@@ -2507,12 +2507,12 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;align-items:end">
       <div class="fg"><label class="tl" data-en="Medication name" data-fi="Lääkkeen nimi">Medication name</label><input type="text" id="remMed" placeholder="e.g. Metformin" aria-label="Medication name for reminder" style="width:100%;padding:8px 10px;border:2px solid var(--border);border-radius:10px;font-size:13px;background:var(--surface2);color:var(--text)"></div>
       <div class="fg"><label class="tl" data-en="Time" data-fi="Aika">Time</label><input type="time" id="remTime" value="08:00" aria-label="Reminder time" style="width:100%;padding:8px 10px;border:2px solid var(--border);border-radius:10px;font-size:13px;background:var(--surface2);color:var(--text)"></div>
-      <button onclick="addReminder()" style="padding:9px 16px;background:var(--primary);color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;height:38px">+ <span class="tl" data-en="Add" data-fi="Lisää">Add</span></button>
+      <button onclick="addReminder()" class="btn btn-primary btn-md">+ <span class="tl" data-en="Add" data-fi="Lisää">Add</span></button>
     </div>
     <div id="reminderList" class="reminder-list" aria-live="polite"></div>
     <div id="remNotifBar" style="display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:10px;padding:11px 13px;margin-top:14px;font-size:12px;color:var(--text2);line-height:1.5;flex-wrap:wrap">
       <span style="flex:1;min-width:0">🔔 <span class="tl" data-en="Enable browser notifications for real-time medication alerts." data-fi="Ota selaimen ilmoitukset käyttöön lääkemuistutuksia varten.">Enable browser notifications for real-time medication alerts.</span></span>
-      <button id="remNotifBtn" onclick="remRequestNotif()" style="padding:6px 13px;background:var(--primary);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap" class="tl" data-en="Enable Notifications" data-fi="Ota ilmoitukset käyttöön">Enable Notifications</button>
+      <button id="remNotifBtn" onclick="remRequestNotif()" class="btn btn-primary btn-sm tl" data-en="Enable Notifications" data-fi="Ota ilmoitukset käyttöön">Enable Notifications</button>
     </div>
   </div>
 </div>
@@ -2730,9 +2730,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
     <h3>📋 <span class="tl" data-en="Health Report" data-fi="Terveysraportti">Health Report</span></h3>
     <div class="report-preview" id="reportPreview" aria-label="Report content"></div>
     <div class="report-actions">
-      <button onclick="copyReport()" style="padding:8px 17px;background:var(--primary);color:white;border:none;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer">📋 <span class="tl" data-en="Copy" data-fi="Kopioi">Copy</span></button>
-      <button onclick="window.print()" style="padding:8px 17px;background:var(--green);color:white;border:none;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer">🖨️ <span class="tl" data-en="Print" data-fi="Tulosta">Print</span></button>
-      <button onclick="closeReport()" style="padding:8px 17px;background:var(--surface2);color:var(--text);border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer">✕ <span class="tl" data-en="Close" data-fi="Sulje">Close</span></button>
+      <button onclick="copyReport()" class="btn btn-primary">📋 <span class="tl" data-en="Copy" data-fi="Kopioi">Copy</span></button>
+      <button onclick="window.print()" class="btn btn-green">🖨️ <span class="tl" data-en="Print" data-fi="Tulosta">Print</span></button>
+      <button onclick="closeReport()" class="btn btn-ghost">✕ <span class="tl" data-en="Close" data-fi="Sulje">Close</span></button>
     </div>
   </div>
 </div>
@@ -3788,9 +3788,9 @@ function displayResult(r,age,sex,dur,isAiMode){
     <div class="rec-box ${recClass[r.severity]}"><span class="ricon" aria-hidden="true">${icons[r.severity]}</span><span>${escHtml(r.recommendation)}</span></div>
     ${topInfo?`<div class="rsec" style="margin-bottom:12px"><h3>📚 ${tl('About','Lisätietoa:')} ${escHtml(r.conditions[0].name)}</h3>${infoHTML}</div>`:''}
     <div style="display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap">
-      <button onclick="switchTab('meds')" style="padding:7px 13px;background:var(--green);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">💊 ${tl('Check Meds','Tarkista lääkkeet')}</button>
-      <button onclick="switchTab('vitals')" style="padding:7px 13px;background:var(--yellow);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">🌡️ ${tl('Check Vitals','Vitaalit')}</button>
-      <button onclick="switchTab('firstaid')" style="padding:7px 13px;background:var(--red);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">🏥 ${tl('First Aid','Ensiapu')}</button>
+      <button onclick="switchTab('meds')" class="btn btn-green btn-sm">💊 ${tl('Check Meds','Tarkista lääkkeet')}</button>
+      <button onclick="switchTab('vitals')" class="btn btn-yellow btn-sm">🌡️ ${tl('Check Vitals','Vitaalit')}</button>
+      <button onclick="switchTab('firstaid')" class="btn btn-red btn-sm">🏥 ${tl('First Aid','Ensiapu')}</button>
     </div>
     <div class="disclaimer">⚠️ <strong>${tl('Medical Disclaimer:','Lääketieteellinen vastuuvapaus:')}</strong> ${tl('This tool provides general health information only and is NOT a substitute for professional medical advice. Emergency: 112','Tämä työkalu tarjoaa vain yleistä terveysinformaatiota eikä korvaa ammattimaista lääketieteellistä neuvontaa. Hätä: 112')}${isAiMode?'<br>🤖 '+tl('AI analysis is for informational purposes only.','AI-analyysi on vain tiedoksi.'):''}</div>`;
   // Animate the result cards in
@@ -3849,7 +3849,7 @@ const QUICK_CHIPS=[
 function buildQuickChips(){
   const wrap=document.getElementById('quickChipGroups');
   if(!wrap)return;
-  wrap.innerHTML=QUICK_CHIPS.map(g=>`<div style="margin-bottom:7px"><span style="font-size:10.5px;font-weight:700;color:var(--text2);margin-right:5px">${escHtml(g.sys)}</span>${g.syms.map(s=>`<button class="qchip" id="qc-${s.replace(/\s+/g,'-')}" onclick="qchipToggle(this,'${escHtml(s)}')" style="margin:2px 3px 2px 0;padding:4px 10px;background:var(--surface2);border:1.5px solid var(--border);border-radius:20px;font-size:11.5px;cursor:pointer;color:var(--text1);transition:all .15s">${escHtml(s)}</button>`).join('')}</div>`).join('');
+  wrap.innerHTML=QUICK_CHIPS.map(g=>`<div style="margin-bottom:7px"><span style="font-size:10.5px;font-weight:700;color:var(--text2);margin-right:5px">${escHtml(g.sys)}</span>${g.syms.map(s=>`<button class="qchip" id="qc-${s.replace(/\s+/g,'-')}" onclick="qchipToggle(this,'${escHtml(s)}')">${escHtml(s)}</button>`).join('')}</div>`).join('');
 }
 function qchipToggle(btn,sym){
   if(selectedSymptoms.has(sym)){
@@ -4180,9 +4180,9 @@ function renderDashboard(){
           ${tl('All data stored <strong>only on this device</strong>. No servers, no tracking.','Kaikki tiedot tallennettu <strong>vain tälle laitteelle</strong>. Ei palvelimia, ei seurantaa.')}
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
-          <button onclick="gdprExportData()" style="padding:6px 13px;background:var(--primary);color:white;border:none;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">📥 ${tl('Export JSON','Vie JSON')}</button>
-          <button onclick="gdprShowStorage()" style="padding:6px 13px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text2);border-radius:8px;font-size:11.5px;cursor:pointer">🗂️ ${tl("What's stored?","Mitä on tallennettu?")}</button>
-          <button onclick="gdprDeleteAll()" style="padding:6px 13px;background:var(--red-light);border:1.5px solid var(--red-border);color:var(--red);border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer">🗑️ ${tl('Delete All','Poista kaikki')}</button>
+          <button onclick="gdprExportData()" class="btn btn-primary btn-sm">📥 ${tl('Export JSON','Vie JSON')}</button>
+          <button onclick="gdprShowStorage()" class="btn btn-ghost btn-sm">🗂️ ${tl("What's stored?","Mitä on tallennettu?")}</button>
+          <button onclick="gdprDeleteAll()" class="btn btn-danger-outline btn-sm">🗑️ ${tl('Delete All','Poista kaikki')}</button>
         </div>
         <div id="privacyStorageBox" style="display:none;margin-top:8px"></div>
         <div style="margin-top:9px;font-size:10.5px;color:var(--text2);border-top:1px solid var(--border);padding-top:7px">
@@ -4192,7 +4192,7 @@ function renderDashboard(){
       <div class="ov-device-card">
         <div class="ov-device-title">🧪 ${tl('Diagnostic Engine Eval','Diagnostiikkamoottori')}</div>
         <div style="font-size:11.5px;color:var(--text2);margin-bottom:9px">${tl('30 test cases · Top-1 / Top-3 / Severity accuracy','30 testitapausta · Top-1 / Top-3 tarkkuus')}</div>
-        <button onclick="runEvaluation()" style="padding:7px 16px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">▶ ${tl('Run Evaluation','Suorita evaluaatio')}</button>
+        <button onclick="runEvaluation()" class="btn btn-primary btn-sm">▶ ${tl('Run Evaluation','Suorita evaluaatio')}</button>
         <div id="evalResultBox" style="color:var(--text2);font-size:11.5px;line-height:1.6;margin-top:9px">
           ${tl('Press Run Evaluation to benchmark offline scoring.','Paina Suorita evaluaatio vertaillaksesi.')}
         </div>
@@ -5464,6 +5464,7 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 .med-card-rm:hover{background:rgba(239,68,68,.2);color:#ef4444}
 .med-empty-state{text-align:center;padding:18px 0 8px}
 /* Quick symptom chips */
+.qchip{margin:2px 3px 2px 0;padding:4px 10px;background:var(--surface2);border:1.5px solid var(--border);border-radius:20px;font-size:11.5px;cursor:pointer;color:var(--text1);transition:all .15s;}
 .qchip:hover{opacity:.85;transform:scale(1.03);}
 .qchip:active{transform:scale(.97);}
 /* Checker hero strip mobile */
@@ -5559,6 +5560,37 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:420px){.topbar-breadcrumb{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}}
 /* Smooth sidebar transitions */
 .sidebar{transition:transform .24s cubic-bezier(.4,0,.2,1),width .24s cubic-bezier(.4,0,.2,1);}
+
+/* === Phase 18: Global button utility system === */
+/* Base button: use with one color modifier */
+.btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:8px 18px;border:none;border-radius:10px;
+  font-size:12.5px;font-weight:700;cursor:pointer;
+  transition:opacity .15s,transform .1s,box-shadow .15s;
+  white-space:nowrap;line-height:1.3;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* Sizes */
+.btn-sm{padding:5px 12px;font-size:11.5px;border-radius:8px}
+.btn-md{padding:9px 18px;font-size:13px;border-radius:9px}
+.btn-lg{padding:12px 24px;font-size:13.5px;font-weight:800;border-radius:12px;width:100%}
+/* Colors */
+.btn-primary{background:var(--primary);color:#000}
+.btn-primary:hover{opacity:.88}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{opacity:.88}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{opacity:.88}
+.btn-yellow{background:var(--yellow);color:#fff}
+.btn-yellow:hover{opacity:.88}
+.btn-ghost{background:var(--surface2);color:var(--text);border:1.5px solid var(--border)}
+.btn-ghost:hover{background:var(--border)}
+.btn-danger-outline{background:var(--red-light);border:1.5px solid var(--red-border);color:var(--red)}
+.btn-danger-outline:hover{background:var(--red-border)}
+.btn-outline-primary{background:var(--primary-light);border:1px solid var(--primary);color:var(--primary)}
+.btn-outline-primary:hover{background:var(--primary);color:#000}
 
 /* === Phase 17: PPG / Fall detection / action button classes === */
 
