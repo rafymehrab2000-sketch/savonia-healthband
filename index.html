@@ -2466,57 +2466,70 @@ header{display:none!important}
 <div class="tab-panel" id="tab-monitoring" role="tabpanel">
   <div class="mon-wrap">
     <div class="mon-header">
-      <div class="mon-title tl" data-en="Live Monitoring" data-fi="Live-seuranta">Live Monitoring</div>
+      <div>
+        <div class="mon-title tl" data-en="Live Monitoring" data-fi="Live-seuranta">Live Monitoring</div>
+        <div class="mon-subtitle tl" data-en="Real-time vitals from your wearable device" data-fi="Reaaliaikaiset vitaalit laitteestasi">Real-time vitals from your wearable device</div>
+      </div>
       <div class="mon-status-row">
         <div class="mon-dot" id="monDot"></div>
         <span id="monStatusTxt" class="tl" data-en="Device offline" data-fi="Laite offline">Device offline</span>
         <span id="monLastSync" style="color:var(--text2);font-size:12px;margin-left:8px"></span>
+        <button class="mon-device-btn" onclick="switchTab('device')">⚙️ Device</button>
       </div>
     </div>
     <div class="mon-grid">
+      <!-- Heart Rate -->
       <div class="mon-card" id="monCardHR">
         <div class="mon-card-header">
-          <span class="mon-card-icon" style="color:#f43f5e">❤️</span>
-          <span class="mon-card-name tl" data-en="Heart Rate" data-fi="Syke">Heart Rate</span>
+          <div>
+            <span class="mon-card-name tl" data-en="Heart Rate" data-fi="Syke">Heart Rate</span>
+            <div class="mon-card-range" style="margin-top:2px">Normal: 60–100 bpm</div>
+          </div>
           <span class="mon-card-status" id="monHRStatus">—</span>
         </div>
         <div class="mon-card-val"><span id="monHRVal">—</span><span class="mon-card-unit">bpm</span></div>
-        <div class="mon-card-range">Normal: 60–100 bpm</div>
-        <div class="mon-chart-wrap"><canvas id="monChartHR" height="70"></canvas></div>
+        <div class="mon-chart-wrap"><canvas id="monChartHR" height="90"></canvas></div>
+        <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#f43f5e">❤️</span><span class="mon-upd-time" id="monHRTime">Waiting…</span></div>
       </div>
+      <!-- SpO2 -->
       <div class="mon-card" id="monCardSpO2">
         <div class="mon-card-header">
-          <span class="mon-card-icon" style="color:#3b82f6">🫁</span>
-          <span class="mon-card-name tl" data-en="SpO₂" data-fi="SpO₂">SpO₂</span>
+          <div>
+            <span class="mon-card-name tl" data-en="Blood Oxygen (SpO₂)" data-fi="Happisaturaatio">Blood Oxygen (SpO₂)</span>
+            <div class="mon-card-range" style="margin-top:2px">Normal: ≥ 97%</div>
+          </div>
           <span class="mon-card-status" id="monSpO2Status">—</span>
         </div>
         <div class="mon-card-val"><span id="monSpO2Val">—</span><span class="mon-card-unit">%</span></div>
-        <div class="mon-card-range">Normal: ≥ 97%</div>
-        <div class="mon-chart-wrap"><canvas id="monChartSpO2" height="70"></canvas></div>
+        <div class="mon-chart-wrap"><canvas id="monChartSpO2" height="90"></canvas></div>
+        <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#3b82f6">🫁</span><span class="mon-upd-time" id="monSpO2Time">Waiting…</span></div>
       </div>
+      <!-- Temperature -->
       <div class="mon-card" id="monCardTemp">
         <div class="mon-card-header">
-          <span class="mon-card-icon" style="color:#f97316">🌡️</span>
-          <span class="mon-card-name tl" data-en="Temperature" data-fi="Lämpötila">Temperature</span>
+          <div>
+            <span class="mon-card-name tl" data-en="Temperature" data-fi="Lämpötila">Temperature</span>
+            <div class="mon-card-range" style="margin-top:2px">Normal: 36.1–37.2°C</div>
+          </div>
           <span class="mon-card-status" id="monTempStatus">—</span>
         </div>
         <div class="mon-card-val"><span id="monTempVal">—</span><span class="mon-card-unit">°C</span></div>
-        <div class="mon-card-range">Normal: 36.1–37.2°C</div>
-        <div class="mon-chart-wrap"><canvas id="monChartTemp" height="70"></canvas></div>
+        <div class="mon-chart-wrap"><canvas id="monChartTemp" height="90"></canvas></div>
+        <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#f97316">🌡️</span><span class="mon-upd-time" id="monTempTime">Waiting…</span></div>
       </div>
+      <!-- Accelerometer -->
       <div class="mon-card" id="monCardAcc">
         <div class="mon-card-header">
-          <span class="mon-card-icon" style="color:#8b5cf6">⚡</span>
-          <span class="mon-card-name tl" data-en="Accelerometer" data-fi="Kiihtyvyys">Accelerometer</span>
+          <div>
+            <span class="mon-card-name tl" data-en="Movement (Accelerometer)" data-fi="Liike">Movement (Accelerometer)</span>
+            <div class="mon-card-range" style="margin-top:2px">Activity intensity</div>
+          </div>
           <span class="mon-card-status" id="monAccStatus">—</span>
         </div>
         <div class="mon-card-val"><span id="monAccVal">—</span><span class="mon-card-unit">m/s²</span></div>
-        <div class="mon-card-range tl" data-en="Movement activity" data-fi="Liikkuminen">Movement activity</div>
-        <div class="mon-chart-wrap"><canvas id="monChartAcc" height="70"></canvas></div>
+        <div class="mon-chart-wrap"><canvas id="monChartAcc" height="90"></canvas></div>
+        <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#8b5cf6">⚡</span><span class="mon-upd-time" id="monAccTime">Waiting…</span></div>
       </div>
-    </div>
-    <div class="mon-footer">
-      <button class="btn btn-md btn-primary" onclick="switchTab('device')">⚙️ <span class="tl" data-en="Open Device Simulator" data-fi="Avaa laitetila">Open Device Simulator</span></button>
     </div>
   </div>
 </div>
@@ -2524,58 +2537,147 @@ header{display:none!important}
 <!-- ===== ALERT CENTER ===== -->
 <div class="tab-panel" id="tab-alerts" role="tabpanel">
   <div class="alc-wrap">
-    <div class="alc-header">
-      <div class="alc-title tl" data-en="Notification Center" data-fi="Ilmoituskeskus">Notification Center</div>
-      <button class="btn btn-sm btn-outline-primary" onclick="clearAcknowledgedAlerts()">🗑️ <span class="tl" data-en="Clear acknowledged" data-fi="Tyhjennä kuitatut">Clear acknowledged</span></button>
+    <!-- Top header row -->
+    <div class="alc-topbar">
+      <div>
+        <div class="alc-page-title tl" data-en="Medical Vital Signs Alert Center" data-fi="Vitaaliarvojen hälytyskeskus">Medical Vital Signs Alert Center</div>
+      </div>
+      <div class="alc-topbar-right">
+        <span id="alcClock" class="alc-clock"></span>
+        <button class="alc-refresh-btn" onclick="renderAlerts()">↻ <span class="tl" data-en="Refresh Data" data-fi="Päivitä">Refresh Data</span></button>
+      </div>
     </div>
+    <!-- 4 stat cards -->
     <div class="alc-stats-row">
-      <div class="alc-stat-card"><div class="alc-stat-num" id="alcTotalNum">0</div><div class="alc-stat-lbl tl" data-en="Total Alerts" data-fi="Hälytyksiä yhteensä">Total Alerts</div></div>
-      <div class="alc-stat-card alc-stat-crit"><div class="alc-stat-num" id="alcCritNum">0</div><div class="alc-stat-lbl tl" data-en="Critical" data-fi="Kriittisiä">Critical</div></div>
-      <div class="alc-stat-card alc-stat-warn"><div class="alc-stat-num" id="alcWarnNum">0</div><div class="alc-stat-lbl tl" data-en="Warning" data-fi="Varoituksia">Warning</div></div>
-      <div class="alc-stat-card alc-stat-ok"><div class="alc-stat-num" id="alcAckNum">0</div><div class="alc-stat-lbl tl" data-en="Acknowledged" data-fi="Kuitattuja">Acknowledged</div></div>
+      <div class="alc-stat-card">
+        <div class="alc-stat-icon alc-icon-total">⚠</div>
+        <div><div class="alc-stat-lbl tl" data-en="Total Alerts" data-fi="Hälytyksiä">Total Alerts</div><div class="alc-stat-num" id="alcTotalNum">0</div><div class="alc-stat-sub" id="alcLevelSub" style="color:var(--text2);font-size:11px;margin-top:2px">—</div></div>
+      </div>
+      <div class="alc-stat-card">
+        <div class="alc-stat-icon alc-icon-pending">⏳</div>
+        <div><div class="alc-stat-lbl tl" data-en="Pending Alerts" data-fi="Odottavat">Pending Alerts</div><div class="alc-stat-num alc-num-pend" id="alcPendNum">0</div><div class="alc-stat-sub alc-pend-delta" id="alcPendDelta" style="color:#3b82f6;font-size:11px;margin-top:2px"></div></div>
+      </div>
+      <div class="alc-stat-card">
+        <div class="alc-stat-icon alc-icon-confirmed">✓</div>
+        <div><div class="alc-stat-lbl tl" data-en="Confirmed Alerts" data-fi="Vahvistetut">Confirmed Alerts</div><div class="alc-stat-num alc-num-conf" id="alcCritNum">0</div><div class="alc-stat-sub" id="alcConfRate" style="color:#f97316;font-size:11px;margin-top:2px"></div></div>
+      </div>
+      <div class="alc-stat-card">
+        <div class="alc-stat-icon alc-icon-resolved">✓</div>
+        <div><div class="alc-stat-lbl tl" data-en="Resolved Alerts" data-fi="Ratkaistut">Resolved Alerts</div><div class="alc-stat-num alc-num-res" id="alcWarnNum">0</div><div class="alc-stat-sub" id="alcResRate" style="color:#22c55e;font-size:11px;margin-top:2px"></div></div>
+      </div>
     </div>
-    <div class="alc-filter-row">
-      <button class="alc-filter-btn active" data-filter="all" onclick="filterAlerts(this,'all')">All</button>
-      <button class="alc-filter-btn" data-filter="critical" onclick="filterAlerts(this,'critical')">🔴 Critical</button>
-      <button class="alc-filter-btn" data-filter="warning" onclick="filterAlerts(this,'warning')">🟡 Warning</button>
-      <button class="alc-filter-btn" data-filter="unack" onclick="filterAlerts(this,'unack')">🔔 Unacknowledged</button>
+    <!-- Main body: filter sidebar + table -->
+    <div class="alc-body">
+      <div class="alc-sidebar">
+        <div class="alc-filter-title">▼ <span class="tl" data-en="Filter Criteria" data-fi="Suodattimet">Filter Criteria</span></div>
+        <div class="alc-filter-section">
+          <div class="alc-filter-label tl" data-en="Alert Level" data-fi="Hälytystaaso">Alert Level</div>
+          <div class="alc-chip-row">
+            <button class="alc-chip alc-chip-all active" onclick="filterAlerts(this,'all')" data-filter="all">All</button>
+            <button class="alc-chip alc-chip-warn" onclick="filterAlerts(this,'warning')" data-filter="warning">Level 1 (Warning)</button>
+          </div>
+          <div class="alc-chip-row" style="margin-top:6px">
+            <button class="alc-chip alc-chip-crit" onclick="filterAlerts(this,'critical')" data-filter="critical">Level 2 (Critical)</button>
+          </div>
+        </div>
+        <div class="alc-filter-section">
+          <div class="alc-filter-label tl" data-en="Handling Status" data-fi="Käsittelytila">Handling Status</div>
+          <div class="alc-chip-row">
+            <button class="alc-chip alc-chip-all" onclick="filterAlerts(this,'all')" data-filter="all">All</button>
+            <button class="alc-chip alc-chip-pend" onclick="filterAlerts(this,'unack')" data-filter="unack">Pending</button>
+          </div>
+          <div class="alc-chip-row" style="margin-top:6px">
+            <button class="alc-chip alc-chip-acked" onclick="filterAlerts(this,'ack')" data-filter="ack">Acknowledged</button>
+          </div>
+        </div>
+        <div class="alc-filter-section">
+          <div class="alc-filter-label tl" data-en="Time Range" data-fi="Aikaväli">Time Range</div>
+          <select class="alc-select" id="alcTimeRange">
+            <option>Last 12 Hours</option>
+            <option>Last 24 Hours</option>
+            <option>Last 7 Days</option>
+          </select>
+        </div>
+        <button class="alc-clear-btn" onclick="clearAcknowledgedAlerts()">🗑️ <span class="tl" data-en="Clear Acknowledged" data-fi="Tyhjennä kuitatut">Clear Acknowledged</span></button>
+      </div>
+      <div class="alc-table-wrap">
+        <div class="alc-table-header">
+          <div class="alc-table-title">☰ <span class="tl" data-en="Alert Details List" data-fi="Hälytyslista">Alert Details List</span></div>
+          <div class="alc-table-count tl" data-en="Total" data-fi="Yhteensä">Total <span id="alcTableCount" style="color:var(--primary)">0</span> <span class="tl" data-en="records" data-fi="tietuetta">records</span></div>
+        </div>
+        <div class="alc-table-scroll">
+          <table class="alc-table">
+            <thead><tr>
+              <th>Alert Time</th>
+              <th>Alert Type</th>
+              <th>Alert Level</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody id="alcList"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
-    <div id="alcList" class="alc-list"></div>
   </div>
 </div>
 
 <!-- ===== AI ASSISTANT ===== -->
 <div class="tab-panel" id="tab-aiassist" role="tabpanel">
   <div class="aia-wrap">
+    <!-- Left sidebar: AI specialist info + history -->
+    <div class="aia-history-sidebar">
+      <div class="aia-spec-badge">YOUR AI SPECIALIST <span class="aia-spec-ver">V 5.0</span></div>
+      <div class="aia-spec-name tl" data-en="AI Health Doctor" data-fi="AI Lääkäri">AI Health Doctor</div>
+      <div class="aia-spec-desc tl" data-en="This chat is not a substitute for a real doctor. Please consult a qualified healthcare professional for medical assistance." data-fi="Tämä chat ei korvaa oikeaa lääkäriä.">This chat is not a substitute for a real doctor. Please consult a qualified healthcare professional for medical assistance.</div>
+      <button class="aia-new-chat-btn" onclick="aiaNewChat()">+ New Chat</button>
+      <div class="aia-history-label tl" data-en="TODAY" data-fi="TÄNÄÄN">TODAY</div>
+      <div id="aia-history-list" class="aia-history-list">
+        <div class="aia-hist-item active tl" data-en="What should I do if I have a sore throat..." data-fi="Mitä teen kun kurkkukipua...">What should I do if I have a sore thr…</div>
+        <div class="aia-hist-item tl" data-en="How can I distinguish between a cold..." data-fi="Miten erottan flunssan...">How can I distinguish between a cold…</div>
+        <div class="aia-hist-item tl" data-en="What can I do to relieve a severe hea..." data-fi="Miten helpottaa kovaa päänsärkyä...">What can I do to relieve a severe hea…</div>
+      </div>
+    </div>
+    <!-- Main chat area -->
     <div class="aia-left">
       <div class="aia-chat-header">
-        <div class="aia-avatar">🤖</div>
-        <div>
-          <div class="aia-chat-title tl" data-en="AI Health Assistant" data-fi="AI Terveysavustaja">AI Health Assistant</div>
-          <div class="aia-chat-sub tl" data-en="Powered by Gemini · Your health data is private" data-fi="Gemini-pohjainen · Terveystietosi ovat yksityisiä">Powered by Gemini · Your health data is private</div>
-        </div>
+        <div class="aia-chat-title tl" data-en="AI Specialist Chat" data-fi="AI-asiantuntijachat">AI Specialist Chat</div>
+        <div class="aia-gemini-status" id="aiaGeminiStatus"></div>
       </div>
       <div id="aiaChatMessages" class="aia-messages">
+        <div class="aia-msg aia-msg-user">
+          <div class="aia-msg-bubble tl" data-en="Hello! I visited the doctor and received a prescription for medication. Can you help me add this information to my medical record?" data-fi="Hei! Kävin lääkärissä ja sain reseptin. Voitko lisätä tiedot rekisteriini?">Hello! I visited the doctor and received a prescription. Can you help me add this to my health record?</div>
+        </div>
         <div class="aia-msg aia-msg-bot">
-          <div class="aia-msg-bubble">👋 <span class="tl" data-en="Hello! I'm your AI health assistant. I can help you understand your vitals, review your symptom history, or answer general health questions. What would you like to know?" data-fi="Hei! Olen AI-terveysavustajasi. Voin auttaa sinua ymmärtämään vitaaliarvosi, tarkastelemaan oirehistoriaasi tai vastaamaan yleisiin terveysaiheisiin kysymyksiin. Mitä haluaisit tietää?">Hello! I'm your AI health assistant. I can help you understand your vitals, review your symptom history, or answer general health questions. What would you like to know?</span></div>
+          <div class="aia-msg-bubble tl" data-en="Good day! Of course, I can help you with this. Please provide me with your documents, and I will add this information to your medical record." data-fi="Hyvää päivää! Totta kai! Anna dokumentit niin lisään tiedot rekisteriisi.">Good day! Of course, I can help you with this. Please provide me with your documents, and I will add this information to your medical record.</div>
         </div>
       </div>
       <div class="aia-quick-row">
-        <button class="aia-quick-btn" onclick="aiaQuickAsk('What do my current vitals mean?')">📊 <span class="tl" data-en="Explain my vitals" data-fi="Selitä vitaalini">Explain my vitals</span></button>
-        <button class="aia-quick-btn" onclick="aiaQuickAsk('Summarize my health history')">📋 <span class="tl" data-en="Health summary" data-fi="Terveysyhteenveto">Health summary</span></button>
+        <button class="aia-quick-btn" onclick="aiaQuickAsk('What do my current vitals mean?')">📊 <span class="tl" data-en="Explain vitals" data-fi="Selitä vitaalit">Explain vitals</span></button>
+        <button class="aia-quick-btn" onclick="aiaQuickAsk('Summarize my health history')">📋 <span class="tl" data-en="Health summary" data-fi="Yhteenveto">Health summary</span></button>
         <button class="aia-quick-btn" onclick="aiaQuickAsk('What symptoms should I watch out for?')">⚠️ <span class="tl" data-en="Warning signs" data-fi="Varoitusmerkit">Warning signs</span></button>
       </div>
       <div class="aia-input-row">
-        <input type="text" id="aiaInput" class="aia-input" placeholder="Ask about your health..." onkeydown="if(event.key==='Enter')aiaSend()">
-        <button class="btn btn-primary btn-md" onclick="aiaSend()">↑ <span class="tl" data-en="Send" data-fi="Lähetä">Send</span></button>
+        <button class="aia-attach-btn">+</button>
+        <input type="text" id="aiaInput" class="aia-input" placeholder="Write your request..." onkeydown="if(event.key==='Enter')aiaSend()">
+        <button class="aia-send-btn" onclick="aiaSend()">Send ➤</button>
       </div>
     </div>
+    <!-- Right context panel -->
     <div class="aia-right">
-      <div class="aia-panel-title tl" data-en="Your Health Context" data-fi="Terveystietosi">Your Health Context</div>
-      <div id="aiaContext" class="aia-context-list"></div>
-      <div class="aia-panel-title" style="margin-top:16px">⚙️ <span class="tl" data-en="Gemini Setup" data-fi="Gemini-asetukset">Gemini Setup</span></div>
-      <div class="aia-gemini-status" id="aiaGeminiStatus"></div>
-      <button class="btn btn-sm btn-ghost" onclick="switchTab('vitals')" style="margin-top:8px;width:100%">🔑 <span class="tl" data-en="Configure Gemini Key" data-fi="Aseta Gemini-avain">Configure Gemini Key</span></button>
+      <div class="aia-right-header">
+        <div class="aia-right-title tl" data-en="Health Context" data-fi="Terveysdata">Health Context</div>
+        <div id="aiaContext" class="aia-context-list"></div>
+      </div>
+      <div class="aia-right-section">
+        <div class="aia-right-sec-title">⚙️ <span class="tl" data-en="Gemini Setup" data-fi="Gemini">Gemini</span></div>
+        <button class="btn btn-sm btn-ghost" onclick="switchTab('vitals')" style="margin-top:8px;width:100%;font-size:12px">🔑 <span class="tl" data-en="Configure API Key" data-fi="Aseta avain">Configure API Key</span></button>
+      </div>
+      <div class="aia-insight-card">
+        <div class="aia-insight-title tl" data-en="AI Health Insights" data-fi="AI-terveysvinkit">AI Health Insights</div>
+        <div class="aia-insight-sub tl" data-en="Ask me anything about your health data" data-fi="Kysy terveystiedoistasi">Ask me anything about your health data</div>
+        <button class="aia-insight-btn" onclick="aiaQuickAsk('Give me a health insight based on my data')">View Insights →</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3987,7 +4089,7 @@ function renderDashboard(){
 
   el.innerHTML=`
   <div class="ov-wrap">
-    <!-- Greeting -->
+    <!-- Greeting header -->
     <div class="ov-greeting">
       <div>
         <div class="ov-greet-title">${escHtml(greet)} 👋</div>
@@ -4002,6 +4104,42 @@ function renderDashboard(){
           <span class="ov-greet-dot"></span>
           ${deviceOnline?tl('Live','Livenä'):tl('Offline','Offline')}
         </div>
+      </div>
+    </div>
+
+    <!-- Stat cards row (Medivora style: colored icon top-right) -->
+    <div class="ov-top-row">
+      <div class="ov-stat-card">
+        <div class="ov-stat-top">
+          <div class="ov-stat-lbl">❤️ ${tl('Heart Rate','Syke')}</div>
+          <div class="ov-stat-icon ov-stat-icon-hr">❤️</div>
+        </div>
+        <div><span class="ov-stat-val">${hr!=null?hr:'—'}</span><span class="ov-stat-unit">bpm</span></div>
+        <div class="ov-stat-status ${hrStatus(hr)||'nodta'}">${sl(hrStatus(hr)||'unknown')}</div>
+      </div>
+      <div class="ov-stat-card">
+        <div class="ov-stat-top">
+          <div class="ov-stat-lbl">🫁 SpO₂</div>
+          <div class="ov-stat-icon ov-stat-icon-spo2">🫁</div>
+        </div>
+        <div><span class="ov-stat-val">${spo2!=null?spo2:'—'}</span><span class="ov-stat-unit">%</span></div>
+        <div class="ov-stat-status ${spo2Status(spo2)||'nodta'}">${sl(spo2Status(spo2)||'unknown')}</div>
+      </div>
+      <div class="ov-stat-card">
+        <div class="ov-stat-top">
+          <div class="ov-stat-lbl">🌡️ ${tl('Temperature','Lämpötila')}</div>
+          <div class="ov-stat-icon ov-stat-icon-temp">🌡️</div>
+        </div>
+        <div><span class="ov-stat-val">${temp!=null?temp.toFixed(1):'—'}</span><span class="ov-stat-unit">°C</span></div>
+        <div class="ov-stat-status ${tempStatus(temp)||'nodta'}">${sl(tempStatus(temp)||'unknown')}</div>
+      </div>
+      <div class="ov-stat-card">
+        <div class="ov-stat-top">
+          <div class="ov-stat-lbl">🩸 ${tl('Blood Pressure','Verenpaine')}</div>
+          <div class="ov-stat-icon ov-stat-icon-bp">🩸</div>
+        </div>
+        <div><span class="ov-stat-val">${bp!=null?(bp.s+'/'+bp.d):'—'}</span><span class="ov-stat-unit">mmHg</span></div>
+        <div class="ov-stat-status ${bpStatus(bp)||'nodta'}">${sl(bpStatus(bp)||'unknown')}</div>
       </div>
     </div>
 
@@ -4024,31 +4162,6 @@ function renderDashboard(){
         <span class="dash-qa-icon">🏥</span>
         <span>${tl('First Aid','Ensiapu')}</span>
       </button>
-    </div>
-
-    <!-- Vital cards row -->
-    <div class="ov-section-hdr">${tl('Live Vitals','Livenä vitaalit')}</div>
-    <div class="ov-vitals">
-      <div class="vcard vcard-hr">
-        <div class="vcard-label">💓 ${tl('Heart Rate','Syke')}</div>
-        <div class="vcard-value">${hr!=null?hr:'—'}<span class="vcard-unit">bpm</span></div>
-        <div class="vcard-status ${hrStatus(hr)}">${sl(hrStatus(hr))}</div>
-      </div>
-      <div class="vcard vcard-spo2">
-        <div class="vcard-label">🫁 ${tl('SpO₂','SpO₂')}</div>
-        <div class="vcard-value">${spo2!=null?spo2:'—'}<span class="vcard-unit">%</span></div>
-        <div class="vcard-status ${spo2Status(spo2)}">${sl(spo2Status(spo2))}</div>
-      </div>
-      <div class="vcard vcard-temp">
-        <div class="vcard-label">🌡️ ${tl('Temperature','Lämpötila')}</div>
-        <div class="vcard-value">${temp!=null?temp.toFixed(1):'—'}<span class="vcard-unit">°C</span></div>
-        <div class="vcard-status ${tempStatus(temp)}">${sl(tempStatus(temp))}</div>
-      </div>
-      <div class="vcard vcard-bp">
-        <div class="vcard-label">🩸 ${tl('Blood Pressure','Verenpaine')}</div>
-        <div class="vcard-value">${bp!=null?(bp.s+'/'+bp.d):'—'}<span class="vcard-unit">mmHg</span></div>
-        <div class="vcard-status ${bpStatus(bp)}">${sl(bpStatus(bp))}</div>
-      </div>
     </div>
 
     <!-- Middle: chart + alerts -->
@@ -5430,8 +5543,9 @@ function refreshAlertsBadge(){
 
 function filterAlerts(btn,filter){
   alertFilter=filter;
-  document.querySelectorAll('.alc-filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.alc-chip').forEach(b=>b.classList.remove('active'));
+  // activate matching chips across both groups
+  document.querySelectorAll('.alc-chip[data-filter="'+filter+'"]').forEach(b=>b.classList.add('active'));
   renderAlerts();
 }
 
@@ -5450,29 +5564,46 @@ function clearAcknowledgedAlerts(){
 function renderAlerts(){
   const list=document.getElementById('alcList');
   if(!list)return;
+  // update clock
+  const clk=document.getElementById('alcClock');
+  if(clk)clk.textContent=new Date().toLocaleString([],{month:'2-digit',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const total=alertLog.length;
   const crit=alertLog.filter(a=>a.level==='critical').length;
-  const warn=alertLog.filter(a=>a.level==='warning').length;
+  const pend=alertLog.filter(a=>!a.ack).length;
   const acked=alertLog.filter(a=>a.ack).length;
-  ['alcTotalNum','alcCritNum','alcWarnNum','alcAckNum'].forEach((id,i)=>{
-    const el=document.getElementById(id);
-    if(el)el.textContent=[total,crit,warn,acked][i];
-  });
+  const el1=document.getElementById('alcTotalNum');if(el1)el1.textContent=total;
+  const el2=document.getElementById('alcCritNum');if(el2)el2.textContent=crit;
+  const el3=document.getElementById('alcWarnNum');if(el3)el3.textContent=acked;
+  const el4=document.getElementById('alcPendNum');if(el4)el4.textContent=pend;
+  const el5=document.getElementById('alcTableCount');if(el5)el5.textContent=total;
+  const lsub=document.getElementById('alcLevelSub');if(lsub&&total>0)lsub.textContent=`● Level 2: ${crit}  ● Level 1: ${total-crit}`;
+  const confRate=document.getElementById('alcConfRate');if(confRate)confRate.textContent=total>0?`Confirmation Rate: ${(crit/total*100).toFixed(1)}%`:'';
+  const resRate=document.getElementById('alcResRate');if(resRate)resRate.textContent=total>0?`Resolution Rate: ${(acked/total*100).toFixed(1)}%`:'';
   let filtered=alertLog;
   if(alertFilter==='critical')filtered=alertLog.filter(a=>a.level==='critical');
   else if(alertFilter==='warning')filtered=alertLog.filter(a=>a.level==='warning');
   else if(alertFilter==='unack')filtered=alertLog.filter(a=>!a.ack);
-  if(!filtered.length){list.innerHTML=`<div class="alc-empty">✅ ${tl('No alerts to show','Ei hälytyksiä näytettävänä')}</div>`;return;}
+  else if(alertFilter==='ack')filtered=alertLog.filter(a=>a.ack);
+  if(!filtered.length){
+    list.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text2)">✅ ${tl('No alerts to show','Ei hälytyksiä näytettävänä')}</td></tr>`;
+    return;
+  }
   list.innerHTML=filtered.map(a=>{
-    const tstr=a.time.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    const badge=a.ack?`<span class="alc-item-badge alc-badge-ack">✓ Acknowledged</span>`:
-      a.level==='critical'?`<span class="alc-item-badge alc-badge-crit">🔴 Critical</span>`:`<span class="alc-item-badge alc-badge-warn">🟡 Warning</span>`;
-    const ackBtn=a.ack?'':`<button class="alc-ack-btn" onclick="ackAlert(${a.id})">✓ Ack</button>`;
-    return`<div class="alc-item ${a.level==='critical'?'alc-critical':'alc-warning'}${a.ack?' alc-ack':''}">
-      <div class="alc-item-icon">${escHtml(a.icon)}</div>
-      <div class="alc-item-body"><div class="alc-item-msg">${escHtml(a.msg)}</div><div class="alc-item-time">${escHtml(tstr)}</div></div>
-      ${badge}${ackBtn}
-    </div>`;
+    const tstr=a.time.toLocaleString([],{month:'2-digit',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const isWarn=a.level==='warning';
+    const isCrit=a.level==='critical';
+    const levelBadge=isCrit?`<span class="alc-lvl-badge alc-lvl-crit">Level 2</span>`:`<span class="alc-lvl-badge alc-lvl-warn">Level 1</span>`;
+    const statusBadge=a.ack?`<span class="alc-status-badge alc-status-resolved">Acknowledged</span>`
+      :`<span class="alc-status-badge alc-status-pending">Pending</span>`;
+    const ackBtn=a.ack?'':`<button class="alc-tbl-btn" onclick="ackAlert(${a.id})">👁 Details</button>`;
+    const alertType=a.msg.length>40?a.msg.substring(0,38)+'…':a.msg;
+    return`<tr class="${a.ack?'alc-row-ack':''}">
+      <td class="alc-td-time">${escHtml(tstr)}</td>
+      <td class="alc-td-type">${escHtml(alertType)}</td>
+      <td>${levelBadge}</td>
+      <td>${statusBadge}</td>
+      <td>${ackBtn||`<span class="alc-tbl-btn-done">👁 Details</span>`}</td>
+    </tr>`;
   }).join('');
 }
 
@@ -5520,6 +5651,11 @@ function renderAiaGeminiStatus(){
   el.innerHTML=key?`<div class="aia-gem-dot"></div><span>${tl('Gemini connected','Gemini yhdistetty')}</span>`:`<div class="aia-gem-dot off"></div><span>${tl('No Gemini key set','Gemini-avainta ei asetettu')}</span>`;
 }
 
+function aiaNewChat(){
+  const box=document.getElementById('aiaChatMessages');if(!box)return;
+  box.innerHTML='<div class="aia-msg aia-msg-bot"><div class="aia-msg-bubble">👋 '+tl('Hello! I\'m your AI health assistant. How can I help you today?','Hei! Olen AI-terveysavustajasi. Miten voin auttaa?')+'</div></div>';
+  aiaMessages=[];
+}
 function aiaQuickAsk(msg){
   document.getElementById('aiaInput').value=msg;
   aiaSend();
@@ -5762,18 +5898,96 @@ const _origDispatchVitals=typeof dispatchVitals==='function'?dispatchVitals:null
 .ref-range{height:100%;width:100%;border-radius:5px;}
 .ref-vals{font-size:10.5px;color:var(--text2);text-align:right;white-space:nowrap;}
 
-/* ===== DASHBOARD PHASE 10 ===== */
+/* ===== DASHBOARD (Medivora AI style) ===== */
+/* Stat cards row */
+.ov-wrap{padding:20px 24px;max-width:1100px;margin:0 auto}
+.ov-top-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:700px){.ov-top-row{grid-template-columns:repeat(2,1fr)}}
+.ov-stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+.ov-stat-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.ov-stat-lbl{font-size:12px;font-weight:600;color:var(--text2)}
+.ov-stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ov-stat-icon-hr{background:rgba(244,63,94,.12);color:#f43f5e}
+.ov-stat-icon-spo2{background:rgba(59,130,246,.12);color:#3b82f6}
+.ov-stat-icon-temp{background:rgba(249,115,22,.12);color:#f97316}
+.ov-stat-icon-bp{background:rgba(139,92,246,.12);color:#8b5cf6}
+.ov-stat-val{font-size:34px;font-weight:800;line-height:1;color:var(--text);font-family:var(--font-mono,monospace)}
+.ov-stat-unit{font-size:13px;font-weight:500;color:var(--text2);margin-left:3px}
+.ov-stat-status{margin-top:6px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;display:inline-block}
+.ov-stat-status.normal{background:rgba(34,197,94,.12);color:#22c55e}
+.ov-stat-status.warn{background:rgba(245,158,11,.12);color:#f59e0b}
+.ov-stat-status.alert{background:rgba(239,68,68,.12);color:#ef4444}
+.ov-stat-status.nodta{background:var(--surface2);color:var(--text2)}
+/* Greeting / header */
+.ov-greeting{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.ov-greet-title{font-size:22px;font-weight:800;color:var(--text)}
+.ov-greet-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.ov-greet-pill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid var(--border);background:var(--surface)}
+.ov-greet-pill.online{border-color:#22c55e;color:#22c55e;background:rgba(34,197,94,.07)}
+.ov-greet-pill.offline{color:var(--text2)}
+.ov-greet-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+/* Section header */
+.ov-section-hdr{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+/* Middle section: chart + alerts side-by-side */
+.ov-middle{display:grid;grid-template-columns:1fr 320px;gap:14px;margin-bottom:16px}
+@media(max-width:800px){.ov-middle{grid-template-columns:1fr}}
+.ov-chart-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.ov-chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ov-chart-title{font-size:14px;font-weight:700;color:var(--text)}
+.ov-chart-tabs{display:flex;gap:4px}
+.ov-ctab{padding:4px 11px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:11.5px;font-weight:600;cursor:pointer}
+.ov-ctab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.ov-alerts-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ov-alerts-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.ov-no-alerts{font-size:13px;color:#22c55e;padding:8px 0}
+.ov-alert-item{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--surface2)}
+.ov-alerts-footer{font-size:11.5px;color:var(--text2);margin-top:4px;border-top:1px solid var(--border);padding-top:8px}
+/* Bottom row: device + pillars */
+.ov-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:700px){.ov-bottom{grid-template-columns:1fr}}
+.ov-device-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.ov-device-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px}
+.ov-device-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.ov-device-row:last-of-type{border-bottom:none}
+.ov-device-key{color:var(--text2)}
+.ov-device-val{font-weight:700;color:var(--text)}
+.ov-device-val.ok{color:#22c55e}
+.ov-device-val.off{color:var(--text2)}
+.ov-pillars{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.ov-pillars-label{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.ov-pillars-grid{display:flex;flex-direction:column;gap:10px}
+.ov-pillar{display:flex;align-items:center;gap:10px}
+.ov-pillar-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ov-pillar-icon.cyan{background:rgba(0,229,255,.1)}
+.ov-pillar-icon.violet{background:rgba(124,58,237,.1)}
+.ov-pillar-icon.green{background:rgba(0,229,176,.1)}
+.ov-pillar-icon.yellow{background:rgba(251,191,36,.1)}
+.ov-pillar-name{font-size:13px;font-weight:700;color:var(--text)}
+.ov-pillar-desc{font-size:11px;color:var(--text2);margin-top:1px}
+/* Quick actions */
 .dash-score-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:2.5px solid currentColor;flex-shrink:0;transition:transform .2s;}
 .dash-score-badge:hover{transform:scale(1.08);}
 .dash-score-grade{font-size:20px;font-weight:900;line-height:1;font-family:var(--font-mono,monospace);}
 .dash-score-lbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:1px;opacity:.85;}
-.dash-quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.dash-quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
 @media(max-width:600px){.dash-quick-actions{grid-template-columns:repeat(2,1fr);}}
 .dash-qa-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;cursor:pointer;color:var(--text);font-size:11.5px;font-weight:600;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;text-align:center;}
 .dash-qa-btn:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,180,216,.12);}
 .dash-qa-icon{font-size:22px;line-height:1;}
 .dash-qa-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:8px;background:rgba(239,68,68,.15);color:#ef4444;font-size:10px;font-weight:800;padding:0 3px;margin-left:3px;vertical-align:middle;}
 .dash-next-rem{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;margin:8px 0;}
+/* Vitals grid in dashboard (old ov-vitals) */
+.ov-vitals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:700px){.ov-vitals{grid-template-columns:repeat(2,1fr)}}
+.vcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.vcard-label{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:4px}
+.vcard-value{font-size:28px;font-weight:800;color:var(--text);line-height:1;font-family:var(--font-mono,monospace)}
+.vcard-unit{font-size:12px;font-weight:500;color:var(--text2);margin-left:3px}
+.vcard-status{font-size:11px;font-weight:700;margin-top:5px;padding:2px 8px;border-radius:12px;display:inline-block}
+.vcard-status.normal{background:rgba(34,197,94,.12);color:#22c55e}
+.vcard-status.warn{background:rgba(245,158,11,.12);color:#f59e0b}
+.vcard-status.alert{background:rgba(239,68,68,.12);color:#ef4444}
+.vcard-status.unknown{background:var(--surface2);color:var(--text2)}
 
 /* ===== REMINDER CARDS ===== */
 .rem-empty{text-align:center;padding:28px 20px;color:var(--text2);font-size:13px;}
@@ -5911,112 +6125,159 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ov-alert-icon-yellow{color:var(--yellow)}
 
 /* ===== LIVE MONITORING TAB ===== */
-.mon-wrap{padding:20px;max-width:960px;margin:0 auto}
-.mon-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.mon-wrap{padding:20px 24px;max-width:1100px;margin:0 auto}
+.mon-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
 .mon-title{font-size:20px;font-weight:700;color:var(--text)}
-.mon-status-row{display:flex;align-items:center;gap:6px}
+.mon-subtitle{font-size:12px;color:var(--text2);margin-top:3px}
+.mon-status-row{display:flex;align-items:center;gap:8px}
 .mon-dot{width:10px;height:10px;border-radius:50%;background:var(--text3);flex-shrink:0}
 .mon-dot.online{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2);animation:pulse 1.5s infinite}
-.mon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
-.mon-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;transition:box-shadow .2s}
-.mon-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.mon-card-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.mon-card-icon{font-size:18px}
-.mon-card-name{font-size:13px;font-weight:600;color:var(--text2);flex:1}
-.mon-card-status{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--surface2)}
-.mon-card-status.normal{background:rgba(34,197,94,.12);color:#22c55e}
-.mon-card-status.warn{background:rgba(245,158,11,.12);color:#f59e0b}
-.mon-card-status.alert{background:rgba(239,68,68,.12);color:#ef4444}
-.mon-card-val{font-size:36px;font-weight:700;color:var(--text);line-height:1;margin-bottom:4px}
-.mon-card-unit{font-size:14px;font-weight:500;color:var(--text2);margin-left:4px}
-.mon-card-range{font-size:11px;color:var(--text3);margin-bottom:12px}
-.mon-chart-wrap{position:relative;height:70px}
-.mon-footer{display:flex;justify-content:center;padding-top:8px}
-/* Colored top accent bars on monitoring cards */
-.mon-card{position:relative;overflow:hidden;}
-.mon-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0}
+.mon-device-btn{padding:5px 12px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;margin-left:8px}
+.mon-device-btn:hover{border-color:var(--primary);color:var(--primary)}
+.mon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:20px}
+.mon-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;transition:box-shadow .2s;position:relative;overflow:hidden}
+.mon-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.09)}
+.mon-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:16px 16px 0 0}
 #monCardHR::before{background:linear-gradient(90deg,#f43f5e,#fb7185)}
 #monCardSpO2::before{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
 #monCardTemp::before{background:linear-gradient(90deg,#f97316,#fb923c)}
 #monCardAcc::before{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
-/* Bigger value display on monitoring cards */
-.mon-card-val{font-size:40px;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px;font-family:var(--font-mono,monospace);letter-spacing:-.02em}
-.mon-card-unit{font-size:15px;font-weight:500;color:var(--text2);margin-left:5px}
+.mon-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.mon-card-name{font-size:14px;font-weight:700;color:var(--text)}
+.mon-card-range{font-size:11px;color:var(--text3)}
+.mon-card-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--surface2);flex-shrink:0}
+.mon-card-status.normal{background:rgba(34,197,94,.12);color:#22c55e}
+.mon-card-status.warn{background:rgba(245,158,11,.12);color:#f59e0b}
+.mon-card-status.alert{background:rgba(239,68,68,.12);color:#ef4444}
+.mon-card-val{font-size:44px;font-weight:800;color:var(--text);line-height:1;margin-bottom:2px;font-family:var(--font-mono,monospace);letter-spacing:-.03em}
+.mon-card-unit{font-size:16px;font-weight:500;color:var(--text2);margin-left:5px;vertical-align:middle}
+.mon-chart-wrap{position:relative;height:90px;margin:12px 0 8px}
+.mon-footer-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.mon-card-icon-sm{font-size:14px}
+.mon-upd-time{font-size:11px;color:var(--text3)}
 
 /* ===== ALERT CENTER TAB ===== */
-.alc-wrap{padding:20px;max-width:960px;margin:0 auto}
-.alc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
-.alc-title{font-size:20px;font-weight:700;color:var(--text)}
-.alc-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-@media(max-width:600px){.alc-stats-row{grid-template-columns:repeat(2,1fr)}}
-.alc-stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;text-align:center}
-.alc-stat-card.alc-stat-crit{border-color:rgba(239,68,68,.3)}
-.alc-stat-card.alc-stat-warn{border-color:rgba(245,158,11,.3)}
-.alc-stat-card.alc-stat-ok{border-color:rgba(34,197,94,.3)}
-.alc-stat-num{font-size:28px;font-weight:800;color:var(--text);line-height:1}
-.alc-stat-crit .alc-stat-num{color:#ef4444}
-.alc-stat-warn .alc-stat-num{color:#f59e0b}
-.alc-stat-ok .alc-stat-num{color:#22c55e}
-.alc-stat-lbl{font-size:11px;color:var(--text2);margin-top:4px;font-weight:600}
-.alc-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.alc-filter-btn{padding:5px 14px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
-.alc-filter-btn.active,.alc-filter-btn:hover{background:var(--primary);border-color:var(--primary);color:#fff}
-.alc-list{display:flex;flex-direction:column;gap:8px}
-.alc-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:box-shadow .15s;position:relative;overflow:hidden}
-.alc-item:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.alc-item.alc-critical{border-left:4px solid #ef4444;background:rgba(239,68,68,.03)}
-.alc-item.alc-warning{border-left:4px solid #f59e0b;background:rgba(245,158,11,.03)}
-.alc-item.alc-ack{opacity:.55}
-[data-theme="light"] .alc-item.alc-critical{background:rgba(239,68,68,.04)}
-[data-theme="light"] .alc-item.alc-warning{background:rgba(245,158,11,.04)}
-.alc-item-icon{font-size:22px;flex-shrink:0}
-.alc-item-body{flex:1;min-width:0}
-.alc-item-msg{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px}
-.alc-item-time{font-size:11px;color:var(--text3)}
-.alc-item-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
-.alc-badge-crit{background:rgba(239,68,68,.12);color:#ef4444}
-.alc-badge-warn{background:rgba(245,158,11,.12);color:#f59e0b}
-.alc-badge-ack{background:rgba(34,197,94,.12);color:#22c55e}
-.alc-ack-btn{padding:5px 12px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.alc-ack-btn:hover{background:var(--primary);border-color:var(--primary);color:#fff}
-.alc-empty{text-align:center;padding:40px;color:var(--text3);font-size:14px}
+.alc-wrap{padding:20px 24px;max-width:1200px;margin:0 auto}
+.alc-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.alc-page-title{font-size:22px;font-weight:800;color:var(--text)}
+.alc-topbar-right{display:flex;align-items:center;gap:12px}
+.alc-clock{font-size:12px;color:var(--text2)}
+.alc-refresh-btn{padding:7px 18px;border-radius:8px;background:#2563eb;color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer}
+.alc-refresh-btn:hover{background:#1d4ed8}
+.alc-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:700px){.alc-stats-row{grid-template-columns:repeat(2,1fr)}}
+.alc-stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.alc-stat-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.alc-icon-total{background:rgba(99,102,241,.12);color:#6366f1}
+.alc-icon-pending{background:rgba(239,68,68,.12);color:#ef4444}
+.alc-icon-confirmed{background:rgba(249,115,22,.12);color:#f97316}
+.alc-icon-resolved{background:rgba(34,197,94,.12);color:#22c55e}
+.alc-stat-lbl{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:2px}
+.alc-stat-num{font-size:32px;font-weight:800;line-height:1}
+.alc-num-pend{color:#ef4444}
+.alc-num-conf{color:#f97316}
+.alc-num-res{color:#22c55e}
+/* Body: sidebar + table */
+.alc-body{display:flex;gap:16px;align-items:flex-start}
+.alc-sidebar{width:220px;flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.alc-filter-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:14px}
+.alc-filter-section{margin-bottom:16px}
+.alc-filter-label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.alc-chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.alc-chip{padding:4px 12px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s}
+.alc-chip.active,.alc-chip:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+.alc-chip-warn.active,.alc-chip-warn:hover{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.alc-chip-crit.active,.alc-chip-crit:hover{background:#ef4444;border-color:#ef4444;color:#fff}
+.alc-chip-pend.active,.alc-chip-pend:hover{background:#ef4444;border-color:#ef4444;color:#fff}
+.alc-chip-acked.active,.alc-chip-acked:hover{background:#22c55e;border-color:#22c55e;color:#fff}
+.alc-select{width:100%;padding:7px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;cursor:pointer;outline:none;font-family:inherit}
+.alc-clear-btn{width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer}
+.alc-clear-btn:hover{border-color:#ef4444;color:#ef4444}
+/* Table */
+.alc-table-wrap{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.alc-table-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
+.alc-table-title{font-size:14px;font-weight:700;color:var(--text)}
+.alc-table-count{font-size:12px;color:var(--text2)}
+.alc-table-scroll{overflow-x:auto}
+.alc-table{width:100%;border-collapse:collapse}
+.alc-table th{padding:10px 14px;text-align:left;font-size:12px;font-weight:700;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap}
+.alc-table td{padding:11px 14px;font-size:13px;color:var(--text);border-bottom:1px solid var(--border)}
+.alc-table tr:last-child td{border-bottom:none}
+.alc-table tr:hover td{background:var(--surface2)}
+.alc-row-ack td{opacity:.6}
+.alc-td-time{font-size:12px;color:var(--text2);white-space:nowrap}
+.alc-td-type{font-weight:600}
+.alc-lvl-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.alc-lvl-warn{color:#f59e0b;background:rgba(245,158,11,.1)}
+.alc-lvl-crit{color:#ef4444;background:rgba(239,68,68,.1)}
+.alc-status-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.alc-status-pending{color:#ef4444;background:rgba(239,68,68,.1)}
+.alc-status-confirmed{color:#f97316;background:rgba(249,115,22,.1)}
+.alc-status-resolved{color:#22c55e;background:rgba(34,197,94,.1)}
+.alc-tbl-btn{padding:4px 12px;border-radius:8px;border:1.5px solid #2563eb;background:transparent;color:#2563eb;font-size:12px;font-weight:600;cursor:pointer}
+.alc-tbl-btn:hover{background:#2563eb;color:#fff}
+.alc-tbl-btn-done{padding:4px 12px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600}
 
 /* ===== AI ASSISTANT TAB ===== */
-.aia-wrap{display:flex;gap:16px;padding:20px;height:calc(100vh - 90px);max-width:960px;margin:0 auto;box-sizing:border-box}
-@media(max-width:700px){.aia-wrap{flex-direction:column;height:auto}}
-.aia-left{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.aia-right{width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-@media(max-width:700px){.aia-right{width:100%}}
-.aia-chat-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border)}
-.aia-avatar{font-size:28px;line-height:1}
-.aia-chat-title{font-size:14px;font-weight:700;color:var(--text)}
-.aia-chat-sub{font-size:11px;color:var(--text3);margin-top:1px}
-.aia-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.aia-msg{display:flex}
+.aia-wrap{display:flex;gap:0;padding:0;height:calc(100vh - 90px);max-width:100%;margin:0;box-sizing:border-box}
+@media(max-width:800px){.aia-wrap{flex-direction:column;height:auto}}
+/* Left history sidebar (medOK style) */
+.aia-history-sidebar{width:220px;flex-shrink:0;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--border);padding:18px 14px;overflow-y:auto}
+.aia-spec-badge{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.aia-spec-ver{background:var(--primary);color:#fff;padding:1px 6px;border-radius:4px;font-size:9px}
+.aia-spec-name{font-size:20px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:8px}
+.aia-spec-desc{font-size:11.5px;color:var(--text2);line-height:1.5;margin-bottom:14px}
+.aia-new-chat-btn{padding:9px;border-radius:10px;background:var(--primary);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:16px;text-align:center}
+.aia-new-chat-btn:hover{opacity:.9}
+.aia-history-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.aia-history-list{display:flex;flex-direction:column;gap:4px}
+.aia-hist-item{padding:8px 10px;border-radius:8px;font-size:12px;color:var(--text2);cursor:pointer;transition:background .15s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aia-hist-item:hover{background:var(--surface2)}
+.aia-hist-item.active{background:var(--surface2);color:var(--text);font-weight:600}
+/* Main chat */
+.aia-left{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--surface2)}
+.aia-chat-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+.aia-chat-title{font-size:16px;font-weight:700;color:var(--text)}
+.aia-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.aia-msg{display:flex;align-items:flex-end;gap:8px}
 .aia-msg-bot{justify-content:flex-start}
 .aia-msg-user{justify-content:flex-end}
-.aia-msg-bubble{max-width:80%;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;color:var(--text)}
-.aia-msg-bot .aia-msg-bubble{background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.aia-msg-bubble{max-width:72%;padding:11px 15px;border-radius:14px;font-size:13.5px;line-height:1.55;color:var(--text)}
+.aia-msg-bot .aia-msg-bubble{background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
 .aia-msg-user .aia-msg-bubble{background:var(--primary);color:#fff;border-bottom-right-radius:4px}
 .aia-msg-thinking .aia-msg-bubble{opacity:.7;font-style:italic}
-.aia-quick-row{display:flex;gap:6px;padding:8px 12px;border-top:1px solid var(--border);overflow-x:auto;flex-shrink:0}
+.aia-quick-row{display:flex;gap:6px;padding:8px 16px;border-top:1px solid var(--border);overflow-x:auto;flex-shrink:0;background:var(--surface)}
 .aia-quick-btn{padding:5px 12px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
-.aia-quick-btn:hover{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
-.aia-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);flex-shrink:0}
+.aia-quick-btn:hover{border-color:var(--primary);color:var(--primary)}
+.aia-input-row{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--border);flex-shrink:0;background:var(--surface)}
+.aia-attach-btn{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .aia-input{flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:13.5px;outline:none;font-family:inherit}
 .aia-input:focus{border-color:var(--primary)}
-.aia-panel-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;padding:14px 14px 0;border-top:1px solid var(--border)}
-.aia-panel-title:first-child{border-top:none}
-.aia-context-list{display:flex;flex-direction:column;gap:4px;padding:0 14px;overflow-y:auto}
-.aia-ctx-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
-.aia-ctx-label{font-size:11.5px;color:var(--text2)}
+.aia-send-btn{padding:9px 18px;border-radius:10px;background:var(--primary);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}
+.aia-send-btn:hover{opacity:.9}
+/* Right context panel */
+.aia-right{width:260px;flex-shrink:0;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--border);overflow-y:auto}
+@media(max-width:800px){.aia-right{width:100%;border-left:none;border-top:1px solid var(--border)}}
+.aia-right-header{padding:16px 14px}
+.aia-right-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px}
+.aia-right-section{padding:12px 14px;border-top:1px solid var(--border)}
+.aia-right-sec-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.aia-context-list{display:flex;flex-direction:column;gap:4px}
+.aia-ctx-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--surface2);border-radius:8px}
+.aia-ctx-label{font-size:12px;color:var(--text2)}
 .aia-ctx-val{font-size:12px;font-weight:700;color:var(--text)}
 .aia-ctx-normal{color:#22c55e}
 .aia-ctx-warn{color:#f59e0b}
 .aia-ctx-alert{color:#ef4444}
-.aia-gemini-status{padding:0 14px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.aia-gemini-status{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px}
 .aia-gem-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0}
 .aia-gem-dot.off{background:var(--text3)}
+/* Insight card at bottom of right panel */
+.aia-insight-card{margin:auto 14px 14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+.aia-insight-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.aia-insight-sub{font-size:11px;opacity:.85;margin-bottom:10px;line-height:1.4}
+.aia-insight-btn{padding:7px 14px;border-radius:8px;background:#fff;color:#6366f1;border:none;font-size:12px;font-weight:700;cursor:pointer}
+.aia-insight-btn:hover{opacity:.9}
 </style>
 </body>
 </html>
