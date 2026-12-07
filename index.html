@@ -826,8 +826,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .rsec{background:rgba(255,255,255,0.03);border-radius:12px;padding:12px;border:1px solid var(--glass-border)}
 .rsec h3{font-size:11.5px;font-weight:600;color:var(--text3);margin-bottom:8px;letter-spacing:-0.01em}
 
-.cond-item{display:flex;align-items:flex-start;gap:7px;padding:7px 0;border-bottom:1px solid var(--border)}
-.cond-item:last-child{border-bottom:none}
+.cond-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface2);margin-bottom:8px;transition:border-color .15s}
+.cond-item:last-child{margin-bottom:0}
+.cond-item:hover{border-color:var(--primary)}
 .cnum{
   background:linear-gradient(135deg,#00e5ff,#7c3aed);
   color:#070c1b;
@@ -844,9 +845,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .cdesc{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.5}
 .cmatch{font-size:10px;color:var(--green);font-weight:700;margin-top:2px}
 
-.act-item{display:flex;gap:7px;padding:5px 0;font-size:12px;color:var(--text3);border-bottom:1px solid var(--border);align-items:flex-start;line-height:1.5}
-.act-item:last-child{border-bottom:none}
-.abul{color:var(--green);font-weight:800;flex-shrink:0}
+.act-item{display:flex;gap:9px;padding:8px 11px;font-size:12.5px;color:var(--text);border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:7px;align-items:flex-start;line-height:1.55}
+.act-item:last-child{margin-bottom:0}
+.abul{color:var(--green);font-weight:900;flex-shrink:0;font-size:14px;margin-top:1px}
 
 .rec-box{border-radius:12px;padding:12px 14px;font-size:12.5px;font-weight:600;display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;line-height:1.6}
 .rec-low{background:var(--green-light);color:#15803d;border:1.5px solid var(--green-border)}
@@ -1102,18 +1103,23 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .bar-fill{height:100%;border-radius:4px;transition:width .8s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
 .bar-val{font-size:10.5px;font-weight:700;color:white}
 .timeline-dash{display:flex;flex-direction:column;gap:0}
-.tl-item{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--border);align-items:flex-start}
-.tl-item:last-child{border-bottom:none}
-.tl-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;margin-top:3px}
-.tl-dot.low{background:var(--green)}.tl-dot.medium{background:var(--yellow)}.tl-dot.high{background:var(--red)}.tl-dot.emergency{background:var(--purple)}
-.tl-time{font-size:10.5px;color:var(--text2);width:95px;flex-shrink:0}
-.tl-body{flex:1}
-.tl-sev{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:12px;display:inline-block;margin-bottom:3px}
+.tl-item{display:flex;gap:12px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface2);align-items:flex-start;cursor:pointer;transition:border-color .15s,transform .15s,background .15s;margin-bottom:8px}
+.tl-item:last-child{margin-bottom:0}
+.tl-item:hover{border-color:var(--primary);transform:translateY(-1px);background:color-mix(in srgb,var(--primary) 4%,var(--surface2))}
+.tl-item:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.tl-dot{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px}
+.tl-dot.low{background:var(--green-light)}.tl-dot.medium{background:var(--yellow-light)}.tl-dot.high{background:var(--red-light)}.tl-dot.emergency{background:var(--purple-light)}
+.tl-time{font-size:10px;color:var(--text2);margin-top:1px}
+.tl-body{flex:1;min-width:0}
+.tl-sev{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:12px;display:inline-block}
 .tl-sev.low{background:var(--green-light);color:#15803d}.tl-sev.medium{background:var(--yellow-light);color:#a16207}.tl-sev.high{background:var(--red-light);color:#dc2626}.tl-sev.emergency{background:var(--purple-light);color:#7e22ce}
 [data-theme="dark"] .tl-sev.medium{color:var(--yellow)}
 [data-theme="dark"] .tl-sev.high{color:var(--red)}
 [data-theme="dark"] .tl-sev.emergency{color:var(--purple)}
-.tl-sym{font-size:12px;color:var(--text3)}
+.tl-sym{font-size:12px;color:var(--text2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-toprow{display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.tl-cond{font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.tl-arrow{margin-left:auto;color:var(--text2);font-size:13px;flex-shrink:0}
 .no-data{text-align:center;padding:26px;color:var(--text2);font-size:13px}
 
 /* SHARE MODAL */
@@ -3854,7 +3860,25 @@ function saveHistory(r,age,sex){
 function renderHistory(){
   const list=document.getElementById('histList');if(!list)return;
   if(!history.length){list.innerHTML=`<div class="no-data">${tl('No checks yet','Ei tarkistuksia vielä')}</div>`;return;}
-  list.innerHTML=history.map((h,i)=>`<div class="tl-item" onclick="showOldResult(${i})" style="cursor:pointer" role="button" tabindex="0" onkeydown="if(event.key==='Enter')showOldResult(${i})"><div class="tl-dot ${h.severity}" aria-hidden="true"></div><div class="tl-time">${h.time}</div><div class="tl-body"><span class="tl-sev ${h.severity}">${h.severityLabel}</span>${h.aiMode?'<span style="font-size:10px;color:var(--primary);font-weight:700;margin-left:4px">✨AI</span>':''}<div class="tl-sym">${escHtml(h.symptoms||'—')}</div></div></div>`).join('');
+  const sevIcons={low:'✅',medium:'⚠️',high:'🚨',emergency:'🆘'};
+  list.innerHTML=history.map((h,i)=>{
+    const icon=sevIcons[h.severity]||'📋';
+    const topCond=h.result?.conditions?.[0]?.name||'';
+    const condSnip=topCond?`<span class="tl-cond">${escHtml(topCond)}</span>`:'';
+    const aiTag=h.aiMode?`<span style="font-size:9.5px;background:var(--primary-light);color:var(--primary);padding:1px 6px;border-radius:8px;font-weight:700">✨AI</span>`:'';
+    return`<div class="tl-item" onclick="showOldResult(${i})" role="button" tabindex="0" aria-label="${h.severityLabel} – ${escHtml(topCond||h.symptoms||'')}" onkeydown="if(event.key==='Enter'||event.key===' ')showOldResult(${i})">
+      <div class="tl-dot ${h.severity}" aria-hidden="true">${icon}</div>
+      <div class="tl-body">
+        <div class="tl-toprow">
+          <span class="tl-sev ${h.severity}">${h.severityLabel}</span>
+          ${aiTag}${condSnip}
+        </div>
+        <div class="tl-sym">${escHtml(h.symptoms||'—')}</div>
+        <div class="tl-time">${h.time}</div>
+      </div>
+      <span class="tl-arrow" aria-hidden="true">›</span>
+    </div>`;
+  }).join('');
 }
 function showOldResult(i){const h=history[i];lastResult=h.result;document.getElementById('formSection').style.display='none';document.getElementById('result').style.display='block';displayResult(h.result,h.age,h.sex,'',false);if(h.result?.aiEnhancement){const b=document.getElementById('aiEnhancedBox');if(b){b.className='ai-enhanced';b.innerHTML=`<div class="ai-enhanced-header">✨ Gemini AI (${tl('saved','tallennettu')})</div><div class="ai-enhanced-body">${escHtml(h.result.aiEnhancement)}</div>`;}}document.getElementById('result').scrollIntoView({behavior:'smooth'});}
 function resetForm(){
