@@ -439,35 +439,70 @@ html{scroll-behavior:smooth}
 .skip-link{position:absolute;top:-40px;left:12px;background:var(--primary);color:#fff;padding:6px 14px;border-radius:0 0 8px 8px;font-size:13px;font-weight:700;z-index:9999;transition:top .15s}
 .skip-link:focus{top:0}
 
-/* STEPS */
+/* STEPS — dot-connector progress bar */
 .steps{
   display:flex;
-  margin-bottom:18px;
-  background:rgba(255,255,255,0.02);
-  border-radius:10px;
-  overflow:hidden;
-  border:1px solid var(--glass-border);
+  align-items:center;
+  margin-bottom:20px;
+  padding:10px 8px;
+  background:var(--surface2);
+  border-radius:14px;
+  border:1px solid var(--border);
+  position:relative;
+  gap:0;
 }
 .step{
   flex:1;
-  padding:10px 4px;
-  text-align:center;
-  font-size:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  font-size:10.5px;
   font-weight:500;
   color:var(--text2);
-  border-right:1px solid var(--glass-border);
-  transition:background .2s,color .2s;
+  transition:color .2s;
+  gap:5px;
 }
-.step:last-child{border-right:none}
-.step.active{background:rgba(0,229,255,0.08);color:var(--primary)}
-.step.done{background:rgba(0,229,176,0.08);color:var(--green)}
+/* connector line between dots */
+.step:not(:last-child)::after{
+  content:'';
+  position:absolute;
+  top:12px;
+  left:calc(50% + 12px);
+  right:calc(-50% + 12px);
+  height:2px;
+  background:var(--border);
+  transition:background .3s;
+  z-index:0;
+}
+.step.done:not(:last-child)::after{background:var(--green);}
+.step.active:not(:last-child)::after{background:linear-gradient(90deg,var(--primary) 0%,var(--border) 100%);}
 .step .snum{
-  display:block;
+  width:24px;height:24px;
+  border-radius:50%;
+  background:var(--surface);
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
   font-family:var(--font-mono);
-  font-size:13px;
-  font-weight:600;
-  margin-bottom:1px;
+  font-size:11px;font-weight:700;
+  color:var(--text2);
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+  position:relative;z-index:1;
+  line-height:1;
 }
+.step.active .snum{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#000;
+  box-shadow:0 0 0 3px rgba(0,229,255,0.2);
+}
+.step.done .snum{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+.step.active{color:var(--primary);font-weight:700;}
+.step.done{color:var(--green);}
 
 /* CARD — glass morphism */
 .card{
@@ -979,15 +1014,24 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .med-tag{display:flex;align-items:center;gap:5px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.25);color:var(--primary);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:500}
 .med-tag .rm{cursor:pointer;color:var(--text2);font-size:14px;font-weight:700}
 .med-tag .rm:hover{color:var(--red)}
-.interaction-result{border-radius:12px;padding:13px;font-size:12.5px;line-height:1.6;margin-top:8px}
-.int-safe{background:var(--green-light);border:1.5px solid var(--green-border);color:#15803d}
-.int-warn{background:var(--yellow-light);border:1.5px solid var(--yellow-border);color:#92400e}
-.int-danger{background:var(--red-light);border:1.5px solid var(--red-border);color:#991b1b}
-.int-item{padding:5px 0;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;gap:7px;align-items:flex-start}
+.interaction-result{border-radius:14px;overflow:hidden;font-size:12.5px;line-height:1.6;margin-top:10px;border:1.5px solid transparent}
+.int-result-header{display:flex;align-items:center;gap:9px;padding:10px 13px;font-weight:700;font-size:12.5px}
+.int-result-header .int-icon{font-size:17px;line-height:1}
+.int-result-body{padding:0 13px 11px}
+.int-safe{background:var(--green-light);border-color:var(--green-border)}
+.int-safe .int-result-header{background:rgba(5,150,105,0.12);color:#15803d}
+.int-warn{background:var(--yellow-light);border-color:var(--yellow-border)}
+.int-warn .int-result-header{background:rgba(217,119,6,0.12);color:#92400e}
+.int-danger{background:var(--red-light);border-color:var(--red-border)}
+.int-danger .int-result-header{background:rgba(220,38,38,0.12);color:#991b1b}
+.int-item{padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;gap:8px;align-items:flex-start}
 .int-item:last-child{border-bottom:none}
-[data-theme="dark"] .int-safe{color:var(--green)}
-[data-theme="dark"] .int-warn{color:var(--yellow)}
-[data-theme="dark"] .int-danger{color:var(--red)}
+[data-theme="dark"] .int-safe .int-result-header{color:var(--green)}
+[data-theme="dark"] .int-safe .int-result-body{color:var(--green)}
+[data-theme="dark"] .int-warn .int-result-header{color:var(--yellow)}
+[data-theme="dark"] .int-warn .int-result-body{color:var(--yellow)}
+[data-theme="dark"] .int-danger .int-result-header{color:var(--red)}
+[data-theme="dark"] .int-danger .int-result-body{color:var(--red)}
 
 /* FIRST AID */
 .aid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
@@ -1991,11 +2035,11 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   </div>
 
   <div class="steps" role="list" aria-label="Progress steps">
-    <div class="step active" id="st1" role="listitem"><span class="snum" aria-hidden="true">①</span><span class="tl" data-en="Info" data-fi="Tiedot">Info</span></div>
-    <div class="step" id="st2" role="listitem"><span class="snum" aria-hidden="true">②</span><span class="tl" data-en="Vitals" data-fi="Vitaalit">Vitals</span></div>
-    <div class="step" id="st3" role="listitem"><span class="snum" aria-hidden="true">③</span><span class="tl" data-en="Area" data-fi="Alue">Area</span></div>
-    <div class="step" id="st4" role="listitem"><span class="snum" aria-hidden="true">④</span><span class="tl" data-en="Symptoms" data-fi="Oireet">Symptoms</span></div>
-    <div class="step" id="st5" role="listitem"><span class="snum" aria-hidden="true">⑤</span><span class="tl" data-en="Results" data-fi="Tulokset">Results</span></div>
+    <div class="step active" id="st1" role="listitem"><span class="snum" aria-hidden="true">1</span><span class="tl" data-en="Info" data-fi="Tiedot">Info</span></div>
+    <div class="step" id="st2" role="listitem"><span class="snum" aria-hidden="true">2</span><span class="tl" data-en="Vitals" data-fi="Vitaalit">Vitals</span></div>
+    <div class="step" id="st3" role="listitem"><span class="snum" aria-hidden="true">3</span><span class="tl" data-en="Area" data-fi="Alue">Area</span></div>
+    <div class="step" id="st4" role="listitem"><span class="snum" aria-hidden="true">4</span><span class="tl" data-en="Symptoms" data-fi="Oireet">Symptoms</span></div>
+    <div class="step" id="st5" role="listitem"><span class="snum" aria-hidden="true">5</span><span class="tl" data-en="Results" data-fi="Tulokset">Results</span></div>
   </div>
 
   <div id="formSection">
@@ -3346,7 +3390,7 @@ function hideMedSuggest(){const l=document.getElementById('medSuggestList');if(l
 function medInputKey(e){if(e.key==='Enter'){addMed();}else if(e.key==='Escape'){hideMedSuggest();}}
 document.addEventListener('click',e=>{if(!e.target.closest('.med-add-wrap'))hideMedSuggest();});
 function checkInteractions(){
-  if(currentMeds.length<2){document.getElementById('interactionResult').innerHTML=`<div class="interaction-result int-warn">⚠️ ${tl('Please add at least 2 medications to check for interactions.','Lisää vähintään 2 lääkettä tarkistaaksesi yhteisvaikutukset.')}</div>`;return;}
+  if(currentMeds.length<2){document.getElementById('interactionResult').innerHTML=`<div class="interaction-result int-warn"><div class="int-result-header"><span class="int-icon">⚠️</span><span>${tl('Please add at least 2 medications','Lisää vähintään 2 lääkettä')}</span></div><div class="int-result-body">${tl('Add more medications above to check for interactions.','Lisää lääkkeitä yllä tarkistaaksesi yhteisvaikutukset.')}</div></div>`;return;}
   const identified=currentMeds.map(m=>({original:m,data:normalizeMed(m)}));
   const unrecognized=identified.filter(m=>!m.data).map(m=>m.original);
   const groups=identified.filter(m=>m.data).map(m=>m.data.group);
@@ -3401,10 +3445,10 @@ function checkInteractions(){
     html+=matHTML;
   }
 
-  if(danger.length)html+=`<div class="interaction-result int-danger" role="alert"><strong style="display:block;margin-bottom:7px;font-size:13px">🚨 ${tl('DANGEROUS INTERACTIONS','VAARALLISET YHTEISVAIKUTUKSET')} (${danger.length})</strong>${danger.map(d=>`<div class="int-item"><span>🔴</span><span>${escHtml(d.message)}</span></div>`).join('')}</div>`;
-  if(warn.length)html+=`<div class="interaction-result int-warn" style="margin-top:7px"><strong style="display:block;margin-bottom:7px">⚠️ ${tl('Caution Required','Varoitus')} (${warn.length})</strong>${warn.map(w=>`<div class="int-item"><span>🟡</span><span>${escHtml(w.message)}</span></div>`).join('')}</div>`;
-  if(info.length)html+=`<div class="interaction-result int-safe" style="margin-top:7px"><strong style="display:block;margin-bottom:7px">ℹ️ ${tl('Information','Tietoa')} (${info.length})</strong>${info.map(i=>`<div class="int-item"><span>🔵</span><span>${escHtml(i.message)}</span></div>`).join('')}</div>`;
-  if(!found.length)html+=`<div class="interaction-result int-safe"><strong>✅ ${tl('No known interactions found','Ei tunnettuja yhteisvaikutuksia')}</strong><br><span style="font-size:12px">${tl('No dangerous interactions detected. Always consult your pharmacist for a full review.','Vaarallisia yhteisvaikutuksia ei havaittu. Kysy aina apteekistasi.')}</span></div>`;
+  if(danger.length)html+=`<div class="interaction-result int-danger" role="alert"><div class="int-result-header"><span class="int-icon">🚨</span><span>${tl('DANGEROUS INTERACTIONS','VAARALLISET YHTEISVAIKUTUKSET')}</span><span style="margin-left:auto;font-size:11px;background:rgba(220,38,38,0.2);border-radius:20px;padding:1px 8px">${danger.length}</span></div><div class="int-result-body">${danger.map(d=>`<div class="int-item"><span>🔴</span><span>${escHtml(d.message)}</span></div>`).join('')}</div></div>`;
+  if(warn.length)html+=`<div class="interaction-result int-warn" style="margin-top:8px"><div class="int-result-header"><span class="int-icon">⚠️</span><span>${tl('Caution Required','Varoitus tarvitaan')}</span><span style="margin-left:auto;font-size:11px;background:rgba(217,119,6,0.2);border-radius:20px;padding:1px 8px">${warn.length}</span></div><div class="int-result-body">${warn.map(w=>`<div class="int-item"><span>🟡</span><span>${escHtml(w.message)}</span></div>`).join('')}</div></div>`;
+  if(info.length)html+=`<div class="interaction-result int-safe" style="margin-top:8px"><div class="int-result-header"><span class="int-icon">ℹ️</span><span>${tl('Information','Tietoa')}</span><span style="margin-left:auto;font-size:11px;background:rgba(5,150,105,0.2);border-radius:20px;padding:1px 8px">${info.length}</span></div><div class="int-result-body">${info.map(i=>`<div class="int-item"><span>🔵</span><span>${escHtml(i.message)}</span></div>`).join('')}</div></div>`;
+  if(!found.length)html+=`<div class="interaction-result int-safe"><div class="int-result-header"><span class="int-icon">✅</span><span>${tl('No known interactions found','Ei tunnettuja yhteisvaikutuksia')}</span></div><div class="int-result-body" style="font-size:12px;padding-top:2px">${tl('No dangerous interactions detected. Always consult your pharmacist for a full review.','Vaarallisia yhteisvaikutuksia ei havaittu. Kysy aina apteekistasi.')}</div></div>`;
   if(unrecognized.length)html+=`<div style="background:var(--surface2);border-radius:9px;padding:10px;margin-top:7px;font-size:12px;color:var(--text2)">⚠️ ${tl('Not in database:','Ei tietokannassa:')} ${unrecognized.map(u=>`<strong>${escHtml(u)}</strong>`).join(', ')}. ${tl('Ask your pharmacist.','Kysy apteekkiasi.')}</div>`;
   html+=`<div style="font-size:11px;color:var(--text2);margin-top:9px;line-height:1.5">⚠️ ${tl('This checks known interactions from a limited database. Always consult your doctor or pharmacist.','Tämä tarkistaa tunnetut yhteisvaikutukset rajoitetusta tietokannasta. Konsultoi aina lääkäriä tai apteekkia.')}</div>`;
   document.getElementById('interactionResult').innerHTML=html;
@@ -5315,15 +5359,29 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 <style>
 /* Floating AI FAB */
 #aiChatFab{
-  position:fixed;bottom:24px;right:24px;z-index:200;
-  width:52px;height:52px;border-radius:16px;
-  background:var(--primary);color:#fff;border:none;cursor:pointer;
+  position:fixed;bottom:24px;right:24px;z-index:200;overflow:visible;
+  width:54px;height:54px;border-radius:16px;
+  background:var(--primary);color:#000;border:none;cursor:pointer;
   display:flex;align-items:center;justify-content:center;gap:3px;flex-direction:column;
-  box-shadow:0 4px 20px rgba(0,229,255,0.35);
+  box-shadow:0 4px 24px rgba(0,229,255,0.4);
   transition:transform .2s,box-shadow .2s,background .2s;
 }
-#aiChatFab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,229,255,0.5);}
-#aiChatFab.active{background:var(--red);box-shadow:0 4px 20px rgba(255,77,109,0.4);}
+#aiChatFab::before{
+  content:'';
+  position:absolute;inset:-4px;
+  border-radius:20px;
+  background:transparent;
+  border:2px solid rgba(0,229,255,0.4);
+  animation:fabPulse 2.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes fabPulse{
+  0%,100%{opacity:0;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.05)}
+}
+#aiChatFab:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(0,229,255,0.55);}
+#aiChatFab.active{background:var(--red);color:#fff;box-shadow:0 4px 20px rgba(255,77,109,0.4);}
+#aiChatFab.active::before{border-color:rgba(255,77,109,0.4);}
 .aic-fab-label{font-size:9px;font-weight:800;letter-spacing:.05em;line-height:1}
 /* Panel */
 #aiChatPanel{
