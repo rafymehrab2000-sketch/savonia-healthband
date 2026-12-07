@@ -128,7 +128,6 @@ body{
 }
 /* app-shell fills viewport */
 .app-shell{height:100vh;overflow:hidden;}
-.app-content{height:100vh;overflow-y:auto;overflow-x:hidden;}
 
 /* ── Keyframes ─────────────────────────────────────────────── */
 @keyframes revealUp{
@@ -1556,7 +1555,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   min-width:0;
   display:flex;
   flex-direction:column;
-  overflow:hidden;
+  overflow-x:hidden;
+  overflow-y:auto;
+  height:100vh;
 }
 
 /* Topbar (replaces old header on content side) */
@@ -1621,7 +1622,6 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 /* Content scroll area */
 .content-scroll{
   flex:1;
-  overflow-y:auto;
   padding:20px;
 }
 @media(max-width:600px){.content-scroll{padding:14px}}
