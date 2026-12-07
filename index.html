@@ -81,9 +81,6 @@
 [data-theme="light"] .card:hover{border-color:rgba(5,150,80,0.25)}
 [data-theme="light"] .vital-box{background:rgba(5,150,80,0.04);border-color:rgba(5,150,80,0.15)}
 [data-theme="light"] .vital-input{color:#059650}
-[data-theme="light"] .bmi-input{background:#f0f8f4;color:#0a2318;border-color:rgba(5,150,80,0.25)}
-[data-theme="light"] .bmi-select{background:#f0f8f4;color:#0a2318;border-color:rgba(5,150,80,0.25)}
-[data-theme="light"] .bmi-select option{background:#f0f8f4;color:#0a2318}
 [data-theme="light"] .bp{background:#e8f5ed;color:#1a4a30;border-color:rgba(5,150,80,0.25)}
 [data-theme="light"] .bp:hover{background:rgba(5,150,80,0.12);color:#059650;border-color:rgba(5,150,80,0.5)}
 [data-theme="light"] .bp.sel{background:rgba(5,150,80,0.18);color:#059650;border-color:rgba(5,150,80,0.6)}
@@ -564,10 +561,6 @@ html{scroll-behavior:smooth}
   transition:border-color .15s,background .15s;
 }
 .fg input:focus,.fg select:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,229,255,0.04)}
-/* BMI overrides — .fg input would otherwise override bmi-input */
-.bmi-grid .fg input,.bmi-grid .fg select{background:var(--surface2);color:var(--text);border-color:rgba(255,255,255,0.15)}
-.bmi-grid .fg input:focus,.bmi-grid .fg select:focus{border-color:rgba(0,229,255,0.5);background:var(--surface2)}
-[data-theme="light"] .bmi-grid .fg input,[data-theme="light"] .bmi-grid .fg select{background:#e8f5ed;color:#0a2318;border-color:rgba(5,150,80,0.3)}
 .ped-note{background:var(--yellow-light);border:1.5px solid var(--yellow-border);border-radius:10px;padding:8px 12px;font-size:12px;color:#92400e;margin-bottom:10px;display:none}
 [data-theme="dark"] .ped-note{color:var(--yellow)}
 
@@ -1067,44 +1060,6 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
 .aid-text{font-size:12.5px;color:var(--text3);line-height:1.6}
 .aid-emergency{background:var(--red-light);border:2px solid var(--red-border);border-radius:10px;padding:9px;margin-bottom:9px;font-size:12px;color:#991b1b;font-weight:600}
 [data-theme="dark"] .aid-emergency{color:var(--red)}
-
-/* BMI */
-.bmi-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
-.bmi-input{
-  flex:1;width:100%;
-  padding:9px 11px;
-  border:1px solid var(--glass-border);
-  border-radius:10px;
-  font-size:13px;
-  font-family:var(--font-ui);
-  background:var(--surface2);
-  color:var(--text);
-  transition:border-color .15s,background .15s;
-}
-.bmi-input:focus{outline:none;border-color:rgba(0,229,255,0.5);background:var(--surface2)}
-.bmi-input::placeholder{color:var(--text2);opacity:0.7}
-.bmi-select{
-  padding:9px 8px;
-  border:1px solid var(--glass-border);
-  border-radius:10px;
-  font-size:12px;
-  font-family:var(--font-ui);
-  background:var(--surface2);
-  color:var(--text);
-  cursor:pointer;
-  transition:border-color .15s;
-  -webkit-appearance:auto;
-  appearance:auto;
-}
-.bmi-select:focus{outline:none;border-color:rgba(0,229,255,0.5)}
-.bmi-select option{background:var(--surface);color:var(--text)}
-.bmi-result{border-radius:14px;padding:16px;text-align:center;margin-bottom:12px}
-.bmi-num{font-size:46px;font-weight:400;font-family:var(--font-mono);letter-spacing:-0.03em}
-.bmi-cat{font-size:15px;font-weight:700;margin-top:4px}
-.bmi-range{font-size:11.5px;opacity:.8;margin-top:4px}
-.bmi-scale{display:flex;border-radius:8px;overflow:hidden;height:11px;margin:11px 0 5px}
-.bmi-scale div{flex:1}
-.bmi-labels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--text2)}
 
 /* HEALTH TIPS */
 .tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
@@ -1616,8 +1571,9 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   background:currentColor;
 }
 
-/* Hide old nav-tabs (keep in DOM for JS compatibility — just not displayed) */
+/* Hide old nav-tabs and old header (keep in DOM for JS compatibility — just not displayed) */
 .nav-tabs{display:none!important}
+header{display:none!important}
 
 /* Content scroll area */
 .content-scroll{
@@ -1913,10 +1869,6 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7h6V5a3 3 0 0 0-3-3z"/><path d="M9 12v4a3 3 0 0 0 6 0v-4"/></svg>
       <span class="tl" data-en="Vitals" data-fi="Vitaalit">Vitals</span>
     </button>
-    <button class="snav-item" id="snav-bmi" onclick="switchTab('bmi');closeSidebar()" role="listitem">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a9 9 0 0 1 0 20"/></svg>
-      BMI
-    </button>
     <button class="snav-item" id="snav-meds" onclick="switchTab('meds');closeSidebar()" role="listitem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="8" height="10" rx="2"/><path d="M7 11V5a2 2 0 0 1 4 0v6"/><path d="M14 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></svg>
       <span class="tl" data-en="Medications" data-fi="Lääkkeet">Medications</span>
@@ -1998,7 +1950,6 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   <div class="nav-tab" onclick="switchTab('photo')" role="tab" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><circle cx="12" cy="13" r="4"/><path d="M9 2h6l2 3H7l2-3z"/><rect x="2" y="5" width="20" height="17" rx="3"/></svg> <span class="tl" data-en="Skin AI" data-fi="Iho-AI">Skin AI</span></div>
   <div class="nav-tab" onclick="switchTab('meds')" role="tab" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><rect x="3" y="11" width="8" height="10" rx="2"/><path d="M7 11V5a2 2 0 0 1 4 0v6"/><path d="M14 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></svg> <span class="tl" data-en="Meds" data-fi="Lääkkeet">Meds</span></div>
   <div class="nav-tab" onclick="switchTab('vitals')" role="tab" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><path d="M12 2a3 3 0 0 0-3 3v7h6V5a3 3 0 0 0-3-3z"/><path d="M9 12v4a3 3 0 0 0 6 0v-4"/><line x1="12" y1="2" x2="12" y2="2"/></svg> <span class="tl" data-en="Vitals" data-fi="Vitaalit">Vitals</span></div>
-  <div class="nav-tab" onclick="switchTab('bmi')" role="tab" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a9 9 0 0 1 0 20"/></svg> BMI</div>
   <div class="nav-tab" onclick="switchTab('reminders')" role="tab" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span class="tl" data-en="Reminders" data-fi="Muistutukset">Reminders</span></div>
   <div class="nav-tab" onclick="switchTab('tips')" role="tab" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><path d="M12 2a7 7 0 0 1 4 12.7V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.3A7 7 0 0 1 12 2z"/><line x1="9" y1="21" x2="15" y2="21"/></svg> <span class="tl" data-en="Tips" data-fi="Vinkit">Tips</span></div>
   <div class="nav-tab" onclick="switchTab('firstaid')" role="tab" tabindex="0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> <span class="tl" data-en="First Aid" data-fi="Ensiapu">First Aid</span></div>
@@ -2440,65 +2391,6 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   </div>
 </div>
 
-<!-- ===== BMI ===== -->
-<div class="tab-panel" id="tab-bmi" role="tabpanel">
-  <div class="card">
-    <h2>◈ <span class="tl" data-en="BMI Calculator" data-fi="BMI-laskuri">BMI Calculator</span></h2>
-    <div class="bmi-grid">
-      <div class="fg"><label class="tl" data-en="Height" data-fi="Pituus">Height</label>
-        <div style="display:flex;gap:6px">
-          <input type="number" id="bmiH" placeholder="e.g. 175" oninput="calcBMI()" aria-label="Height" class="bmi-input">
-          <select id="bmiHUnit" onchange="calcBMI();document.getElementById('bmiHIn').style.display=this.value==='ft'?'block':'none'" aria-label="Height unit" class="bmi-select">
-            <option value="cm">cm</option><option value="ft">ft</option>
-          </select>
-        </div>
-        <input type="number" id="bmiHIn" placeholder="inches" oninput="calcBMI()" aria-label="Inches" class="bmi-input" style="display:none;margin-top:6px">
-      </div>
-      <div class="fg"><label class="tl" data-en="Weight" data-fi="Paino">Weight</label>
-        <div style="display:flex;gap:6px">
-          <input type="number" id="bmiW" placeholder="e.g. 70" oninput="calcBMI()" aria-label="Weight" class="bmi-input">
-          <select id="bmiWUnit" onchange="calcBMI()" aria-label="Weight unit" class="bmi-select">
-            <option value="kg">kg</option><option value="lbs">lbs</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <div id="bmiResult" style="display:none">
-      <!-- BMI Arc Gauge -->
-      <div style="display:flex;justify-content:center;margin-bottom:4px">
-        <svg id="bmiGaugeSvg" viewBox="0 0 220 130" width="220" height="130" aria-hidden="true">
-          <!-- arc segments: underweight, normal, overweight, obese -->
-          <path d="M20,110 A90,90 0 0,1 60.4,34.6" fill="none" stroke="#3b82f6" stroke-width="16" stroke-linecap="round"/>
-          <path d="M60.4,34.6 A90,90 0 0,1 142.7,22.2" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="round"/>
-          <path d="M142.7,22.2 A90,90 0 0,1 185.5,55.5" fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round"/>
-          <path d="M185.5,55.5 A90,90 0 0,1 200,110" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
-          <!-- needle -->
-          <line id="bmiNeedle" x1="110" y1="110" x2="110" y2="30" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round" transform="rotate(0,110,110)" opacity="0"/>
-          <circle cx="110" cy="110" r="5" fill="var(--text)"/>
-          <!-- value label -->
-          <text id="bmiGaugeNum" x="110" y="98" text-anchor="middle" font-size="22" font-weight="900" fill="var(--text)" font-family="var(--font-mono,monospace)"></text>
-          <text id="bmiGaugeCat" x="110" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text2)"></text>
-        </svg>
-      </div>
-      <!-- ideal weight range bar -->
-      <div id="bmiIdealBar" style="margin:4px 0 10px;display:none">
-        <div style="font-size:11.5px;font-weight:700;color:var(--text2);margin-bottom:5px" id="bmiIdealLabel"></div>
-        <div style="position:relative;height:8px;border-radius:4px;background:var(--border)">
-          <div id="bmiIdealFill" style="position:absolute;top:0;bottom:0;border-radius:4px;background:#22c55e;transition:all .4s ease"></div>
-          <div id="bmiWeightPtr" style="position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;border:2.5px solid white;box-shadow:0 1px 4px rgba(0,0,0,.2);transform:translateX(-50%);transition:left .4s ease"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text2);margin-top:3px">
-          <span id="bmiIdealMin"></span><span id="bmiIdealMax"></span>
-        </div>
-      </div>
-      <div id="bmiResultBox" style="border-radius:14px;padding:12px 16px;margin-bottom:10px;border:2px solid;text-align:center">
-        <div class="bmi-range" id="bmiRange"></div>
-      </div>
-      <div id="bmiAdvice" style="margin-top:0;border-radius:12px;padding:12px;font-size:13px;line-height:1.7"></div>
-    </div>
-  </div>
-</div>
-
 <!-- ===== REMINDERS ===== -->
 <div class="tab-panel" id="tab-reminders" role="tabpanel">
   <div class="card">
@@ -2907,7 +2799,6 @@ const TAB_TITLES={
   photo:{en:'Skin AI',fi:'Iho-AI'},
   meds:{en:'Medications',fi:'Lääkkeet'},
   vitals:{en:'Vitals',fi:'Vitaalit'},
-  bmi:{en:'BMI Calculator',fi:'BMI-laskuri'},
   reminders:{en:'Reminders',fi:'Muistutukset'},
   tips:{en:'Health Tips',fi:'Terveysvinkit'},
   firstaid:{en:'First Aid',fi:'Ensiapu'},
@@ -2917,7 +2808,7 @@ const TAB_TITLES={
 function switchTab(tab){
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  const tabs=['checker','photo','meds','vitals','bmi','reminders','tips','firstaid','dashboard','device'];
+  const tabs=['checker','photo','meds','vitals','reminders','tips','firstaid','dashboard','device'];
   const idx=tabs.indexOf(tab);if(idx<0)return;
   document.querySelectorAll('.nav-tab')[idx].classList.add('active');
   document.getElementById('tab-'+tab).classList.add('active');
@@ -3087,56 +2978,6 @@ function renderVitalSummary(){
   if(danger.length)html+=`<div class="flags" style="margin-bottom:9px"><h3>🆘 ${tl('Emergency — Seek Immediate Care','Hätätilanne — Hakeudu välittömästi hoitoon')}</h3>${danger.map(d=>`<div class="flag-item"><span>🔴</span>${d}</div>`).join('')}<div style="margin-top:7px;font-weight:800;color:#be123c;font-size:13px">${tl('Call 112 immediately','Soita 112 välittömästi')}</div></div>`;
   if(warn.length)html+=`<div style="background:var(--yellow-light);border:1.5px solid var(--yellow-border);border-radius:12px;padding:13px;color:#92400e"><strong style="display:block;margin-bottom:5px">⚠️ ${tl('Abnormal — Monitor Closely','Poikkeava — Seuraa tarkasti')}</strong>${warn.map(w=>`<div style="padding:2px 0;font-size:12.5px">⚠️ ${w}</div>`).join('')}</div>`;
   summary.innerHTML=html;
-}
-
-// BMI
-function calcBMI(){
-  const hUnit=document.getElementById('bmiHUnit').value,wUnit=document.getElementById('bmiWUnit').value;
-  let h=parseFloat(document.getElementById('bmiH').value),w=parseFloat(document.getElementById('bmiW').value);
-  if(hUnit==='ft'){const inches=parseFloat(document.getElementById('bmiHIn').value)||0;h=(h*12+inches)*2.54;}
-  if(wUnit==='lbs')w*=0.453592;
-  if(!h||!w||h<50||h>250||w<10||w>500){document.getElementById('bmiResult').style.display='none';return;}
-  const bmi=w/((h/100)**2),bmiR=Math.round(bmi*10)/10;
-  let cat,color,bg,advice;
-  if(bmi<18.5){cat=tl('Underweight','Alipainoinen');color='#3b82f6';bg='rgba(59,130,246,0.1)';advice=tl('Being underweight can affect energy, immunity, and bone health. Consider speaking with a doctor or nutritionist about healthy weight gain.','Alipainoisuus voi vaikuttaa energiaan, immuniteettiin ja luustoon. Harkitse lääkärin tai ravitsemusterapeutin konsultointia.');}
-  else if(bmi<25){cat=tl('Normal Weight','Normaali paino');color='#22c55e';bg='rgba(34,197,94,0.1)';advice=tl('Your BMI is within the healthy range. Maintain it with a balanced diet, regular exercise (150+ min/week), and good sleep habits.','BMI-arvosi on terveellisellä alueella. Ylläpidä sitä tasapainoisella ruokavaliolla, säännöllisellä liikunnalla ja hyvällä unella.');}
-  else if(bmi<30){cat=tl('Overweight','Ylipainoinen');color='#f59e0b';bg='rgba(245,158,11,0.1)';advice=tl('Being overweight increases risk of diabetes, hypertension, and heart disease. Even 5–10% weight loss significantly improves health.','Ylipaino lisää diabeteksen, verenpainetaudin ja sydänsairauksien riskiä. Jo 5–10 % laihtuminen parantaa terveyttä merkittävästi.');}
-  else if(bmi<35){cat=tl('Obese (Class I)','Lihava (Luokka I)');color='#ef4444';bg='rgba(239,68,68,0.1)';advice=tl('Increased risk of serious health conditions. Consider speaking with your doctor about a structured weight management program.','Lisääntynyt riski vakaviin terveysongelmiin. Harkitse lääkärin konsultointia painonhallintaohjelmasta.');}
-  else{cat=tl('Obese (Class II–III)','Lihava (Luokka II–III)');color='#9333ea';bg='rgba(147,51,234,0.1)';advice=tl('Severe obesity significantly increases health risks. Please speak with your doctor for a personalised management plan.','Vaikea lihavuus lisää terveysriskejä merkittävästi. Puhu lääkärille yksilöllisestä hoitosuunnitelmasta.');}
-  const hCm=hUnit==='ft'?parseFloat(document.getElementById('bmiH').value)*30.48+(parseFloat(document.getElementById('bmiHIn').value)||0)*2.54:h;
-  const idealLow=Math.round(18.5*(hCm/100)**2),idealHigh=Math.round(24.9*(hCm/100)**2);
-  document.getElementById('bmiResult').style.display='block';
-  document.getElementById('bmiResultBox').style.cssText=`background:${bg};border-radius:14px;padding:12px 16px;margin-bottom:10px;border:2px solid ${color};text-align:center`;
-  document.getElementById('bmiRange').textContent=tl(`Healthy weight for your height: ${idealLow}–${idealHigh} kg`,`Terveellinen paino pituudellesi: ${idealLow}–${idealHigh} kg`);
-  document.getElementById('bmiRange').style.cssText='font-size:13px;font-weight:600;color:var(--text2)';
-  document.getElementById('bmiAdvice').style.cssText=`background:${bg};border:1.5px solid ${color};border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:var(--text)`;
-  document.getElementById('bmiAdvice').textContent=advice;
-  // === Gauge needle ===
-  // map BMI 10–45 to angle -90 (left) to +90 (right) degrees
-  const bmiMin=10,bmiMax=45;
-  const needleAngle=-90+Math.min(Math.max((bmi-bmiMin)/(bmiMax-bmiMin),0),1)*180;
-  const needle=document.getElementById('bmiNeedle');
-  if(needle){needle.setAttribute('transform',`rotate(${needleAngle},110,110)`);needle.style.opacity='1';needle.style.stroke=color;}
-  const gaugeNum=document.getElementById('bmiGaugeNum'),gaugeCat=document.getElementById('bmiGaugeCat');
-  if(gaugeNum){gaugeNum.textContent=bmiR;gaugeNum.setAttribute('fill',color);}
-  if(gaugeCat){gaugeCat.textContent=cat;gaugeCat.setAttribute('fill',color);}
-  // === Ideal weight bar ===
-  const wCurrent=wUnit==='lbs'?w/0.453592:w; // actual weight in kg
-  const rangeMin=idealLow-10,rangeMax=idealHigh+10;
-  const pct=(v)=>Math.min(Math.max((v-rangeMin)/(rangeMax-rangeMin)*100,0),100);
-  const idealBarEl=document.getElementById('bmiIdealBar');
-  if(idealBarEl){
-    idealBarEl.style.display='block';
-    document.getElementById('bmiIdealLabel').textContent=tl(`Your weight: ${Math.round(wCurrent)} kg  ·  Ideal: ${idealLow}–${idealHigh} kg`,`Painosi: ${Math.round(wCurrent)} kg  ·  Tavoite: ${idealLow}–${idealHigh} kg`);
-    document.getElementById('bmiIdealMin').textContent=rangeMin+' kg';
-    document.getElementById('bmiIdealMax').textContent=rangeMax+' kg';
-    const fill=document.getElementById('bmiIdealFill');
-    fill.style.left=pct(idealLow)+'%';
-    fill.style.width=(pct(idealHigh)-pct(idealLow))+'%';
-    const ptr=document.getElementById('bmiWeightPtr');
-    ptr.style.left=pct(wCurrent)+'%';
-    ptr.style.background=color;
-  }
 }
 
 // REMINDERS
@@ -5209,7 +5050,7 @@ function runEvaluation(){
 
 // INIT
 initDark();
-if(lang==='fi'){document.getElementById('langBtn').textContent='🇬🇧 English';applyLang();}
+if(lang==='fi'){const _lbl=document.getElementById('langBtnLabel');if(_lbl)_lbl.textContent='🇬🇧 English';applyLang();}
 buildBodyParts();buildSymPanels();renderHistory();renderAidGrid();renderTips();renderReminders();
 // Init checker enhancements (tab may not be active yet, so just pre-render chips + hero)
 setTimeout(()=>{chkRefreshHeroStrip();buildQuickChips();},200);
@@ -5537,8 +5378,6 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
   .card{padding:14px 12px;border-radius:14px;}
   .content-scroll{padding:10px;}
 }
-/* BMI grid stacks on very small screens */
-@media(max-width:380px){.bmi-grid{grid-template-columns:1fr;}}
 /* Vitals range bar wraps correctly on small screens */
 @media(max-width:420px){.ref-row{grid-template-columns:100px 1fr 60px;gap:6px;}}
 /* Scenario row wraps gracefully */
@@ -5550,8 +5389,6 @@ document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==
 }
 /* Reminder card body wraps on mobile */
 @media(max-width:420px){.rem-card{flex-wrap:wrap;}.rem-card-right{margin-left:auto;}}
-/* BMI gauge scales down on mobile */
-@media(max-width:380px){#bmiGaugeSvg{width:180px;height:106px;}}
 /* Log lines readable on small screens */
 @media(max-width:420px){.dev-log{font-size:11px;}}
 /* Focus rings more visible */
