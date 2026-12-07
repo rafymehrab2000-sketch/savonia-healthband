@@ -2182,7 +2182,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
         <span id="photoAnalyzeTxt">✨ <span class="tl" data-en="Analyze with Gemini Vision" data-fi="Analysoi Gemini Visionilla">Analyze with Gemini Vision</span></span>
         <div class="spin" id="photoSpin" style="display:none"></div>
       </button>
-      <button onclick="clearPhoto()" style="display:block;margin:7px auto 0;background:none;border:none;color:var(--text2);font-size:12px;cursor:pointer">✕ <span class="tl" data-en="Remove photo" data-fi="Poista kuva">Remove photo</span></button>
+      <button onclick="clearPhoto()" class="btn-icon-text">✕ <span class="tl" data-en="Remove photo" data-fi="Poista kuva">Remove photo</span></button>
     </div>
     <div class="photo-result" id="photoResult"></div>
     <div style="background:var(--yellow-light);border:1.5px solid var(--yellow-border);border-radius:10px;padding:11px;margin-top:12px;font-size:12px;color:#92400e;line-height:1.6">
@@ -2705,7 +2705,7 @@ textarea:focus{outline:none;border-color:rgba(0,229,255,0.5);background:rgba(0,2
   <!-- MQTT Message Log -->
   <div class="card">
     <h2>📋 <span class="tl" data-en="MQTT Message Log" data-fi="MQTT-viestiloki">MQTT Message Log</span>
-      <button onclick="clearDevLog()" style="margin-left:auto;font-size:11px;padding:3px 10px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text2);cursor:pointer">Clear</button>
+      <button onclick="clearDevLog()" class="btn btn-ghost btn-sm" style="margin-left:auto">Clear</button>
     </h2>
     <div class="dev-log" id="devLog" aria-live="polite" aria-label="Device message log">
       <span style="color:var(--text2);font-style:italic">Device not started. Press ▶ Start Device to begin simulation.</span>
@@ -3288,7 +3288,7 @@ function showAid(key){
       <div style="font-size:11px;color:var(--text2);margin-top:1px">${data.steps.length} ${tl('steps','vaihetta')}</div>
     </div>
   </div>
-  <button onclick="showAid('${key}')" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--text2);padding:4px 8px" aria-label="Close">✕</button>
+  <button onclick="showAid('${key}')" class="btn-icon" aria-label="Close">✕</button>
 </div>
 <div class="aid-emergency" role="alert">${data.emergency}</div>
 <div class="aid-steps-list">
@@ -5591,6 +5591,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .btn-danger-outline:hover{background:var(--red-border)}
 .btn-outline-primary{background:var(--primary-light);border:1px solid var(--primary);color:var(--primary)}
 .btn-outline-primary:hover{background:var(--primary);color:#000}
+
+/* Icon-only and text-link buttons */
+.btn-icon{background:none;border:none;cursor:pointer;font-size:18px;color:var(--text2);padding:4px 8px;border-radius:6px;transition:color .15s,background .15s;}
+.btn-icon:hover{color:var(--text);background:var(--surface2);}
+.btn-icon-text{display:block;margin:7px auto 0;background:none;border:none;color:var(--text2);font-size:12px;cursor:pointer;transition:color .15s;}
+.btn-icon-text:hover{color:var(--text);}
 
 /* === Phase 17: PPG / Fall detection / action button classes === */
 
