@@ -6485,5 +6485,18 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 @keyframes healthband-flow-vertical{to{background-position:0 28px}}
 @media(prefers-reduced-motion:reduce){body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::after{animation:none}}
 </style>
+<style id="presentation-cinematic-polish">
+/* Cinematic glass telemetry theme — existing dark/light modes retained */
+[data-theme="dark"] .app-content{background:radial-gradient(ellipse at 75% 0%,rgba(0,229,255,.10),transparent 42%),radial-gradient(ellipse at 0% 85%,rgba(124,58,237,.10),transparent 45%),#070c1b}
+[data-theme="dark"] .ov-stat-card,[data-theme="dark"] .mon-card,[data-theme="dark"] .ov-chart-card,[data-theme="dark"] .ov-alerts-card,[data-theme="dark"] .ov-device-card,[data-theme="dark"] .ov-pillars,[data-theme="dark"] .card{background:linear-gradient(145deg,rgba(26,42,66,.86),rgba(10,17,34,.91));border-color:rgba(122,155,181,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 38px rgba(0,0,0,.24)}
+[data-theme="dark"] .ov-stat-card{border-top-width:1px}
+[data-theme="dark"] .ov-stat-icon{box-shadow:0 0 22px rgba(0,229,255,.09)}
+[data-theme="dark"] .ov-stat-val,[data-theme="dark"] .mon-card-val{text-shadow:0 0 22px rgba(0,229,255,.18)}
+[data-theme="dark"] .ov-greeting,[data-theme="dark"] .mon-header{background:linear-gradient(110deg,rgba(0,229,255,.10),rgba(124,58,237,.08),var(--surface));border-color:rgba(0,229,255,.22)}
+[data-theme="dark"] .snav-item.active{box-shadow:inset 3px 0 var(--primary),inset 0 0 0 1px rgba(0,229,255,.15),0 0 20px rgba(0,229,255,.06)}
+[data-theme="dark"] .topbar{background:rgba(7,12,27,.88);backdrop-filter:blur(16px)}
+[data-theme="light"] .ov-stat-card,[data-theme="light"] .mon-card,[data-theme="light"] .ov-chart-card{background:linear-gradient(145deg,var(--surface),var(--surface2));box-shadow:0 12px 30px rgba(5,150,80,.08)}
+@media(min-width:1100px){.ov-wrap,.mon-wrap{padding:30px 32px}.ov-top-row{gap:20px}.ov-middle{grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:20px}.ov-bottom{gap:20px}.ov-chart-wrap{height:280px}.mon-grid{gap:24px}.mon-chart-wrap{height:190px}}
+</style>
 </body>
 </html>
