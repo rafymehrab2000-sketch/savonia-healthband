@@ -6439,5 +6439,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .body-parts,.sym-tags{gap:8px}
 @media(prefers-reduced-motion:reduce){.snav-item{transition:none}}
 </style>
+<style id="presentation-monitoring-polish">
+/* Distinct monitoring and dashboard layouts */
+.mon-wrap{max-width:1280px}
+.mon-header{padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:22px;align-items:center}
+.mon-title{font-size:28px;letter-spacing:-.04em}
+.mon-subtitle{font-size:13px}
+.mon-grid{gap:20px}
+.mon-card{padding:26px;border-radius:24px;min-width:0;box-shadow:0 8px 26px rgba(0,0,0,.08)}
+.mon-card::before{height:5px;border-radius:24px 24px 0 0}
+.mon-card-header{gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.mon-card-val{font-size:clamp(38px,5vw,62px);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.mon-chart-wrap{height:160px;margin:20px 0 12px}
+.mon-footer-row{border-top:1px solid var(--border);padding-top:12px}
+.ov-stat-card{border-top:4px solid var(--border)}
+.ov-stat-card:has(.ov-stat-icon-hr){border-top-color:#f43f5e}
+.ov-stat-card:has(.ov-stat-icon-spo2){border-top-color:#3b82f6}
+.ov-stat-card:has(.ov-stat-icon-temp){border-top-color:#f97316}
+.ov-stat-card:has(.ov-stat-icon-bp){border-top-color:#8b5cf6}
+.ov-stat-top{margin-bottom:20px}
+.dash-qa-btn{padding:20px 10px;border-radius:18px}
+.dash-qa-icon{font-size:28px}
+.vital-box{padding:18px 10px;border-radius:20px}
+@media(max-width:600px){.mon-wrap{padding:14px}.mon-header,.mon-card{padding:16px}.mon-title{font-size:23px}.mon-chart-wrap{height:120px}.mon-grid{grid-template-columns:1fr;gap:14px}.ov-stat-top{margin-bottom:12px}}
+</style>
 </body>
 </html>
