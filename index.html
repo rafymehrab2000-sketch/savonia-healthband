@@ -2108,7 +2108,7 @@ header{display:none!important}
 <!-- ===== CHECKER ===== -->
 <div class="tab-panel" id="tab-checker" role="tabpanel">
 
-<section class="checker-cinematic"><div><span class="tl" data-en="AI HEALTH ASSESSMENT" data-fi="TEKOÄLYAVUSTEINEN TERVEYSARVIO">AI HEALTH ASSESSMENT</span><h1 class="tl" data-en="Symptom Checker" data-fi="Oiretarkistus">Symptom Checker</h1><p class="tl" data-en="Review your symptoms and wearable readings. Not a medical diagnosis." data-fi="Tarkista oireesi ja mittaustietosi. Ei lääketieteellinen diagnoosi.">Review your symptoms and wearable readings. Not a medical diagnosis.</p></div></section>
+<section class="checker-cinematic"><div><span class="tl" data-en="AI HEALTH ASSESSMENT" data-fi="TEKOÄLYAVUSTEINEN TERVEYSARVIO">AI HEALTH ASSESSMENT</span><h1><span class="tl" data-en="Describe Your" data-fi="Kuvaile">Describe Your</span> <em class="tl" data-en="Symptoms" data-fi="oireesi">Symptoms</em></h1><p class="tl" data-en="Review your symptoms and wearable readings. Not a medical diagnosis." data-fi="Tarkista oireesi ja mittaustietosi. Ei lääketieteellinen diagnoosi.">Review your symptoms and wearable readings. Not a medical diagnosis.</p></div></section>
   <!-- IoT Vitals Hero Strip -->
   <div id="chkHeroStrip" style="background:linear-gradient(135deg,rgba(0,229,255,0.07) 0%,rgba(0,180,216,0.04) 100%);border:1px solid rgba(0,229,255,0.15);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
     <div style="display:flex;gap:10px;flex:1;min-width:0;flex-wrap:wrap" id="chkVitalChips"></div>
@@ -2225,6 +2225,7 @@ header{display:none!important}
       <textarea id="extra" placeholder="e.g. 'Pain worse at night', 'I have diabetes', 'Started after eating seafood'..." aria-label="Additional health notes"></textarea>
     </div>
 
+    <aside class="checker-analysis-preview"><h2 class="tl" data-en="AI Health Analysis" data-fi="Tekoälyavusteinen terveysarvio">AI Health Analysis</h2><svg viewBox="0 0 240 160" aria-hidden="true" class="checker-brain"><defs><linearGradient id="cbGlow"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><g fill="#123653" stroke="url(#cbGlow)" stroke-width="2.5"><path d="M119 28C95 8 68 23 65 43C39 40 29 66 44 82C32 103 55 123 77 116C88 135 113 128 120 111C132 129 154 131 166 113C190 119 207 98 193 80C209 59 187 38 171 43C163 20 138 13 119 28Z"/><path d="M120 30V111M65 43Q95 40 91 65T72 88M44 82Q65 67 83 79M77 116Q100 106 99 84M171 43Q145 39 148 66T170 87M193 80Q172 66 157 80M166 113Q143 107 143 84" fill="none"/></g><g fill="none" stroke="#00e5ff" opacity=".65"><ellipse cx="120" cy="142" rx="90" ry="12"/><ellipse cx="120" cy="142" rx="65" ry="8"/></g></svg><p class="tl" data-en="Your analysis will appear after you submit your symptoms." data-fi="Arvio näkyy oireiden lähettämisen jälkeen.">Your analysis will appear after you submit your symptoms.</p></aside>
     <button class="btn-go" id="goBtn" onclick="analyze()" aria-label="Analyze symptoms">
       <span id="btnTxt" class="tl" data-en="🧠 Analyze My Symptoms" data-fi="🧠 Analysoi oireeni">🧠 Analyze My Symptoms</span>
       <div class="spin" id="spinEl" aria-hidden="true"></div>
@@ -6562,6 +6563,19 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 .checker-cinematic{display:flex;align-items:center;min-height:240px;padding:32px;box-sizing:border-box;border-radius:22px;margin-bottom:18px;border:1px solid #285368;background:linear-gradient(90deg,#091827 0%,rgba(9,24,39,.94) 28%,rgba(9,24,39,.15) 85%),url('./symptom-checker-hero.webp') right center/auto 100% no-repeat,#091827;color:#effaff}
 .checker-cinematic>div{max-width:48%}.checker-cinematic span{color:#55d9f4;font-size:11px;letter-spacing:.14em}.checker-cinematic h1{font-size:clamp(25px,3vw,40px);margin:12px 0}.checker-cinematic p{font-size:14px;line-height:1.6;color:#c1d9e8}
 @media(max-width:600px){.checker-cinematic{min-height:270px;padding:20px;align-items:flex-end;background-size:auto,cover,auto;background-image:linear-gradient(0deg,#091827 0%,rgba(9,24,39,.75) 45%,transparent 100%),url('./symptom-checker-hero.webp')}.checker-cinematic>div{max-width:100%}}
+</style>
+<style id="checker-workspace-v2">
+#mainContent:has(>#tab-checker.active){width:100%;max-width:1700px;box-sizing:border-box}
+#tab-checker .checker-cinematic{min-height:265px;padding:36px 5%;background-size:auto,auto 100%,auto}
+#tab-checker .checker-cinematic h1 span,#tab-checker .checker-cinematic h1 em{font-size:inherit;letter-spacing:normal;font-style:normal}#tab-checker .checker-cinematic h1 span{color:white}#tab-checker .checker-cinematic h1 em{color:#00e5ff}
+#tab-checker #formSection{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#tab-checker #formSection>.card,.checker-analysis-preview{margin:0;min-width:0;border:1px solid var(--border);border-radius:22px;padding:22px;box-sizing:border-box}
+[data-theme="dark"] #tab-checker #formSection>.card,[data-theme="dark"] .checker-analysis-preview{background:linear-gradient(145deg,#102337,#091423);border-color:#28465e;box-shadow:inset 0 1px 0 #ffffff0d,0 12px 30px #0003}
+.checker-analysis-preview{text-align:center;background:var(--surface)}.checker-analysis-preview h2{text-align:left;font-size:17px}.checker-analysis-preview p{font-size:14px;line-height:1.6;color:var(--text2)}.checker-brain{width:100%;max-width:240px;filter:drop-shadow(0 0 12px #00bfff66)}
+#tab-checker #goBtn{margin:0;width:100%;border-radius:14px}
+#tab-checker #formSection input,#tab-checker #formSection select,#tab-checker #formSection textarea{border-radius:12px}
+@media(min-width:1200px){#tab-checker #formSection{grid-template-columns:minmax(240px,1fr) minmax(0,2.2fr) minmax(230px,1fr);align-items:start}#tab-checker #formSection>.card[aria-label="Patient information"]{grid-column:1;grid-row:1}#tab-checker #formSection>.card[aria-label="Vital signs"]{grid-column:1;grid-row:2}#tab-checker #formSection>.card[aria-label="Affected body areas"]{grid-column:1;grid-row:3}#tab-checker #formSection>.card[aria-label="Symptom selection"]{grid-column:2;grid-row:1/span 3}#tab-checker .checker-analysis-preview{grid-column:3;grid-row:1}#tab-checker #goBtn{grid-column:3;grid-row:2}#tab-checker .prow{display:flex;flex-direction:column;gap:12px}}
+@media(max-width:600px){#tab-checker .checker-cinematic{background-size:auto,cover,auto;padding:20px}}
 </style>
 </body>
 </html>
