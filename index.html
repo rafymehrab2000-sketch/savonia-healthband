@@ -2746,6 +2746,7 @@ header{display:none!important}
     </div>
     <!-- Main chat area -->
     <div class="aia-left">
+      <div class="aia-doctor-hero" role="img" aria-label="Futuristic AI medical assistant illustration"></div>
       <div class="aia-chat-header">
         <div class="aia-chat-title tl" data-en="AI Specialist Chat" data-fi="AI-asiantuntijachat">AI Specialist Chat</div>
         <div class="aia-gemini-status" id="aiaGeminiStatus"></div>
@@ -6526,6 +6527,21 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 .hb-body-heading{align-self:flex-start;display:flex;flex-direction:column;gap:6px;color:var(--text)}.hb-body-heading strong{font-size:22px}.hb-body-heading span,.hb-body-caption{font-size:10px;letter-spacing:.08em;color:var(--text2)}.hb-anatomy{width:100%;max-width:310px;height:auto;max-height:490px;filter:drop-shadow(0 0 12px rgba(37,161,255,.25))}.hb-body-caption{letter-spacing:0;text-align:center}
 @media(min-width:1100px){#tab-dashboard .ov-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.4fr);gap:18px}#tab-dashboard .ov-wrap>*{grid-column:2;min-width:0;margin-bottom:0}#tab-dashboard .ov-wrap>.ov-greeting{grid-column:1/-1}#tab-dashboard .ov-wrap>.hb-body-hero{grid-column:1;grid-row:2/span 5}#tab-dashboard .ov-wrap>.ov-bottom{grid-column:1/-1}#tab-dashboard .ov-stat-card{padding:18px}#tab-dashboard .ov-stat-val{font-size:clamp(25px,2.6vw,43px)}}
 @media(max-width:1099px){#tab-dashboard .hb-body-hero{margin-bottom:16px}.hb-anatomy{max-height:340px}}
+</style>
+<style id="ai-doctor-cinematic">
+#tab-aiassist .aia-wrap{display:grid;grid-template-columns: minmax(180px, .8fr) minmax(0,2.5fr) minmax(220px,1fr);gap:16px;height:auto;min-height:calc(100dvh - 130px);align-items:stretch}
+#tab-aiassist .aia-history-sidebar,#tab-aiassist .aia-right{width:auto;padding:20px;box-sizing:border-box;border:1px solid var(--border);border-radius:22px}
+#tab-aiassist .aia-left{border:1px solid var(--border);border-radius:22px;overflow:hidden;min-height:650px}
+.aia-doctor-hero{aspect-ratio: 1.8;flex-shrink:0;background:radial-gradient(ellipse at center,#16475c,#081725);background-image:url('./ai-doctor-hero.webp'),radial-gradient(ellipse at center,#16475c,#081725);background-position:center;background-size:cover;border-bottom:1px solid var(--border)}
+#tab-aiassist .aia-messages{min-height:180px;max-height:420px}
+#tab-aiassist .aia-chat-header{padding:18px 22px}
+#tab-aiassist .aia-msg-bubble{font-size:14px;max-width:85%}
+#tab-aiassist .aia-new-chat-btn,#tab-aiassist .aia-send-btn{color:#071525;padding:12px;border-radius:14px}
+#tab-aiassist .aia-hist-item{padding:14px 12px;border:1px solid transparent}
+#tab-aiassist .aia-hist-item.active{border-color:var(--primary)}
+#tab-aiassist .aia-insight-card{margin-top:20px;border-radius:20px}
+[data-theme="dark"] #tab-aiassist .aia-history-sidebar,[data-theme="dark"] #tab-aiassist .aia-left,[data-theme="dark"] #tab-aiassist .aia-right{background:linear-gradient(145deg,#102438,#0a1424)}
+@media(max-width:1000px){#tab-aiassist .aia-wrap{grid-template-columns:1fr}#tab-aiassist .aia-left{min-height:480px}#tab-aiassist .aia-history-sidebar,#tab-aiassist .aia-right{width:100%}}
 </style>
 </body>
 </html>
