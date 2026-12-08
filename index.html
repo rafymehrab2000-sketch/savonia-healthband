@@ -1906,6 +1906,19 @@ header{display:none!important}
 .dev-band>#deviceTrendWrap>div:last-child{height:210px!important}
 }
 </style>
+<style id="presentation-final-polish">
+/* Stage 5: final responsive and accessibility polish */
+.dev-band .mqtt-badge{max-width:100%;overflow-wrap:anywhere;white-space:normal;min-width:0}
+.dev-band .dev-status-row{min-width:0}
+.dev-band .dev-title{flex-wrap:wrap}
+.dev-band .vl-box{box-sizing:border-box}
+.slider-track{min-width:0}
+.slider-val{width:76px;white-space:nowrap}
+.mqtt-panel-title{flex-wrap:wrap}
+.mqtt-msgs-received{overflow-wrap:anywhere}
+.sc-btn:focus-visible,.dv-ctab:focus-visible,.log-payload-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(max-width:420px){.slider-name{width:76px}.slider-val{width:65px;font-size:11px}.dev-band .vl-label{font-size:10px}.dev-band .vl-val{font-size:20px}.dev-band .dev-actions{gap:6px}.mqtt-msgs-received{margin-left:0}}
+</style>
 </head>
 <body>
 
