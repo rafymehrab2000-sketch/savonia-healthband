@@ -6577,5 +6577,26 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 @media(min-width:1200px){#tab-checker #formSection{grid-template-columns:minmax(240px,1fr) minmax(0,2.2fr) minmax(230px,1fr);align-items:start}#tab-checker #formSection>.card[aria-label="Patient information"]{grid-column:1;grid-row:1}#tab-checker #formSection>.card[aria-label="Vital signs"]{grid-column:1;grid-row:2}#tab-checker #formSection>.card[aria-label="Affected body areas"]{grid-column:1;grid-row:3}#tab-checker #formSection>.card[aria-label="Symptom selection"]{grid-column:2;grid-row:1/span 3}#tab-checker .checker-analysis-preview{grid-column:3;grid-row:1}#tab-checker #goBtn{grid-column:3;grid-row:2}#tab-checker .prow{display:flex;flex-direction:column;gap:12px}}
 @media(max-width:600px){#tab-checker .checker-cinematic{background-size:auto,cover,auto;padding:20px}}
 </style>
+<style id="ai-doctor-reference-workspace">
+#mainContent:has(>#tab-aiassist.active){max-width:1800px;width:100%;padding:16px;box-sizing:border-box}
+#tab-aiassist .aia-wrap{grid-template-columns:minmax(190px, .85fr) minmax(0,2.65fr) minmax(230px,1.25fr);gap:14px;min-height:calc(100dvh - 120px);height:auto;align-items:stretch}
+#tab-aiassist .aia-left{min-height:0;border-radius:22px;display:flex;flex-direction:column}
+#tab-aiassist .aia-doctor-hero{aspect-ratio:1.65;background-size:cover;background-position:center;border-radius:20px 20px 0 0;min-height:220px}
+#tab-aiassist .aia-chat-header{padding:18px 22px;border-radius:20px 20px 0 0}
+#tab-aiassist .aia-messages{min-height:170px;max-height:340px;padding:20px;gap:16px}
+#tab-aiassist .aia-msg-bubble{font-size:14px;max-width:80%;padding:14px 17px;border-radius:16px}
+#tab-aiassist .aia-msg-bot::before{content:'✦';display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#00bce8,#7856e8);color:white;box-shadow:0 0 16px #625cff66}
+#tab-aiassist .aia-msg-user .aia-msg-bubble{color:#071525;background:linear-gradient(120deg,#00e5ff,#00b9e8)}
+#tab-aiassist .aia-history-sidebar{padding:24px 18px}
+#tab-aiassist .aia-spec-name{font-size:25px}#tab-aiassist .aia-spec-desc{font-size:13px;line-height:1.65}
+#tab-aiassist .aia-new-chat-btn{border-radius:24px;padding:14px;color:#071525;background:linear-gradient(120deg,#00e5ff,#00b9e8);box-shadow:0 0 20px #00d9ff22}
+#tab-aiassist .aia-hist-item{padding:15px 12px;font-size:13px}#tab-aiassist .aia-hist-item.active{background:#00c8ee18;border-color:#00c8ee66}
+#tab-aiassist .aia-right{padding:14px;gap:14px}#tab-aiassist .aia-right-header{padding:18px;border:1px solid var(--border);border-radius:18px}#tab-aiassist .aia-right-title{font-size:19px}#tab-aiassist .aia-ctx-row{padding:14px 12px}#tab-aiassist .aia-ctx-label,#tab-aiassist .aia-ctx-val{font-size:14px}
+#tab-aiassist .aia-insight-card{margin:0;padding:20px;border:1px solid #8255e9;border-radius:20px;background:radial-gradient(ellipse at bottom right,#6339b966,transparent 70%),#171b38;box-shadow:inset 0 0 25px #8055ff22;color:white}
+#tab-aiassist .aia-insight-title{font-size:18px}#tab-aiassist .aia-insight-sub{font-size:13px;line-height:1.6}#tab-aiassist .aia-insight-btn{border:1px solid #8277ff;border-radius:24px;background:#282c59;color:white;padding:10px 16px}
+#tab-aiassist .aia-quick-row{flex-wrap:wrap;padding:12px 20px}#tab-aiassist .aia-quick-btn{padding:10px 13px}#tab-aiassist .aia-input-row{padding:14px 20px}#tab-aiassist .aia-input{min-width:0;padding:13px}
+[data-theme="dark"] #tab-aiassist .aia-left,[data-theme="dark"] #tab-aiassist .aia-history-sidebar,[data-theme="dark"] #tab-aiassist .aia-right{background:linear-gradient(145deg,#0d2030,#08131f);border-color:#274357}
+@media(max-width:1100px){#tab-aiassist .aia-wrap{grid-template-columns:minmax(0,1fr)}#tab-aiassist .aia-history-sidebar,#tab-aiassist .aia-right{width:100%;box-sizing:border-box}#tab-aiassist .aia-doctor-hero{min-height:0}}
+</style>
 </body>
 </html>
