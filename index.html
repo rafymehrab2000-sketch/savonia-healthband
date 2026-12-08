@@ -5484,7 +5484,9 @@ function updateSidebarBadges(){
 }
 updateSidebarBadges();
 setInterval(updateSidebarBadges,30000);
-document.getElementById('histCard').style.display='block';
+// Initialize the same dashboard view used by the navigation button.
+document.getElementById('histCard').style.display='none';
+window.addEventListener('DOMContentLoaded',()=>switchTab('dashboard'),{once:true});
 // Check reminders every minute for browser notifications
 setInterval(()=>{
   if('Notification'in window&&Notification.permission==='granted'){
