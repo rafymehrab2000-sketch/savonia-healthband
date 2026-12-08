@@ -1838,6 +1838,30 @@ header{display:none!important}
 .ov-alert-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.4;color:var(--text)}
 .ov-alert-item:last-child{border-bottom:none}
 </style>
+<style id="presentation-visual-polish">
+/* Presentation visual polish — CSS only */
+.dev-band,.sim-controls,.mqtt-panel{border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.09)}
+.dev-band{padding:24px;isolation:isolate}
+.dev-band::before,.dev-band::after{pointer-events:none;z-index:-1}
+.dev-title{font-size:17px;font-weight:700;letter-spacing:-.025em}
+.dev-subtitle{line-height:1.55}
+.vitals-live,.vitals-grid{gap:12px}
+.vital-box{border-radius:16px;transition:box-shadow .2s ease,border-color .2s ease}
+.vital-box:hover{box-shadow:0 4px 16px rgba(0,0,0,.09)}
+.vital-input{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.arch-layers{gap:12px}
+.arch-layer{padding:13px 15px;border-radius:14px;transition:box-shadow .2s ease}
+.arch-layer:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.al-desc,.mqtt-broker-info{line-height:1.6;overflow-wrap:anywhere}
+.al-info{min-width:0}
+.mqtt-panel{padding:18px 20px}
+.mqtt-panel-title{font-size:14px;letter-spacing:-.015em}
+.dev-log{border-radius:12px;font-variant-numeric:tabular-nums;line-height:1.65}
+.dev-action-btn,.mqtt-btn{transition:box-shadow .18s ease,opacity .18s ease}
+.dev-action-btn:focus-visible,.mqtt-btn:focus-visible,.sim-slider:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(max-width:540px){.dev-band,.mqtt-panel,.sim-controls{padding:14px}.vitals-live,.vitals-grid{gap:8px}.arch-layer{padding:10px;flex-wrap:wrap}.al-info{flex:1 1 120px}}
+@media(prefers-reduced-motion:reduce){.vital-box,.arch-layer,.dev-action-btn,.mqtt-btn{transition:none}}
+</style>
 </head>
 <body>
 
