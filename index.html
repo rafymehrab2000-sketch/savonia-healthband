@@ -1894,6 +1894,18 @@ header{display:none!important}
 .log-payload{border-radius:10px;line-height:1.6}
 @media(max-width:540px){.arch-layer{gap:8px}.al-icon{width:34px;height:34px;font-size:19px}.arch-layer:not(:last-child)::after{left:27px}.al-status{margin-left:auto}.slider-row{gap:8px}}
 </style>
+<style id="presentation-layout-polish">
+/* Stage 4: compact monitoring composition */
+.dev-band .mqtt-badge{color:#a5b4fc;border-color:rgba(165,180,252,.4)}
+.dev-band .vl-label{font-weight:500}
+@media(min-width:1000px){
+.dev-band{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);column-gap:28px;align-items:center}
+.dev-band>.dev-title,.dev-band>.dev-subtitle,.dev-band>.dev-status-row,.dev-band>.dev-actions{grid-column:1/-1}
+.dev-band>.vitals-live{width:100%;max-width:340px;margin:34px auto 38px}
+.dev-band>#deviceTrendWrap{min-width:0;margin:0!important}
+.dev-band>#deviceTrendWrap>div:last-child{height:210px!important}
+}
+</style>
 </head>
 <body>
 
