@@ -1862,6 +1862,23 @@ header{display:none!important}
 @media(max-width:540px){.dev-band,.mqtt-panel,.sim-controls{padding:14px}.vitals-live,.vitals-grid{gap:8px}.arch-layer{padding:10px;flex-wrap:wrap}.al-info{flex:1 1 120px}}
 @media(prefers-reduced-motion:reduce){.vital-box,.arch-layer,.dev-action-btn,.mqtt-btn{transition:none}}
 </style>
+<style id="presentation-watch-polish">
+/* Stage 2: watch-inspired live display, existing telemetry only */
+.dev-band .vitals-live{position:relative;isolation:isolate;box-sizing:border-box;max-width:420px;margin:34px auto 38px;padding:18px;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;border:5px solid #475569;border-radius:38px;background:#0a0f1e;box-shadow:0 0 0 1px rgba(255,255,255,.2),inset 0 0 0 2px rgba(255,255,255,.06),0 12px 24px rgba(0,0,0,.25)}
+.dev-band .vitals-live::before,.dev-band .vitals-live::after{content:'';position:absolute;left:25%;width:50%;height:25px;background:repeating-linear-gradient(0deg,#263447 0px,#263447 5px,#334155 6px,#263447 8px);pointer-events:none;z-index:-1}
+.dev-band .vitals-live::before{top:-30px;border-radius:12px 12px 0 0}
+.dev-band .vitals-live::after{bottom:-30px;border-radius:0 0 12px 12px}
+.dev-band .vl-box{border-radius:16px;padding:14px 8px;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.dev-band .vl-label{font-size:11px;color:rgba(255,255,255,.75)}
+.dev-band .vl-val{font-size:clamp(20px,4vw,30px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.dev-band .vl-unit{font-size:10px;color:rgba(255,255,255,.7)}
+.dev-band .vl-status{overflow-wrap:anywhere;min-height:12px}
+#deviceTrendWrap{border-radius:16px!important;padding:16px!important}
+#deviceTrendWrap .dv-ctab{min-height:28px;border-radius:8px!important}
+.dev-log{box-shadow:inset 0 1px 6px rgba(0,0,0,.12);overflow-wrap:anywhere}
+.mqtt-conn-row{gap:12px}
+@media(max-width:540px){.dev-band .vitals-live{padding:10px;gap:6px;border-radius:28px}.dev-band .vl-box{padding:10px 4px}.dev-band .vl-val{font-size:22px}#deviceTrendWrap{padding:10px!important}}
+</style>
 </head>
 <body>
 
