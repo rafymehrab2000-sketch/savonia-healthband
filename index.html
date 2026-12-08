@@ -4217,6 +4217,26 @@ function renderDashboard(){
       </div>
     </div>
 
+    <section class="hb-body-hero" aria-label="Illustrative human anatomy">
+      <div class="hb-body-heading"><strong>Digital Human</strong><span>WEARABLE HEALTH OVERVIEW</span></div>
+      <svg class="hb-anatomy" viewBox="0 0 300 480" role="img" aria-label="Stylized human anatomy illustration, not a medical scan">
+        <defs><linearGradient id="hbSkin" x1="0" x2="1"><stop stop-color="#122d60"/><stop offset=".48" stop-color="#367bb4"/><stop offset=".55" stop-color="#173d77"/><stop offset="1" stop-color="#081b42"/></linearGradient><radialGradient id="hbHalo"><stop stop-color="#24baff" stop-opacity=".24"/><stop offset="1" stop-color="#24baff" stop-opacity="0"/></radialGradient><linearGradient id="hbLung"><stop stop-color="#16c9ef" stop-opacity=".85"/><stop offset="1" stop-color="#2454b9" stop-opacity=".65"/></linearGradient></defs>
+        <ellipse cx="150" cy="235" rx="145" ry="230" fill="url(#hbHalo)"/>
+        <g fill="none" stroke="#52b9ed" opacity=".23"><ellipse cx="150" cy="445" rx="112" ry="19"/><ellipse cx="150" cy="445" rx="80" ry="12"/><path d="M150 12V456 M20 240H280" stroke-dasharray="3 7"/></g>
+        <g fill="url(#hbSkin)" stroke="#65c8ff" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M129 72L126 91Q98 95 78 111L60 169 44 225 33 268 38 283 47 279 57 249 65 235 82 191 99 150 102 199 111 246 100 284 105 350 111 399 104 439 113 447 136 446 141 405 146 350 150 300 155 350 160 405 165 446 188 447 197 439 189 399 195 350 200 284 189 246 198 199 201 150 218 191 235 235 243 249 253 279 262 283 267 268 256 225 240 169 222 111Q202 95 174 91L171 72Z"/>
+        <path d="M150 18C127 18 119 35 122 56L129 73 140 83 160 83 171 73 178 56C181 35 173 18 150 18Z"/>
+        </g>
+        <g fill="none" stroke="#8bdcff" stroke-width="1.1" opacity=".65"><path d="M150 22V77 M130 47Q150 37 170 47 M132 59L145 56 150 65 155 56 168 59 M139 73H161 M126 94L150 110 174 94 M99 116L125 111 150 125 175 111 201 116 M150 108V273 M104 185Q150 207 196 185 M110 224Q150 242 190 224 M111 246L150 278 189 246 M118 282L125 350 123 403 M182 282L175 350 177 403 M83 128L67 185 50 253 M217 128L233 185 250 253"/><path d="M111 126Q150 145 189 126 M108 141Q150 160 192 141 M106 157Q150 176 194 157 M108 173Q150 192 192 173"/></g>
+        <g stroke="#48d9ff" stroke-width="1.5" fill="url(#hbLung)"><path d="M143 119Q127 108 114 130Q102 149 108 174Q119 190 141 176Z"/><path d="M157 119Q173 108 186 130Q198 149 192 174Q181 190 159 176Z"/></g>
+        <path d="M150 145C138 130 127 144 132 158Q137 174 151 184Q174 164 170 150Q165 136 150 145Z" fill="#f35b85" stroke="#ffb5ce" stroke-width="2"/>
+        <g fill="none" stroke="#fa79b3" stroke-width="3" opacity=".85"><path d="M124 204Q145 191 175 205L178 235Q160 251 124 237Z"/><path d="M131 208Q170 200 169 213T132 220T169 231T133 236"/></g>
+        <g fill="none" stroke="#47bfff" stroke-width="2" opacity=".75"><path d="M150 185V260L126 284 124 350 123 421 M150 260L176 284 177 350 178 421 M150 120L97 120 77 179 52 251 M150 120L203 120 223 179 248 251"/></g>
+        <g fill="#b9f4ff" stroke="#28baff" stroke-width="2"><circle cx="150" cy="104" r="4"/><circle cx="124" cy="350" r="5"/><circle cx="177" cy="350" r="5"/><circle cx="77" cy="179" r="4"/><circle cx="223" cy="179" r="4"/></g>
+        <g fill="none" stroke="#f78aa9" stroke-width="1.5"><circle cx="151" cy="157" r="25" opacity=".6"/><path d="M176 157H230L250 140"/></g><g fill="none" stroke="#56d8ff" stroke-width="1.5"><circle cx="120" cy="149" r="22" opacity=".5"/><path d="M98 149H55L35 130"/></g>
+      </svg>
+      <div class="hb-body-caption">Illustrative anatomy · Not a medical scan</div>
+    </section>
     <!-- Stat cards row (Medivora style: colored icon top-right) -->
     <div class="ov-top-row">
       <div class="ov-stat-card">
@@ -6515,6 +6535,12 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 #tab-aiassist .aia-msg-user .aia-msg-bubble{color:#071525}
 @media(min-width:1200px){#tab-monitoring .mon-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}#tab-dashboard .ov-middle{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}#tab-dashboard .ov-stat-card{padding:28px}#tab-dashboard .ov-stat-val{font-size:48px}#tab-dashboard .ov-bottom{gap:24px}#tab-alerts .alc-sidebar{width:280px}#tab-aiassist .aia-history-sidebar{width:260px}#tab-aiassist .aia-right{width:300px}}
 @media(max-width:800px){#tab-aiassist .aia-wrap{height:auto;min-height:0}#tab-aiassist .aia-history-sidebar,#tab-aiassist .aia-right{width:100%;box-sizing:border-box}#tab-aiassist .aia-left{min-height:480px}}
+</style>
+<style id="presentation-digital-human">
+#tab-dashboard .hb-body-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;border:1px solid var(--border);border-radius:24px;padding:20px;background:radial-gradient(ellipse at center,rgba(39,146,224,.13),transparent 72%),var(--surface);overflow:hidden}
+.hb-body-heading{align-self:flex-start;display:flex;flex-direction:column;gap:6px;color:var(--text)}.hb-body-heading strong{font-size:22px}.hb-body-heading span,.hb-body-caption{font-size:10px;letter-spacing:.08em;color:var(--text2)}.hb-anatomy{width:100%;max-width:310px;height:auto;max-height:490px;filter:drop-shadow(0 0 12px rgba(37,161,255,.25))}.hb-body-caption{letter-spacing:0;text-align:center}
+@media(min-width:1100px){#tab-dashboard .ov-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.4fr);gap:18px}#tab-dashboard .ov-wrap>*{grid-column:2;min-width:0;margin-bottom:0}#tab-dashboard .ov-wrap>.ov-greeting{grid-column:1/-1}#tab-dashboard .ov-wrap>.hb-body-hero{grid-column:1;grid-row:2/span 5}#tab-dashboard .ov-wrap>.ov-bottom{grid-column:1/-1}#tab-dashboard .ov-stat-card{padding:18px}#tab-dashboard .ov-stat-val{font-size:clamp(25px,2.6vw,43px)}}
+@media(max-width:1099px){#tab-dashboard .hb-body-hero{margin-bottom:16px}.hb-anatomy{max-height:340px}}
 </style>
 </body>
 </html>
