@@ -2108,6 +2108,7 @@ header{display:none!important}
 <!-- ===== CHECKER ===== -->
 <div class="tab-panel" id="tab-checker" role="tabpanel">
 
+<section class="checker-cinematic"><div><span class="tl" data-en="AI HEALTH ASSESSMENT" data-fi="TEKOÄLYAVUSTEINEN TERVEYSARVIO">AI HEALTH ASSESSMENT</span><h1 class="tl" data-en="Symptom Checker" data-fi="Oiretarkistus">Symptom Checker</h1><p class="tl" data-en="Review your symptoms and wearable readings. Not a medical diagnosis." data-fi="Tarkista oireesi ja mittaustietosi. Ei lääketieteellinen diagnoosi.">Review your symptoms and wearable readings. Not a medical diagnosis.</p></div></section>
   <!-- IoT Vitals Hero Strip -->
   <div id="chkHeroStrip" style="background:linear-gradient(135deg,rgba(0,229,255,0.07) 0%,rgba(0,180,216,0.04) 100%);border:1px solid rgba(0,229,255,0.15);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
     <div style="display:flex;gap:10px;flex:1;min-width:0;flex-wrap:wrap" id="chkVitalChips"></div>
@@ -6556,6 +6557,11 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 @media(min-width:1200px){#tab-monitoring .mon-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1199px){#tab-monitoring .mon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#tab-monitoring .mon-grid{grid-template-columns:1fr}}
+</style>
+<style id="checker-cinematic-style">
+.checker-cinematic{display:flex;align-items:center;min-height:240px;padding:32px;box-sizing:border-box;border-radius:22px;margin-bottom:18px;border:1px solid #285368;background:linear-gradient(90deg,#091827 0%,rgba(9,24,39,.94) 28%,rgba(9,24,39,.15) 85%),url('./symptom-checker-hero.webp') right center/auto 100% no-repeat,#091827;color:#effaff}
+.checker-cinematic>div{max-width:48%}.checker-cinematic span{color:#55d9f4;font-size:11px;letter-spacing:.14em}.checker-cinematic h1{font-size:clamp(25px,3vw,40px);margin:12px 0}.checker-cinematic p{font-size:14px;line-height:1.6;color:#c1d9e8}
+@media(max-width:600px){.checker-cinematic{min-height:270px;padding:20px;align-items:flex-end;background-size:auto,cover,auto;background-image:linear-gradient(0deg,#091827 0%,rgba(9,24,39,.75) 45%,transparent 100%),url('./symptom-checker-hero.webp')}.checker-cinematic>div{max-width:100%}}
 </style>
 </body>
 </html>
