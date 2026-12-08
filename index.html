@@ -2594,7 +2594,7 @@ header{display:none!important}
           <span class="mon-card-status" id="monHRStatus">—</span>
         </div>
         <div class="mon-card-val"><span id="monHRVal">—</span><span class="mon-card-unit">bpm</span></div>
-        <div class="mon-chart-wrap"><canvas id="monChartHR" height="90"></canvas></div>
+        <img class="mon-art" src="./monitor-heart.webp" alt="" onerror="this.style.display='none'"><div class="mon-chart-wrap"><canvas id="monChartHR" height="90"></canvas></div>
         <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#f43f5e">❤️</span><span class="mon-upd-time" id="monHRTime">Waiting…</span></div>
       </div>
       <!-- SpO2 -->
@@ -2607,7 +2607,7 @@ header{display:none!important}
           <span class="mon-card-status" id="monSpO2Status">—</span>
         </div>
         <div class="mon-card-val"><span id="monSpO2Val">—</span><span class="mon-card-unit">%</span></div>
-        <div class="mon-chart-wrap"><canvas id="monChartSpO2" height="90"></canvas></div>
+        <img class="mon-art" src="./monitor-oxygen.webp" alt="" onerror="this.style.display='none'"><div class="mon-chart-wrap"><canvas id="monChartSpO2" height="90"></canvas></div>
         <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#3b82f6">🫁</span><span class="mon-upd-time" id="monSpO2Time">Waiting…</span></div>
       </div>
       <!-- Temperature -->
@@ -2620,7 +2620,7 @@ header{display:none!important}
           <span class="mon-card-status" id="monTempStatus">—</span>
         </div>
         <div class="mon-card-val"><span id="monTempVal">—</span><span class="mon-card-unit">°C</span></div>
-        <div class="mon-chart-wrap"><canvas id="monChartTemp" height="90"></canvas></div>
+        <img class="mon-art" src="./monitor-temperature.webp" alt="" onerror="this.style.display='none'"><div class="mon-chart-wrap"><canvas id="monChartTemp" height="90"></canvas></div>
         <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#f97316">🌡️</span><span class="mon-upd-time" id="monTempTime">Waiting…</span></div>
       </div>
       <!-- Accelerometer -->
@@ -2633,7 +2633,7 @@ header{display:none!important}
           <span class="mon-card-status" id="monAccStatus">—</span>
         </div>
         <div class="mon-card-val"><span id="monAccVal">—</span><span class="mon-card-unit">m/s²</span></div>
-        <div class="mon-chart-wrap"><canvas id="monChartAcc" height="90"></canvas></div>
+        <img class="mon-art" src="./monitor-movement.webp" alt="" onerror="this.style.display='none'"><div class="mon-chart-wrap"><canvas id="monChartAcc" height="90"></canvas></div>
         <div class="mon-footer-row"><span class="mon-card-icon-sm" style="color:#8b5cf6">⚡</span><span class="mon-upd-time" id="monAccTime">Waiting…</span></div>
       </div>
     </div>
@@ -6542,6 +6542,18 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 #tab-aiassist .aia-insight-card{margin-top:20px;border-radius:20px}
 [data-theme="dark"] #tab-aiassist .aia-history-sidebar,[data-theme="dark"] #tab-aiassist .aia-left,[data-theme="dark"] #tab-aiassist .aia-right{background:linear-gradient(145deg,#102438,#0a1424)}
 @media(max-width:1000px){#tab-aiassist .aia-wrap{grid-template-columns:1fr}#tab-aiassist .aia-left{min-height:480px}#tab-aiassist .aia-history-sidebar,#tab-aiassist .aia-right{width:100%}}
+</style>
+<style id="monitor-medical-art">
+#tab-monitoring .mon-card{--art-accent:#f43f5e;position:relative;overflow:hidden;border:1px solid var(--art-accent);box-shadow:inset 0 0 24px color-mix(in srgb,var(--art-accent) 15%,transparent);padding:22px;display:flex;flex-direction:column}
+#monCardSpO2{--art-accent:#3b82f6!important}#monCardTemp{--art-accent:#f97316!important}#monCardAcc{--art-accent:#8b5cf6!important}
+#tab-monitoring .mon-card::before{background:var(--art-accent)}
+#tab-monitoring .mon-card-val{position:relative;z-index:1;margin-bottom:8px}
+#tab-monitoring .mon-art{width:100%;aspect-ratio:1.75;object-fit:contain;display:block;border-radius:12px}
+#tab-monitoring .mon-chart-wrap{height:80px;margin:6px 0}
+#tab-monitoring .mon-footer-row{margin-top:auto}
+@media(min-width:1200px){#tab-monitoring .mon-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1199px){#tab-monitoring .mon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#tab-monitoring .mon-grid{grid-template-columns:1fr}}
 </style>
 </body>
 </html>
