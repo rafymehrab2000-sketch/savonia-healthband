@@ -1,32 +1,35 @@
-// Service Worker for Savonia Health Band PWA
-const CACHE_NAME = 'savonia-hb-v1';
-const STATIC_ASSETS = [
-  '/',
-  '/index.html'
+const CACHE = 'savonia-hb-v2';
+const SHELL = [
+  '/', '/index.html', '/ai-doctor-hero.webp', '/digital-human.webp',
+  '/monitor-heart.webp', '/monitor-movement.webp', '/monitor-oxygen.webp',
+  '/monitor-temperature.webp', '/symptom-brain.webp',
 ];
 
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS))
-  );
-  self.skipWaiting();
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE)
+    .then(cache => cache.addAll(SHELL))
+    .then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys
+      .filter(key => key.startsWith('savonia-hb-') && key !== CACHE)
+      .map(key => caches.delete(key))))
+    .then(() => self.clients.claim()));
 });
 
-self.addEventListener('fetch', e => {
-  // Network-first for MQTT/API calls, cache-first for static assets
-  if (e.request.url.includes('hivemq') || e.request.url.includes('generativelanguage')) {
-    return; // Let network handle MQTT and Gemini
-  }
-  e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request))
-  );
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin ||
+      (!SHELL.includes(url.pathname) && request.mode !== 'navigate') ||
+      url.pathname.startsWith('/api/')) return;
+
+  event.respondWith(fetch(request).catch(async () => {
+    const cache = await caches.open(CACHE);
+    return await cache.match(request) ||
+      (request.mode === 'navigate' ? await cache.match('/') : undefined) ||
+      Response.error();
+  }));
 });

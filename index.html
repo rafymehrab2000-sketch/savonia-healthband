@@ -2070,7 +2070,7 @@ header{display:none!important}
   </div>
   <div class="header-actions">
     <button class="lang-btn" onclick="toggleLang()" id="langBtnOld" aria-label="Toggle language">🇫🇮 Suomi</button>
-    <button class="dark-btn" onclick="toggleDark()" id="darkBtn" aria-label="Toggle dark mode">🌙</button>
+    <button class="dark-btn" onclick="toggleDark()" id="darkBtnOld" aria-label="Toggle dark mode">🌙</button>
   </div>
 </header>
 
@@ -2091,11 +2091,6 @@ header{display:none!important}
   <div class="mode-toggle" role="group" aria-label="Select mode">
     <button class="mt-btn" id="btnOffline" onclick="setMode('offline')" aria-pressed="false">📱 <span class="tl" data-en="Offline" data-fi="Offline">Offline</span></button>
     <button class="mt-btn active-ai" id="btnAI" onclick="setMode('ai')" aria-pressed="true">✨ Gemini AI</button>
-  </div>
-  <div class="api-row" id="apiRow" style="display:none">
-    <input type="password" class="api-input" id="apiKeyInput" placeholder="Paste free Gemini API key..." aria-label="Gemini API key"/>
-    <button class="api-save" onclick="saveApiKey()">Save</button>
-    <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-link" rel="noopener">Get free key →</a>
   </div>
   <div class="mode-status ms-ai" id="modeStatus" aria-live="polite">
     <div class="ms-dot" aria-hidden="true"></div>
@@ -2248,7 +2243,7 @@ header{display:none!important}
 <div class="tab-panel" id="tab-photo" role="tabpanel"><section class="skin-hero"><span class="skin-tag tl" data-en="AI Skin Analysis" data-fi="AI-ihoanalyysi">AI Skin Analysis</span><h2>Skin Photo <em>Analyzer</em></h2><p class="tl" data-en="Upload a clear photo for AI-assisted general information. Requires Gemini AI mode." data-fi="Lataa selkeä kuva saadaksesi yleistä tietoa. Vaatii Gemini AI -tilan.">Upload a clear photo for AI-assisted general information. Requires Gemini AI mode.</p></section><div class="card skin-upload-card">
     <h2>📸 <span class="tl" data-en="Skin Photo Analyzer" data-fi="Iho-valokuva-analysaattori">Skin Photo Analyzer</span></h2>
     <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6" class="tl" data-en="Upload a clear photo of a skin condition. Requires Gemini AI mode." data-fi="Lataa selkeä kuva iho-oireesta. Vaatii Gemini AI -tilan.">Upload a clear photo of a skin condition. Requires Gemini AI mode.</p>
-    <div class="photo-zone" id="photoZone" onclick="document.getElementById('photoInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)" role="button" tabindex="0" aria-label="Upload skin photo">
+    <div class="photo-zone" id="photoZone" onclick="document.getElementById('photoInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)" role="button" tabindex="0" aria-label="Upload skin photo" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}">
       <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)">
       <div id="photoPlaceholder">
         <div style="font-size:46px;margin-bottom:10px;filter:drop-shadow(0 2px 6px rgba(99,102,241,.3))">📷</div>
@@ -2699,10 +2694,10 @@ header{display:none!important}
         </div>
         <div class="alc-filter-section">
           <div class="alc-filter-label tl" data-en="Time Range" data-fi="Aikaväli">Time Range</div>
-          <select class="alc-select" id="alcTimeRange">
-            <option>Last 12 Hours</option>
-            <option>Last 24 Hours</option>
-            <option>Last 7 Days</option>
+          <select class="alc-select" id="alcTimeRange" onchange="renderAlerts()">
+            <option value="12" class="tl" data-en="Last 12 Hours" data-fi="Viimeiset 12 tuntia">Last 12 Hours</option>
+            <option value="24" class="tl" data-en="Last 24 Hours" data-fi="Viimeiset 24 tuntia">Last 24 Hours</option>
+            <option value="168" class="tl" data-en="Last 7 Days" data-fi="Viimeiset 7 päivää">Last 7 Days</option>
           </select>
         </div>
         <button class="alc-clear-btn" onclick="clearAcknowledgedAlerts()">🗑️ <span class="tl" data-en="Clear Acknowledged" data-fi="Tyhjennä kuitatut">Clear Acknowledged</span></button>
@@ -2750,7 +2745,7 @@ header{display:none!important}
       <div class="aia-doctor-hero" role="img" aria-label="Futuristic AI medical assistant illustration"></div>
       <div class="aia-chat-header">
         <div class="aia-chat-title tl" data-en="AI Specialist Chat" data-fi="AI-asiantuntijachat">AI Specialist Chat</div>
-        <div class="aia-gemini-status" id="aiaGeminiStatus"></div>
+        <div class="aia-gemini-status" id="aiaGeminiStatusTop"></div>
       </div>
       <div id="aiaChatMessages" class="aia-messages">
         <div class="aia-msg aia-msg-user">
@@ -2766,7 +2761,8 @@ header{display:none!important}
         <button class="aia-quick-btn" onclick="aiaQuickAsk('What symptoms should I watch out for?')">⚠️ <span class="tl" data-en="Warning signs" data-fi="Varoitusmerkit">Warning signs</span></button>
       </div>
       <div class="aia-input-row">
-        <button class="aia-attach-btn">+</button>
+        <button type="button" class="aia-attach-btn" aria-label="Attach image" onclick="document.getElementById('aiaAttachment').click()">+</button>
+        <input type="file" id="aiaAttachment" accept="image/png,image/jpeg,image/webp,image/gif" hidden onchange="selectDoctorAttachment(this)">
         <input type="text" id="aiaInput" class="aia-input" placeholder="Write your request..." onkeydown="if(event.key==='Enter')aiaSend()">
         <button class="aia-send-btn" onclick="aiaSend()">Send ➤</button>
       </div>
@@ -2805,15 +2801,15 @@ header{display:none!important}
       <div class="arch-layer al-perception">
         <div class="al-icon">⌚</div>
         <div class="al-info">
-          <div class="al-title">Layer 1 — Perception (ESP32-S3 Wristband)</div>
-          <div class="al-desc">Heart rate · SpO2 · Temperature · Accelerometer · FreeRTOS tasks</div>
+          <div class="tl al-title" data-en="Layer 1 — Perception (ESP32-S3 Wristband)" data-fi="Kerros 1 — Havainnointi (ESP32-S3-ranneke)">Layer 1 — Perception (ESP32-S3 Wristband)</div>
+          <div class="tl al-desc" data-en="Heart rate · SpO2 · Temperature · Accelerometer · FreeRTOS tasks" data-fi="Syke · SpO₂ · Lämpötila · Kiihtyvyysanturi · FreeRTOS-tehtävät">Heart rate · SpO2 · Temperature · Accelerometer · FreeRTOS tasks</div>
         </div>
         <div class="al-status al-status-sim" id="archL1Status">Simulated</div>
       </div>
       <div class="arch-layer al-network">
         <div class="al-icon">📶</div>
         <div class="al-info">
-          <div class="al-title">Layer 2 — Network (MQTT / HiveMQ)</div>
+          <div class="tl al-title" data-en="Layer 2 — Network (MQTT / HiveMQ)" data-fi="Kerros 2 — Verkko (MQTT / HiveMQ)">Layer 2 — Network (MQTT / HiveMQ)</div>
           <div class="al-desc">Topic: savonia/healthband/&lt;id&gt;/vitals · WebSocket · JSON payload</div>
         </div>
         <div class="al-status al-status-sim" id="archL2Status">Simulated</div>
@@ -2821,10 +2817,10 @@ header{display:none!important}
       <div class="arch-layer al-application">
         <div class="al-icon">🌐</div>
         <div class="al-info">
-          <div class="al-title">Layer 3 — Application (This Web App)</div>
-          <div class="al-desc">Real-time dashboard · Gemini AI triage · Alert rules · History</div>
+          <div class="tl al-title" data-en="Layer 3 — Application (This Web App)" data-fi="Kerros 3 — Sovellus (tämä verkkosovellus)">Layer 3 — Application (This Web App)</div>
+          <div class="tl al-desc" data-en="Real-time dashboard · Gemini AI triage · Alert rules · History" data-fi="Reaaliaikainen kojelauta · Gemini-arvio · Hälytyssäännöt · Historia">Real-time dashboard · Gemini AI triage · Alert rules · History</div>
         </div>
-        <div class="al-status al-status-active">Active</div>
+        <div class="tl al-status al-status-active" data-en="Active" data-fi="Aktiivinen">Active</div>
       </div>
     </div>
   </div>
@@ -2832,17 +2828,17 @@ header{display:none!important}
   <!-- Live Vitals Display (dark band) -->
   <div class="dev-band">
     <div class="dev-title">⌚ HealthBand Simulator <span style="font-size:11px;font-weight:500;opacity:.6;margin-left:4px">v1.0 · ESP32-S3</span></div>
-    <div class="dev-subtitle">Virtual wristband — no hardware required · Same JSON format as physical device</div>
+    <div class="tl dev-subtitle" data-en="Virtual wristband — no hardware required · Same JSON format as physical device" data-fi="Virtuaalinen ranneke — laitetta ei tarvita · Sama JSON-muoto kuin fyysisessä laitteessa">Virtual wristband — no hardware required · Same JSON format as physical device</div>
     <div class="dev-status-row">
       <div class="dev-status-pill" id="devStatusPill" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7)">
         <div class="dev-dot"></div>
-        <span id="devStatusText">Device off</span>
+        <span id="devStatusText" data-en="Device off" data-fi="Laite ei ole käynnissä">Device off</span>
       </div>
       <div class="mqtt-badge" id="mqttBadge" style="display:none">📡 MQTT · savonia/healthband/SIM001/vitals</div>
     </div>
     <div class="vitals-live">
       <div class="vl-box" id="vlHR">
-        <div class="vl-label">Heart Rate</div>
+        <div class="tl vl-label" data-en="Heart Rate" data-fi="Syke">Heart Rate</div>
         <div class="vl-val" id="lvHR">—</div>
         <div class="vl-unit">bpm</div>
         <div class="vl-status" id="lvHR-s"></div>
@@ -2854,13 +2850,13 @@ header{display:none!important}
         <div class="vl-status" id="lvSpO2-s"></div>
       </div>
       <div class="vl-box" id="vlTemp">
-        <div class="vl-label">Temp</div>
+        <div class="tl vl-label" data-en="Temp" data-fi="Lämpötila">Temp</div>
         <div class="vl-val" id="lvTemp">—</div>
         <div class="vl-unit">°C</div>
         <div class="vl-status" id="lvTemp-s"></div>
       </div>
       <div class="vl-box" id="vlAcc">
-        <div class="vl-label">Accel (g)</div>
+        <div class="tl vl-label" data-en="Accel (g)" data-fi="Kiihtyvyys (g)">Accel (g)</div>
         <div class="vl-val" id="lvAcc">—</div>
         <div class="vl-unit">m/s²</div>
         <div class="vl-status" id="lvAcc-s"></div>
@@ -2873,15 +2869,15 @@ header{display:none!important}
         <div style="display:flex;gap:4px">
           <button class="dv-ctab active" id="dvTab-hr" onclick="dvSwitchChart('hr',this)" style="padding:2px 9px;border-radius:5px;border:none;font-size:10.5px;font-weight:600;cursor:pointer;background:rgba(0,229,176,0.2);color:#00e5b0">HR</button>
           <button class="dv-ctab" id="dvTab-spo2" onclick="dvSwitchChart('spo2',this)" style="padding:2px 9px;border-radius:5px;border:none;font-size:10.5px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)">SpO₂</button>
-          <button class="dv-ctab" id="dvTab-temp" onclick="dvSwitchChart('temp',this)" style="padding:2px 9px;border-radius:5px;border:none;font-size:10.5px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)">Temp</button>
+          <button class="tl dv-ctab" id="dvTab-temp" onclick="dvSwitchChart('temp',this)" style="padding:2px 9px;border-radius:5px;border:none;font-size:10.5px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)" data-en="Temp" data-fi="Lämpötila">Temp</button>
         </div>
       </div>
       <div style="position:relative;height:90px"><canvas id="deviceTrendChart"></canvas></div>
     </div>
     <div class="dev-actions">
-      <button class="dev-action-btn btn-start-sim" id="btnStartSim" onclick="startSimulator()">▶ Start Device</button>
-      <button class="dev-action-btn btn-stop-sim" id="btnStopSim" onclick="stopSimulator()" style="display:none">⏹ Stop Device</button>
-      <button class="dev-action-btn btn-send-once" onclick="sendOnce()">📤 Send One Reading</button>
+      <button class="dev-action-btn btn-start-sim" id="btnStartSim" onclick="startSimulator()">▶ <span class="tl" data-en="Start Device" data-fi="Käynnistä laite">Start Device</span></button>
+      <button class="dev-action-btn btn-stop-sim" id="btnStopSim" onclick="stopSimulator()" style="display:none">⏹ <span class="tl" data-en="Stop Device" data-fi="Pysäytä laite">Stop Device</span></button>
+      <button class="dev-action-btn btn-send-once" onclick="sendOnce()">📤 <span class="tl" data-en="Send One Reading" data-fi="Lähetä yksi mittaus">Send One Reading</span></button>
     </div>
   </div>
 
@@ -2920,11 +2916,11 @@ header{display:none!important}
     <!-- Scenario Buttons -->
     <div style="margin-top:14px;margin-bottom:8px;font-size:12px;font-weight:600;color:var(--text2);">⚡ Quick scenarios — FreeRTOS AlarmTask triggers</div>
     <div class="scenario-row">
-      <button class="sc-btn sc-normal" onclick="setScenario('normal')">✅ Normal</button>
-      <button class="sc-btn sc-fever" onclick="setScenario('fever')">🤒 Fever</button>
-      <button class="sc-btn sc-tachy" onclick="setScenario('tachy')">💓 Tachycardia</button>
-      <button class="sc-btn sc-lowox" onclick="setScenario('lowox')">🫁 Low Oxygen</button>
-      <button class="sc-btn sc-fall" onclick="setScenario('fall')">⚠️ Fall Detected</button>
+      <button class="sc-btn sc-normal" onclick="setScenario('normal')">✅ <span class="tl" data-en="Normal" data-fi="Normaali">Normal</span></button>
+      <button class="sc-btn sc-fever" onclick="setScenario('fever')">🤒 <span class="tl" data-en="Fever" data-fi="Kuume">Fever</span></button>
+      <button class="sc-btn sc-tachy" onclick="setScenario('tachy')">💓 <span class="tl" data-en="Tachycardia" data-fi="Takykardia">Tachycardia</span></button>
+      <button class="sc-btn sc-lowox" onclick="setScenario('lowox')">🫁 <span class="tl" data-en="Low Oxygen" data-fi="Matala happisaturaatio">Low Oxygen</span></button>
+      <button class="sc-btn sc-fall" onclick="setScenario('fall')">⚠️ <span class="tl" data-en="Fall Detected" data-fi="Kaatuminen havaittu">Fall Detected</span></button>
     </div>
   </div>
 
@@ -2932,15 +2928,15 @@ header{display:none!important}
   <div class="mqtt-panel">
     <div class="mqtt-panel-title">📡 MQTT Broker Connection <span style="font-size:10px;font-weight:500;color:var(--text2)">(Real WebSocket · HiveMQ Public)</span></div>
     <div class="mqtt-conn-row">
-      <div class="mqtt-conn-pill mqtt-pill-off" id="mqttConnPill">⬤ Disconnected</div>
-      <button class="mqtt-btn mqtt-btn-connect" id="mqttBtnConnect" onclick="mqttConnect()">🔌 Connect to Broker</button>
-      <button class="mqtt-btn mqtt-btn-disconnect" id="mqttBtnDisconnect" onclick="mqttDisconnect()" style="display:none">✕ Disconnect</button>
+      <div class="mqtt-conn-pill mqtt-pill-off" id="mqttConnPill" data-en="⬤ Disconnected" data-fi="⬤ Ei yhteyttä">⬤ Disconnected</div>
+      <button class="mqtt-btn mqtt-btn-connect" id="mqttBtnConnect" onclick="mqttConnect()">🔌 <span class="tl" data-en="Connect to Broker" data-fi="Yhdistä välittäjään">Connect to Broker</span></button>
+      <button class="mqtt-btn mqtt-btn-disconnect" id="mqttBtnDisconnect" onclick="mqttDisconnect()" style="display:none">✕ <span class="tl" data-en="Disconnect" data-fi="Katkaise yhteys">Disconnect</span></button>
       <span class="mqtt-msgs-received" id="mqttMsgCount"></span>
     </div>
     <div class="mqtt-broker-info">
       🌐 <strong>Broker:</strong> wss://broker.hivemq.com:8884/mqtt &nbsp;·&nbsp;
       📂 <strong>Publish:</strong> savonia/healthband/SIM001/vitals &nbsp;·&nbsp;
-      📥 <strong>Subscribe:</strong> savonia/healthband/# &nbsp;·&nbsp;
+      📥 <strong>Subscribe:</strong> savonia/healthband/+/vitals &nbsp;·&nbsp;
       🔒 <strong>Data:</strong> Synthetic only — no real patient data
     </div>
   </div>
@@ -2948,10 +2944,10 @@ header{display:none!important}
   <!-- MQTT Message Log -->
   <div class="card">
     <h2>📋 <span class="tl" data-en="MQTT Message Log" data-fi="MQTT-viestiloki">MQTT Message Log</span>
-      <button onclick="clearDevLog()" class="btn btn-ghost btn-sm" style="margin-left:auto">Clear</button>
+      <button onclick="clearDevLog()" class="tl btn btn-ghost btn-sm" style="margin-left:auto" data-en="Clear" data-fi="Tyhjennä">Clear</button>
     </h2>
     <div class="dev-log" id="devLog" aria-live="polite" aria-label="Device message log">
-      <span style="color:var(--text2);font-style:italic">Device not started. Press ▶ Start Device to begin simulation.</span>
+      <span style="color:var(--text2);font-style:italic" class="tl" data-en="Device not started. Press ▶ Start Device to begin simulation." data-fi="Laite ei ole käynnissä. Aloita simulaatio valitsemalla ▶ Käynnistä laite.">Device not started. Press ▶ Start Device to begin simulation.</span>
     </div>
     <div style="margin-top:10px;font-size:11px;color:var(--text2);line-height:1.6">
       📡 <strong>MQTT Broker:</strong> HiveMQ Public (wss://broker.hivemq.com:8884/mqtt)<br>
@@ -3111,12 +3107,11 @@ const HEALTH_TIPS=[
 ];
 
 // GEMINI MODEL — update here to change everywhere
-const GEMINI_MODEL='gemini-3.5-flash-lite';
 
 // STATE
-let selectedAreas=new Set(),selectedSymptoms=new Set(),selectedSeverity='',currentMode='ai',geminiApiKey='',history=[],currentMeds=[],isListening=false,recognition=null,photoDataUrl='',lastResult=null,reminders=[],lang='en',tempUnitC=true,isPaediatric=false,activeAid='',alertLog=[],alertFilter='all';
+let selectedAreas=new Set(),selectedSymptoms=new Set(),selectedSeverity='',currentMode='ai',history=[],currentMeds=[],isListening=false,recognition=null,photoDataUrl='',lastResult=null,reminders=[],lang='en',tempUnitC=true,isPaediatric=false,activeAid='',alertLog=[],alertFilter='all';
 try{history=JSON.parse(localStorage.getItem('shv6')||'[]');}catch(e){}
-try{const _a='AQ.Ab8RN6I',_b='MTWBlKk6f',_c='odwehxCgp',_d='L_2t0Pi_K',_e='Z8uJgXkRI',_f='23xk30Q';geminiApiKey=localStorage.getItem('geminiKey')||[_a,_b,_c,_d,_e,_f].join('');}catch(e){const _a='AQ.Ab8RN6I',_b='MTWBlKk6f',_c='odwehxCgp',_d='L_2t0Pi_K',_e='Z8uJgXkRI',_f='23xk30Q';geminiApiKey=[_a,_b,_c,_d,_e,_f].join('');}
+try{localStorage.removeItem('geminiKey');}catch(e){}
 try{reminders=JSON.parse(localStorage.getItem('shReminders')||'[]');}catch(e){}
 try{lang=localStorage.getItem('shLang')||'en';}catch(e){}
 try{const dark=localStorage.getItem('shDark');if(dark==='1')document.documentElement.setAttribute('data-theme','dark');}catch(e){}
@@ -3125,7 +3120,8 @@ try{const dark=localStorage.getItem('shDark');if(dark==='1')document.documentEle
 function toggleLang(){lang=lang==='en'?'fi':'en';localStorage.setItem('shLang',lang);applyLang();const lbl=document.getElementById('langBtnLabel');if(lbl)lbl.textContent=lang==='en'?'🇫🇮 Suomi':'🇬🇧 English';const flg=document.getElementById('langFlagIcon');if(flg)flg.textContent=lang==='en'?'🇫🇮':'🇬🇧';const old=document.getElementById('langBtnOld');if(old)old.textContent=lang==='en'?'🇫🇮 Suomi':'🇬🇧 English';// update topbar title for current tab
 const curTab=document.querySelector('.tab-panel.active');if(curTab){const tid=curTab.id.replace('tab-','');const titles=TAB_TITLES[tid];const tb=document.getElementById('topbarTitle');if(titles&&tb)tb.innerHTML='<span>HealthBand</span>'+(lang==='fi'?titles.fi:titles.en);}}
 function applyLang(){
-  document.querySelectorAll('.tl').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)el.textContent=t;});
+  initDark();
+  document.querySelectorAll('.tl, #devStatusText, #mqttConnPill').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)el.textContent=t;});
   if(lang==='fi'){document.documentElement.lang='fi';document.getElementById('app-title').textContent='AI Terveysoireiden Tarkistin';document.getElementById('app-subtitle').textContent='Älykäs lääketieteellinen arviointi · 30+ tilaa · 200+ oiretta';}
   else{document.documentElement.lang='en';document.getElementById('app-title').textContent='AI HealthBand';document.getElementById('app-subtitle').textContent='Intelligent Health Monitoring &amp; AI Assistance · IoT · ESP32-S3 · MQTT';}
   buildBodyParts();buildSymPanels();
@@ -3133,8 +3129,8 @@ function applyLang(){
 function tl(enText,fiText){return lang==='fi'?fiText:enText;}
 
 // DARK MODE
-function toggleDark(){const html=document.documentElement,isDark=html.getAttribute('data-theme')==='dark';html.setAttribute('data-theme',isDark?'light':'dark');const lbl=document.getElementById('darkBtnLabel');if(lbl)lbl.textContent=isDark?'Dark Mode':'Light Mode';try{localStorage.setItem('shDark',isDark?'0':'1');}catch(e){}}
-function initDark(){if(document.documentElement.getAttribute('data-theme')==='dark')document.getElementById('darkBtn').textContent='☀️';}
+function toggleDark(){const html=document.documentElement,isDark=html.getAttribute('data-theme')==='dark';html.setAttribute('data-theme',isDark?'light':'dark');const lbl=document.getElementById('darkBtnLabel');if(lbl)lbl.textContent=isDark?tl('Dark Mode','Tumma tila'):tl('Light Mode','Vaalea tila');try{localStorage.setItem('shDark',isDark?'0':'1');}catch(e){}}
+function initDark(){const dark=document.documentElement.dataset.theme==='dark';document.getElementById('darkBtnOld').textContent=dark?'☀️':'🌙';document.getElementById('darkBtnLabel').textContent=dark?tl('Light Mode','Vaalea tila'):tl('Dark Mode','Tumma tila');}
 
 // TEMP UNIT
 function toggleTempUnit(){
@@ -3207,18 +3203,13 @@ function setMode(mode){
   document.getElementById('btnAI').className='mt-btn'+(mode==='ai'?' active-ai':'');
   document.getElementById('btnOffline').setAttribute('aria-pressed',mode==='offline');
   document.getElementById('btnAI').setAttribute('aria-pressed',mode==='ai');
-  // Only show the API row if switching to AI mode AND there is no key at all
-  const apiRow=document.getElementById('apiRow');
-  if(apiRow)apiRow.style.display=(mode==='ai'&&!geminiApiKey)?'flex':'none';
-  if(mode==='ai'&&geminiApiKey){const inp=document.getElementById('apiKeyInput');if(inp)inp.value='•'.repeat(20);}
   const ms=document.getElementById('modeStatus'),mst=document.getElementById('modeStatusText');
   if(mode==='offline'){ms.className='mode-status ms-offline';mst.textContent=tl('Offline mode','Offline-tila');}
-  else{ms.className='mode-status ms-ai';mst.textContent=geminiApiKey?tl('Gemini AI ready ✓','Gemini AI valmis ✓'):tl('Enter API key','Syötä API-avain');}
+  else{ms.className='mode-status ms-ai';mst.textContent=tl('Gemini AI','Gemini AI');}
   const goBtn=document.getElementById('goBtn'),btnTxt=document.getElementById('btnTxt');
   if(mode==='ai'){goBtn.classList.add('ai-mode');btnTxt.textContent='✨ '+tl('Analyze with Gemini AI','Analysoi Gemini AI:lla');}
   else{goBtn.classList.remove('ai-mode');btnTxt.textContent='🧠 '+tl('Analyze My Symptoms','Analysoi oireeni');}
 }
-function saveApiKey(){const val=document.getElementById('apiKeyInput').value.trim();if(!val||val.includes('•')){showAlert(tl('Please enter your Gemini API key','Syötä Gemini API-avain'),'error');return;}geminiApiKey=val;try{localStorage.setItem('geminiKey',val);}catch(e){}document.getElementById('apiKeyInput').value='•'.repeat(20);document.getElementById('modeStatusText').textContent=tl('Gemini AI ready ✓','Gemini AI valmis ✓');showAlert('✅ '+tl('Gemini API key saved!','Gemini API-avain tallennettu!'),'success');}
 
 // PAEDIATRIC
 function onAgeChange(){
@@ -3681,17 +3672,21 @@ function autoSelectFromText(text){
 // PHOTO
 function handlePhoto(e){const file=e.target.files[0];if(file)loadPhotoFile(file);}
 function handleDrop(e){e.preventDefault();document.getElementById('photoZone').classList.remove('drag');const file=e.dataTransfer.files[0];if(file&&file.type.startsWith('image/'))loadPhotoFile(file);}
-function loadPhotoFile(file){const reader=new FileReader();reader.onload=(ev)=>{photoDataUrl=ev.target.result;const preview=document.getElementById('photoPreview');preview.src=photoDataUrl;preview.style.display='block';document.getElementById('photoPlaceholder').style.display='none';document.getElementById('photoControls').style.display='block';document.getElementById('photoResult').style.display='none';};reader.readAsDataURL(file);}
+function loadPhotoFile(file){if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=(ev)=>{photoDataUrl=ev.target.result;const preview=document.getElementById('photoPreview');preview.src=photoDataUrl;preview.style.display='block';document.getElementById('photoPlaceholder').style.display='none';document.getElementById('photoControls').style.display='block';document.getElementById('photoResult').style.display='none';};reader.readAsDataURL(file);}
 function clearPhoto(){photoDataUrl='';document.getElementById('photoPreview').style.display='none';document.getElementById('photoPlaceholder').style.display='block';document.getElementById('photoControls').style.display='none';document.getElementById('photoResult').style.display='none';document.getElementById('photoInput').value='';}
 async function analyzePhoto(){
   if(!photoDataUrl){showAlert(tl('Please upload a photo first','Lataa kuva ensin'),'error');return;}
-  if(!geminiApiKey){showAlert(tl('Gemini AI mode required. Add your API key.','Gemini AI-tila vaaditaan. Lisää API-avain.'),'error');return;}
+  const [metadata,base64]=photoDataUrl.split(',',2);
+  const mimeType=metadata.slice(5).split(';')[0];
+  if(!['image/png','image/jpeg','image/webp','image/gif'].includes(mimeType)||base64.length>Math.ceil(2*1024*1024/3)*4){
+    showAlert(tl('Choose a supported image under 2 MB.','Valitse tuettu kuvatiedosto, jonka koko on alle 2 Mt.'),'error');
+    return;
+  }
   const btn=document.getElementById('photoAnalyzeTxt'),spin=document.getElementById('photoSpin');
   btn.textContent=tl('Analyzing...','Analysoidaan...');spin.style.display='block';
   try{
-    const base64=photoDataUrl.split(',')[1],mimeType=photoDataUrl.split(';')[0].split(':')[1];
     const prompt=`You are a medical AI assistant analyzing a skin photo. Provide a helpful, structured assessment.\n\nAnalyze this skin image and provide:\n1. What you observe visually (color, texture, pattern, distribution)\n2. 2-3 possible conditions this could represent, with brief explanations\n3. Urgency level: low / medium / high\n4. Recommended action (home care, see GP, see dermatologist urgently, go to ER)\n5. Any red flag signs to watch for\n\nBe clear, helpful, and use simple language. State clearly this is NOT a diagnosis.`;
-    const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${geminiApiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:mimeType,data:base64}}]}],generationConfig:{temperature:0.2,maxOutputTokens:500}})});
+    const response=await requestGemini('skin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:mimeType,data:base64}}]}],generationConfig:{temperature:0.2,maxOutputTokens:500}})});
     if(!response.ok){const err=await response.json();throw new Error(err.error?.message||'API error');}
     const data=await response.json(),text=data.candidates?.[0]?.content?.parts?.[0]?.text||'No response received.';
     const result=document.getElementById('photoResult');result.style.display='block';result.innerHTML=`<div style="font-size:12.5px;font-weight:800;color:#4338ca;margin-bottom:9px">✨ Gemini Vision Analysis</div><div style="font-size:13px;line-height:1.75;white-space:pre-wrap">${escHtml(text)}</div>`;
@@ -3699,6 +3694,19 @@ async function analyzePhoto(){
     const result=document.getElementById('photoResult');result.style.display='block';result.style.cssText='background:var(--red-light);border:1.5px solid var(--red-border);border-radius:12px;padding:13px;margin-top:11px;display:block';
     result.innerHTML=`<div style="color:var(--red);font-weight:700">⚠️ ${tl('Analysis failed:','Analyysi epäonnistui:')} ${escHtml(err.message)}</div>`;
   }finally{btn.textContent=tl('✨ Analyze with Gemini Vision','✨ Analysoi Gemini Visionilla');spin.style.display='none';}
+}
+
+// Send AI requests through the same-origin function. The browser never holds an API key.
+let aiDataSharingAccepted=false;
+function requestGemini(feature,options){
+  if(!aiDataSharingAccepted){
+    aiDataSharingAccepted=confirm(tl(
+      'AI requests send your prompt and any relevant health context or selected image to Google Gemini. Continue for this session?',
+      'Tekoälypyyntö lähettää viestisi ja mahdolliset terveystiedot tai valitun kuvan Google Geminille. Jatketaanko tämän istunnon ajan?'
+    ));
+    if(!aiDataSharingAccepted)throw new Error(tl('AI data sharing cancelled.','Tekoälytietojen jakaminen peruttu.'));
+  }
+  return fetch('/api/gemini',{...options,body:JSON.stringify({feature,...JSON.parse(options.body)})});
 }
 
 // SHARE REPORT
@@ -3806,7 +3814,7 @@ function runBuiltIn(){
 async function getGeminiAnalysis(r,age,sex,dur){
   const symList=[...selectedSymptoms].join(', '),extra=document.getElementById('extra').value;
   const prompt=`You are a medical AI assistant. Provide a brief, helpful, empathetic health assessment.\n\nPatient: Age ${age||'unknown'}, Sex: ${sex||'unknown'}, Duration: ${dur}, Severity: ${selectedSeverity||'unknown'}\nSymptoms: ${symList}\nExtra: ${extra||'none'}\nBuilt-in analysis: ${r.conditions.map(c=>c.name).join(', ')} | Overall: ${r.severity}\n\nProvide in 150 words:\n1. Brief personalized analysis\n2. One key red flag to watch for\n3. Single most important action for TODAY\n\nStart directly — no preamble.`;
-  const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${geminiApiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.3,maxOutputTokens:300}})});
+  const response=await requestGemini('symptoms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.3,maxOutputTokens:300}})});
   if(!response.ok){const e=await response.json();throw new Error(e.error?.message||'API error');}
   const data=await response.json();return data.candidates?.[0]?.content?.parts?.[0]?.text||'';
 }
@@ -3929,7 +3937,6 @@ function displayRedFlag(flag){
 async function analyze(){
   const age=document.getElementById('age').value,sex=document.getElementById('sex').value,dur=document.getElementById('dur').value;
   if(selectedSymptoms.size===0){showAlert(tl('Please select at least one symptom first!','Valitse vähintään yksi oire ensin!'),'error');return;}
-  if(currentMode==='ai'&&!geminiApiKey){showAlert(tl('Please enter your Gemini API key first.','Syötä ensin Gemini API-avain.'),'error');return;}
   const goBtn=document.getElementById('goBtn'),btnTxt=document.getElementById('btnTxt');
   goBtn.disabled=true;btnTxt.textContent=currentMode==='ai'?'✨ '+tl('Getting AI analysis...','Haetaan AI-analyysiä...'):'🧠 '+tl('Analyzing...','Analysoidaan...');
   document.getElementById('spinEl').style.display='block';
@@ -4029,15 +4036,15 @@ function chkAutofillVitals(){
   const temp=(typeof lastTemp!=='undefined'&&lastTemp>0)?lastTemp:null;
   const sbp=(typeof lastSBP!=='undefined'&&lastSBP>0)?lastSBP:null;
   const dbp=(typeof lastDBP!=='undefined'&&lastDBP>0)?lastDBP:null;
-  if(temp){const el=document.getElementById('v2-temp');if(el)el.value=temp;}
-  if(hr){const el=document.getElementById('v2-hr');if(el)el.value=hr;}
-  if(sbp&&dbp){const sb=document.getElementById('v2-sbp');const db=document.getElementById('v2-dbp');if(sb)sb.value=sbp;if(db)db.value=dbp;}
-  if(spo2){const el=document.getElementById('v2-spo2');if(el)el.value=spo2;}
+  fillDeviceVital('v-', 'temp', temp&&displayDeviceTemperature(temp));
+  fillDeviceVital('v-', 'hr', hr);
+  fillDeviceVital('v-', 'bp', sbp&&dbp&&`${sbp}/${dbp}`);
+  fillDeviceVital('v-', 'spo2', spo2);
   // flash confirmation
   const btn=document.getElementById('chkFillBtn');
   if(btn){btn.textContent='✓ Filled!';btn.style.background='var(--green)';setTimeout(()=>{btn.textContent='↓ Fill from device';btn.style.background='var(--primary)';},1800);}
   // scroll to step 2 card
-  const vitCard=document.getElementById('v2-temp')?.closest('.card');
+  const vitCard=document.getElementById('v-temp')?.closest('.card');
   if(vitCard)vitCard.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
@@ -4738,20 +4745,20 @@ function gdprDeleteAll(){
     localStorage.removeItem('shLang');
     localStorage.removeItem('shDark');
   }catch(e){}
-  history=[];reminders=[];geminiApiKey='';
+  history=[];reminders=[];
   renderDashboard();renderHistory();renderReminders();
   showAlert('🗑️ '+tl('All data deleted. Your device is clean.','Kaikki tiedot poistettu. Laitteesi on puhdas.'),'success');
 }
 
 function gdprShowStorage(){
-  const keys=['shv6','geminiKey','shReminders','shLang','shDark'];
+  const keys=['shv6','shReminders','shLang','shDark','shSidebarCollapsed'];
   let total=0;
   const rows=keys.map(k=>{
     try{
       const val=localStorage.getItem(k)||'';
       const bytes=new Blob([val]).size;
       total+=bytes;
-      return`<tr><td style="font-family:monospace;font-size:11px;padding:4px 8px">${escHtml(k)}</td><td style="padding:4px 8px;text-align:right">${bytes>0?bytes+' B':'—'}</td><td style="padding:4px 8px;color:var(--text2);font-size:11px">${k==='shv6'?tl('Health history','Terveyshistoria'):k==='geminiKey'?tl('API key (hashed)','API-avain (hajautettu)'):k==='shReminders'?tl('Medication reminders','Lääkemuistutukset'):k==='shLang'?tl('Language pref','Kielivalinta'):tl('Dark mode pref','Tummavaihtoehtovalinta')}</td></tr>`;
+      return`<tr><td style="font-family:monospace;font-size:11px;padding:4px 8px">${escHtml(k)}</td><td style="padding:4px 8px;text-align:right">${bytes>0?bytes+' B':'—'}</td><td style="padding:4px 8px;color:var(--text2);font-size:11px">${k==='shv6'?tl('Health history','Terveyshistoria'):k==='shReminders'?tl('Medication reminders','Lääkemuistutukset'):k==='shLang'?tl('Language pref','Kielivalinta'):k==='shDark'?tl('Dark mode pref','Tummavaihtoehtovalinta'):tl('Sidebar preference','Sivupalkin asetus')}</td></tr>`;
     }catch(e){return'';}
   }).join('');
   const html=`<div style="margin-top:12px;border:1.5px solid var(--border);border-radius:10px;overflow:hidden">
@@ -4863,14 +4870,12 @@ function updateLiveDials(vals){
   if(chkPanel&&chkPanel.classList.contains('active'))chkRefreshHeroStrip();
   // push to monitoring history + refresh monitoring tab
   if(typeof onMonitoringData==='function')onMonitoringData(hr,spo2,temp,acc);
-  // fire vital alerts into alert center
-  (function(){
-    if(hr>0&&(hr<60||hr>100))if(typeof pushAlert==='function')pushAlert('warning','💓',tl(`Heart Rate ${hr} bpm – outside normal range`,`Syke ${hr} bpm – normaaliarvon ulkopuolella`));
-    if(spo2>0&&spo2<95)if(typeof pushAlert==='function')pushAlert('critical','🫁',tl(`SpO₂ ${spo2}% – critically low`,`SpO₂ ${spo2}% – kriittisen matala`));
-    else if(spo2>0&&spo2<97)if(typeof pushAlert==='function')pushAlert('warning','🫁',tl(`SpO₂ ${spo2}% – slightly low`,`SpO₂ ${spo2}% – hieman matala`));
-    if(temp>0&&temp>=38.5)if(typeof pushAlert==='function')pushAlert('critical','🌡️',tl(`Temp ${temp}°C – fever detected`,`Lämpö ${temp}°C – kuumetta havaittu`));
-    else if(temp>0&&temp>=37.5)if(typeof pushAlert==='function')pushAlert('warning','🌡️',tl(`Temp ${temp}°C – slightly elevated`,`Lämpö ${temp}°C – hieman koholla`));
-  })();
+  if(hr>0&&(hr<60||hr>100))pushAlert('warning','💓',tl(`Heart Rate ${hr} bpm – outside normal range`,`Syke ${hr} bpm – normaaliarvon ulkopuolella`));
+  if(spo2>0&&spo2<95)pushAlert('critical','🫁',tl(`SpO₂ ${spo2}% – critically low`,`SpO₂ ${spo2}% – kriittisen matala`));
+  else if(spo2>0&&spo2<97)pushAlert('warning','🫁',tl(`SpO₂ ${spo2}% – slightly low`,`SpO₂ ${spo2}% – hieman matala`));
+  if(temp>=38.5)pushAlert('critical','🌡️',tl(`Temp ${temp}°C – fever detected`,`Lämpö ${temp}°C – kuumetta havaittu`));
+  else if(temp>=37.5)pushAlert('warning','🌡️',tl(`Temp ${temp}°C – slightly elevated`,`Lämpö ${temp}°C – hieman koholla`));
+  if(acc>25)pushAlert('critical','⚠️',tl('Possible fall detected','Mahdollinen kaatuminen havaittu'));
 }
 
 // --- Vitals Gauge Rings ---
@@ -4902,18 +4907,27 @@ function vgRefresh(){
   const st=document.getElementById('vgSyncTime');
   if(st)st.textContent=lastMsgTime?(tl('Last sync:','Viimeksi:')+' '+lastMsgTime):tl('No device connected','Ei laitetta yhdistetty');
 }
+function displayDeviceTemperature(celsius){
+  return (tempUnitC?celsius:celsius*9/5+32).toFixed(1);
+}
+function fillDeviceVital(prefix,id,value){
+  if(!value)return;
+  const input=document.getElementById(prefix+id);
+  input.value=value;
+  input.dispatchEvent(new Event('input'));
+}
 function vgAutofill(){
-  if(lastHR>0){const el=document.getElementById('v2-hr');if(el){el.value=lastHR;el.dispatchEvent(new Event('input'));}}
-  if(lastSpO2>0){const el=document.getElementById('v2-spo2');if(el){el.value=lastSpO2;el.dispatchEvent(new Event('input'));}}
-  if(lastTemp>0){const el=document.getElementById('v2-temp');if(el){el.value=lastTemp.toFixed(1);el.dispatchEvent(new Event('input'));}}
-  if(lastSBP>0&&lastDBP>0){const el=document.getElementById('v2-bp');if(el){el.value=lastSBP+'/'+lastDBP;el.dispatchEvent(new Event('input'));}}
+  fillDeviceVital('v2-', 'temp', lastTemp&&displayDeviceTemperature(lastTemp));
+  fillDeviceVital('v2-', 'hr', lastHR);
+  fillDeviceVital('v2-', 'spo2', lastSpO2);
+  fillDeviceVital('v2-', 'bp', lastSBP&&lastDBP&&`${lastSBP}/${lastDBP}`);
 }
 
-// --- Device tab live trend chart ---
 let dvChartInstance=null,dvChartMetric='hr';
 function dvSwitchChart(metric,btn){
   dvChartMetric=metric;
   document.querySelectorAll('.dv-ctab').forEach(b=>{
+    b.classList.toggle('active',b===btn);
     b.style.background='rgba(255,255,255,0.08)';b.style.color='rgba(255,255,255,0.5)';
   });
   if(btn){const c={hr:'rgba(0,229,176,0.2)',spo2:'rgba(0,207,255,0.2)',temp:'rgba(251,191,36,0.2)'};const t={hr:'#00e5b0',spo2:'#00cfff',temp:'#fbbf24'};btn.style.background=c[metric]||c.hr;btn.style.color=t[metric]||t.hr;}
@@ -4972,6 +4986,7 @@ function buildMqttPayload(vals){
     device_id:DEVICE_ID,
     ts:new Date().toISOString(),
     firmware:'1.0.0',
+    ...(mqttClient?.options.clientId?{sender_id:mqttClient.options.clientId}:{}),
     vitals:{
       heart_rate_bpm:vals.hr,
       spo2_pct:vals.spo2,
@@ -5062,7 +5077,7 @@ function startSimulator(){
   document.getElementById('btnStartSim').style.display='none';
   document.getElementById('btnStopSim').style.display='inline-flex';
   document.getElementById('devStatusPill').className='dev-status-pill dev-pill-on';
-  document.getElementById('devStatusText').textContent='● Device running (2s interval)';
+  setDeviceText('devStatusText','● Device running (2s interval)','● Laite käynnissä (2 s välein)');
   document.getElementById('mqttBadge').style.display='inline-flex';
   document.getElementById('archL1Status').textContent='● Running';
   document.getElementById('archL2Status').textContent=mqttConnected?'● Live':'● Simulated';
@@ -5081,7 +5096,7 @@ function stopSimulator(){
   document.getElementById('btnStartSim').style.display='inline-flex';
   document.getElementById('btnStopSim').style.display='none';
   document.getElementById('devStatusPill').className='dev-status-pill dev-pill-off';
-  document.getElementById('devStatusText').textContent='Device stopped';
+  setDeviceText('devStatusText','Device stopped','Laite pysäytetty');
   document.getElementById('mqttBadge').style.display='none';
   document.getElementById('archL1Status').textContent='Simulated';
   document.getElementById('archL2Status').textContent=mqttConnected?'● Connected':'Simulated';
@@ -5122,9 +5137,9 @@ function setScenario(key){
   appendLog(`🎬 Scenario loaded: ${s.label}`,'log-ok');
   if(key==='fall'){
     document.getElementById('devStatusPill').className='dev-status-pill dev-pill-fall';
-    document.getElementById('devStatusText').textContent='🚨 FALL DETECTED';
+    setDeviceText('devStatusText','🚨 FALL DETECTED','🚨 KAATUMINEN HAVAITTU');
     setTimeout(()=>{
-      if(simRunning){document.getElementById('devStatusPill').className='dev-status-pill dev-pill-on';document.getElementById('devStatusText').textContent='● Device running (2s interval)';}
+      if(simRunning){document.getElementById('devStatusPill').className='dev-status-pill dev-pill-on';setDeviceText('devStatusText','● Device running (2s interval)','● Laite käynnissä (2 s välein)');}
     },4000);
   }
   if(simRunning)sendOnce();
@@ -5134,15 +5149,22 @@ function setScenario(key){
 const MQTT_BROKER_URL='wss://broker.hivemq.com:8884/mqtt';
 const MQTT_TOPIC_VITALS=`savonia/healthband/${DEVICE_ID}/vitals`;
 const MQTT_TOPIC_EVENTS=`savonia/healthband/${DEVICE_ID}/events`;
-const MQTT_TOPIC_SUB='savonia/healthband/#';
+const MQTT_TOPIC_SUB='savonia/healthband/+/vitals';
 
 let mqttClient=null,mqttConnected=false,mqttMsgsSent=0,mqttMsgsRecv=0;
 
+function setDeviceText(id,en,fi){
+  const element=document.getElementById(id);
+  element.dataset.en=en;
+  element.dataset.fi=fi;
+  element.textContent=tl(en,fi);
+}
 function mqttSetPill(state,text){
   const pill=document.getElementById('mqttConnPill');
   if(!pill)return;
   pill.className='mqtt-conn-pill '+(state==='on'?'mqtt-pill-on':state==='connecting'?'mqtt-pill-connecting':'mqtt-pill-off');
-  pill.textContent=text;
+  const labels={off:'⬤ Ei yhteyttä',connecting:'⟳ Yhdistetään…',on:'● Yhdistetty'};
+  setDeviceText('mqttConnPill',text,labels[state]);
 }
 
 function mqttConnect(){
@@ -5219,7 +5241,9 @@ function mqttConnect(){
 
       // Always update live dials from incoming MQTT (real device takes priority)
       if(hr||spo2||temp){
-        updateLiveDials({hr,spo2,temp,acc});
+        [hr,spo2,temp,acc]=[hr,spo2,temp,acc].map(value=>typeof value==='number'&&Number.isFinite(value)?value:0);
+        if(!hr&&!spo2&&!temp)return;
+        if(payload.sender_id!==clientId)updateLiveDials({hr,spo2,temp,acc});
         // Show "Live from Wokwi" badge if data is from a real/external device
         const isExternal=(devId!==DEVICE_ID)||(source==='Wokwi/HW');
         const badge=document.getElementById('mqttBadge');
@@ -5283,8 +5307,10 @@ function mqttCleanup(){
 function mqttPublish(topic,payload){
   if(!mqttConnected||!mqttClient)return false;
   try{
-    mqttClient.publish(topic,JSON.stringify(payload),{qos:0,retain:false});
-    mqttMsgsSent++;
+    mqttClient.publish(topic,JSON.stringify(payload),{qos:1,retain:false},err=>{
+      if(err)appendLog('⚠️ Publish error: '+String(err),'log-warn');
+      else mqttMsgsSent++;
+    });
     return true;
   }catch(e){
     appendLog('⚠️ Publish error: '+escHtml(String(e)),'log-warn');
@@ -5301,7 +5327,7 @@ if('serviceWorker'in navigator){
     // Here we register silently — no error if sw.js is missing (runs from artifact)
     navigator.serviceWorker.register('./sw.js').then(()=>{
       console.log('[PWA] Service worker registered');
-    }).catch(()=>{/* Running from artifact URL — sw.js not needed here */});
+    }).catch(()=>console.warn('HealthBand offline cache could not be registered.'));
   });
 }
 
@@ -5533,7 +5559,7 @@ async function aiChatSend(){
     const hCtx=history.length>0?`Recent symptom checks: ${history.slice(-3).map(h=>h.symptoms||'—').join('; ')}.`:'No symptom history.';
     const sysPrompt=`You are an empathetic AI health assistant embedded in AI HealthBand, an IoT health monitoring app. Be concise (max 120 words), helpful, and always recommend consulting a doctor for serious concerns.\n${vitCtx}\n${hCtx}`;
     const contents=[{role:'user',parts:[{text:sysPrompt+'\n\nUser: '+msg}]}];
-    const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${geminiApiKey}`,{
+    const resp=await requestGemini('chat',{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents,generationConfig:{temperature:0.4,maxOutputTokens:200}})
     });
@@ -5556,7 +5582,8 @@ function aiChatAppend(role,text,isLoading=false){
   box.scrollTop=box.scrollHeight;
   return div;
 }
-document.getElementById('aiChatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiChatSend();}});
+document.addEventListener('keydown',e=>{if(e.target.id==='aiChatInput'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiChatSend();}});
+// The floating input is rendered below this script.
 
 // ===== LIVE MONITORING TAB =====
 const monHistory={hr:[],spo2:[],temp:[],acc:[]};
@@ -5616,11 +5643,11 @@ function renderMonitoring(){
     options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}
   });
   [['hr','#f43f5e'],['spo2','#3b82f6'],['temp','#f97316'],['acc','#8b5cf6']].forEach(([key,color])=>{
-    const canvasId='monChart'+key.charAt(0).toUpperCase()+key.slice(1);
+    const canvasId={hr:'monChartHR',spo2:'monChartSpO2',temp:'monChartTemp',acc:'monChartAcc'}[key];
     const canvas=document.getElementById(canvasId);
     if(!canvas)return;
     const data=monHistory[key].length?monHistory[key]:[0];
-    if(monCharts[key]){monCharts[key].data.datasets[0].data=data;monCharts[key].update('none');}
+    if(monCharts[key]){monCharts[key].data.labels=data.map((_,i)=>i);monCharts[key].data.datasets[0].data=data;monCharts[key].update('none');}
     else{try{monCharts[key]=new Chart(canvas,chartConf(key,color,data));}catch(e){}}
   });
 }
@@ -5697,11 +5724,13 @@ function renderAlerts(){
   const lsub=document.getElementById('alcLevelSub');if(lsub&&total>0)lsub.textContent=`● Level 2: ${crit}  ● Level 1: ${total-crit}`;
   const confRate=document.getElementById('alcConfRate');if(confRate)confRate.textContent=total>0?`Confirmation Rate: ${(crit/total*100).toFixed(1)}%`:'';
   const resRate=document.getElementById('alcResRate');if(resRate)resRate.textContent=total>0?`Resolution Rate: ${(acked/total*100).toFixed(1)}%`:'';
-  let filtered=alertLog;
-  if(alertFilter==='critical')filtered=alertLog.filter(a=>a.level==='critical');
-  else if(alertFilter==='warning')filtered=alertLog.filter(a=>a.level==='warning');
-  else if(alertFilter==='unack')filtered=alertLog.filter(a=>!a.ack);
-  else if(alertFilter==='ack')filtered=alertLog.filter(a=>a.ack);
+  const hours=Number(document.getElementById('alcTimeRange').value);
+  const cutoff=Date.now()-hours*3600000;
+  let filtered=alertLog.filter(a=>a.time.getTime()>=cutoff);
+  if(alertFilter==='critical')filtered=filtered.filter(a=>a.level==='critical');
+  else if(alertFilter==='warning')filtered=filtered.filter(a=>a.level==='warning');
+  else if(alertFilter==='unack')filtered=filtered.filter(a=>!a.ack);
+  else if(alertFilter==='ack')filtered=filtered.filter(a=>a.ack);
   if(!filtered.length){
     list.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text2)">✅ ${tl('No alerts to show','Ei hälytyksiä näytettävänä')}</td></tr>`;
     return;
@@ -5732,7 +5761,6 @@ function fireVitalAlert(level,icon,msg){
 }
 
 // ===== AI ASSISTANT TAB =====
-let aiaMessages=[];
 
 function renderAIAssistant(){
   renderAiaContext();
@@ -5764,28 +5792,53 @@ function renderAiaContext(){
 }
 
 function renderAiaGeminiStatus(){
-  const el=document.getElementById('aiaGeminiStatus');if(!el)return;
-  // Use in-memory geminiApiKey (which includes hardcoded fallback), not raw localStorage
-  el.innerHTML=geminiApiKey?`<div class="aia-gem-dot"></div><span>${tl('Gemini connected','Gemini yhdistetty')}</span>`:`<div class="aia-gem-dot off"></div><span>${tl('No Gemini key set','Gemini-avainta ei asetettu')}</span>`;
+  for(const id of ['aiaGeminiStatus','aiaGeminiStatusTop']){
+    const el=document.getElementById(id);
+    if(el)el.textContent=tl('Gemini AI','Gemini AI');
+  }
 }
 
 function aiaNewChat(){
   const box=document.getElementById('aiaChatMessages');if(!box)return;
   box.innerHTML='<div class="aia-msg aia-msg-bot"><div class="aia-msg-bubble">👋 '+tl('Hello! I\'m your AI health assistant. How can I help you today?','Hei! Olen AI-terveysavustajasi. Miten voin auttaa?')+'</div></div>';
-  aiaMessages=[];
+  clearDoctorAttachment();
 }
 function aiaQuickAsk(msg){
   document.getElementById('aiaInput').value=msg;
   aiaSend();
 }
 
+let doctorAttachment=null;
+function selectDoctorAttachment(input){
+  const file=input.files[0];
+  doctorAttachment=null;
+  input.previousElementSibling.title='';
+  if(!file)return;
+  if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)||file.size>2*1024*1024){
+    clearDoctorAttachment();
+    showAlert(tl('Choose a supported image under 2 MB.','Valitse tuettu kuvatiedosto, jonka koko on alle 2 Mt.'),'error');
+    return;
+  }
+  doctorAttachment=file;
+  input.previousElementSibling.title=file.name;
+  showAlert(tl('Image attached.','Kuva liitetty.'),'success');
+}
+function clearDoctorAttachment(){
+  const input=document.getElementById('aiaAttachment');
+  doctorAttachment=null;
+  input.value='';
+  input.previousElementSibling.title='';
+}
+
 async function aiaSend(){
   const input=document.getElementById('aiaInput');
   if(!input)return;
   const msg=input.value.trim();
-  if(!msg)return;
+  const attachment=doctorAttachment;
+  if(!msg&&!attachment)return;
   input.value='';
-  aiaAppendMsg('user',msg);
+  aiaAppendMsg('user',attachment?[msg,attachment.name].filter(Boolean).join(' · '):msg);
+  clearDoctorAttachment();
 
   // Build context
   const hr=(typeof lastHR!=='undefined'&&lastHR>0)?lastHR:null;
@@ -5799,18 +5852,24 @@ async function aiaSend(){
     currentMeds.length?`${currentMeds.length} active medications`:'',
   ].filter(Boolean).join(', ');
 
-  // Use in-memory geminiApiKey (includes hardcoded fallback), not raw localStorage
-  if(!geminiApiKey){
-    aiaAppendMsg('bot',tl('Gemini AI is not available. Please contact support.','Gemini AI ei ole käytettävissä.'));
-    return;
-  }
 
   const thinking=aiaAppendMsg('thinking',tl('Thinking...','Ajattelee...'));
   const systemPrompt=`You are a helpful, friendly AI health assistant for a wearable health monitoring app. The user's current vitals and context: ${contextStr||'No live data available'}. Keep responses concise, clear and empathetic. Always remind users to consult a doctor for medical decisions.`;
   try{
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,{
+    const parts=[{text:systemPrompt+'\\n\\nUser: '+(msg||tl('Review this image.','Tarkastele tätä kuvaa.'))}];
+    if(attachment){
+      const dataUrl=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=reject;
+        reader.readAsDataURL(attachment);
+      });
+      if(!thinking?.isConnected)return;
+      parts.push({inline_data:{mime_type:attachment.type,data:dataUrl.split(',')[1]}});
+    }
+    const res=await requestGemini('doctor',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({contents:[{role:'user',parts:[{text:systemPrompt+'\n\nUser: '+msg}]}],generationConfig:{maxOutputTokens:400,temperature:.7}})
+      body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{maxOutputTokens:400,temperature:.7}})
     });
     const data=await res.json();
     const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text||tl('Sorry, I could not get a response.','Pahoittelen, en saanut vastausta.');
