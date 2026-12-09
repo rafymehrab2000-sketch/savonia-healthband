@@ -15,6 +15,8 @@
 <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js" defer></script>
 <!-- Chart.js for live graphs -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+<link rel="stylesheet" href="./dashboard-anatomy.css">
+<script src="./dashboard-anatomy.js"></script>
 <!-- Modern typography: Instrument Serif for display, DM Sans for UI -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3125,6 +3127,7 @@ function applyLang(){
   if(lang==='fi'){document.documentElement.lang='fi';document.getElementById('app-title').textContent='AI Terveysoireiden Tarkistin';document.getElementById('app-subtitle').textContent='Älykäs lääketieteellinen arviointi · 30+ tilaa · 200+ oiretta';}
   else{document.documentElement.lang='en';document.getElementById('app-title').textContent='AI HealthBand';document.getElementById('app-subtitle').textContent='Intelligent Health Monitoring &amp; AI Assistance · IoT · ESP32-S3 · MQTT';}
   buildBodyParts();buildSymPanels();
+  dashboardAnatomy.localize();
 }
 function tl(enText,fiText){return lang==='fi'?fiText:enText;}
 
@@ -4228,7 +4231,7 @@ function renderDashboard(){
 
     <section class="hb-body-hero" aria-label="Illustrative human anatomy">
       <div class="hb-body-heading"><strong>Digital Human</strong><span>WEARABLE HEALTH OVERVIEW</span></div>
-      <img class="hb-anatomy hb-anatomy-art" src="./digital-human.webp" alt="Futuristic blue digital human anatomy illustration" decoding="async" style="object-fit:contain;width:100%;max-width:380px;height:auto;max-height:520px;border-radius:16px"/>
+      ${dashboardAnatomy.render()}
       <div class="hb-body-caption">Illustrative anatomy · Not a medical scan</div>
     </section>
     <!-- Stat cards row (Medivora style: colored icon top-right) -->
@@ -4431,6 +4434,7 @@ function renderDashboard(){
   </div>`;
 
   // Build chart after DOM ready
+  dashboardAnatomy.mount(el.querySelector('.hb-anatomy-stage'));
   setTimeout(()=>ovInitChart('hr'), 0);
 }
 
@@ -4829,7 +4833,7 @@ function getSimValues(){
   return{hr,spo2,temp,acc};
 }
 
-function updateLiveDials(vals){
+function updateLiveDials(vals,source='simulator',measuredAcceleration=vals.acc){
   const{hr,spo2,temp,acc}=vals;
   function setBox(boxId,valId,statId,key,val,unit){
     const box=document.getElementById(boxId);
@@ -4870,12 +4874,18 @@ function updateLiveDials(vals){
   if(chkPanel&&chkPanel.classList.contains('active'))chkRefreshHeroStrip();
   // push to monitoring history + refresh monitoring tab
   if(typeof onMonitoringData==='function')onMonitoringData(hr,spo2,temp,acc);
-  if(hr>0&&(hr<60||hr>100))pushAlert('warning','💓',tl(`Heart Rate ${hr} bpm – outside normal range`,`Syke ${hr} bpm – normaaliarvon ulkopuolella`));
-  if(spo2>0&&spo2<95)pushAlert('critical','🫁',tl(`SpO₂ ${spo2}% – critically low`,`SpO₂ ${spo2}% – kriittisen matala`));
-  else if(spo2>0&&spo2<97)pushAlert('warning','🫁',tl(`SpO₂ ${spo2}% – slightly low`,`SpO₂ ${spo2}% – hieman matala`));
-  if(temp>=38.5)pushAlert('critical','🌡️',tl(`Temp ${temp}°C – fever detected`,`Lämpö ${temp}°C – kuumetta havaittu`));
-  else if(temp>=37.5)pushAlert('warning','🌡️',tl(`Temp ${temp}°C – slightly elevated`,`Lämpö ${temp}°C – hieman koholla`));
-  if(acc>25)pushAlert('critical','⚠️',tl('Possible fall detected','Mahdollinen kaatuminen havaittu'));
+  const regionAlerts={};
+  function sensorAlert(region,level,icon,message){
+    regionAlerts[region]=level;
+    pushAlert(level,icon,message);
+  }
+  if(hr>0&&(hr<60||hr>100))sensorAlert('heart','warning','💓',tl(`Heart Rate ${hr} bpm – outside normal range`,`Syke ${hr} bpm – normaaliarvon ulkopuolella`));
+  if(spo2>0&&spo2<95)sensorAlert('lungs','critical','🫁',tl(`SpO₂ ${spo2}% – critically low`,`SpO₂ ${spo2}% – kriittisen matala`));
+  else if(spo2>0&&spo2<97)sensorAlert('lungs','warning','🫁',tl(`SpO₂ ${spo2}% – slightly low`,`SpO₂ ${spo2}% – hieman matala`));
+  if(temp>=38.5)sensorAlert('temperature','critical','🌡️',tl(`Temp ${temp}°C – fever detected`,`Lämpö ${temp}°C – kuumetta havaittu`));
+  else if(temp>=37.5)sensorAlert('temperature','warning','🌡️',tl(`Temp ${temp}°C – slightly elevated`,`Lämpö ${temp}°C – hieman koholla`));
+  if(acc>25)sensorAlert('movement','critical','⚠️',tl('Possible fall detected','Mahdollinen kaatuminen havaittu'));
+  dashboardAnatomy.update({hr,spo2,temp,acc:measuredAcceleration},source,regionAlerts);
 }
 
 // --- Vitals Gauge Rings ---
@@ -5243,7 +5253,10 @@ function mqttConnect(){
       if(hr||spo2||temp){
         [hr,spo2,temp,acc]=[hr,spo2,temp,acc].map(value=>typeof value==='number'&&Number.isFinite(value)?value:0);
         if(!hr&&!spo2&&!temp)return;
-        if(payload.sender_id!==clientId)updateLiveDials({hr,spo2,temp,acc});
+        const measuredAcceleration=source==='Web Sim'
+          ? payload.vitals.accel_ms2
+          : typeof payload.accel_mag==='number' ? payload.accel_mag*9.81 : payload.accel_ms2;
+        if(payload.sender_id!==clientId)updateLiveDials({hr,spo2,temp,acc},source,measuredAcceleration??null);
         // Show "Live from Wokwi" badge if data is from a real/external device
         const isExternal=(devId!==DEVICE_ID)||(source==='Wokwi/HW');
         const badge=document.getElementById('mqttBadge');

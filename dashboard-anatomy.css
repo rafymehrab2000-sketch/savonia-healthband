@@ -1,0 +1,165 @@
+.hb-anatomy-stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+}
+
+.hb-anatomy-stage > img {
+  display: block;
+}
+
+/* The artwork uses object-fit: contain. Its intrinsic ratio determines the
+   centered painted area inside the original image box. */
+.hb-anatomy-map {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 280 / 625;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hb-anatomy-overlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hb-hotspot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: clamp(24px, 11vw, 44px);
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.hb-hotspot:focus-visible {
+  outline: 2px solid #d5faff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px #0a405c;
+}
+
+.hb-region {
+  --hb-region-color: #64e6ff;
+  opacity: 0;
+  fill: color-mix(in srgb, var(--hb-region-color) 20%, transparent);
+  stroke: var(--hb-region-color);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 4px var(--hb-region-color));
+  transition: opacity 220ms ease;
+}
+
+.hb-region[data-region="heart"] { --hb-region-color: #ff84ad; }
+.hb-region[data-region="intestines"] { --hb-region-color: #ed9cff; }
+.hb-region[data-region="movement"] { --hb-region-color: #bdcaff; }
+.hb-region[data-region="temperature"] { --hb-region-color: #ff9a68; }
+.hb-region[data-alert="warning"] { --hb-region-color: #ffd37f; }
+.hb-region[data-alert="critical"] { --hb-region-color: #ff727f; }
+.hb-region[data-alert]:not([data-alert=""]) { opacity: .8; }
+.hb-region[data-active="true"], .hb-region[data-preview="true"] { opacity: 1; }
+.hb-region[data-region="movement"] path { fill: none; stroke-dasharray: 4 5; }
+.hb-region .hb-thermal { fill: url(#hb-thermal-gradient); stroke: none; }
+
+.hb-anatomy-stage[data-beat] .hb-region[data-region="heart"] path {
+  animation: hb-heartbeat var(--hb-beat) ease-in-out infinite;
+}
+
+.hb-anatomy-stage[data-beat] .hb-region[data-region="heart"][data-active="false"][data-preview="false"][data-alert=""] {
+  opacity: .46;
+}
+
+.hb-anatomy-stage[data-thermal] .hb-region[data-region="temperature"][data-active="false"][data-preview="false"][data-alert=""] {
+  opacity: var(--hb-heat);
+}
+
+.hb-anatomy-stage[data-motion] .hb-region[data-region="movement"][data-active="false"][data-preview="false"][data-alert=""] {
+  opacity: var(--hb-motion);
+}
+
+.hb-region[data-region="lungs"]:is([data-active="true"], [data-preview="true"]) path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hb-breathe 5s ease-in-out infinite;
+}
+
+.hb-anatomy-link path {
+  fill: none;
+  stroke: #80e8ff;
+  stroke-width: 1.35;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 3px #69e7ff);
+  animation: hb-link-in 420ms ease-out both;
+}
+
+.hb-anatomy-panel {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 3%;
+  left: 0;
+  width: min(100%, 260px);
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 12px;
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 6px 24px #06375155;
+  pointer-events: none;
+}
+
+.hb-anatomy-panel[hidden], .hb-anatomy-close[hidden] { display: none; }
+.hb-anatomy-panel h3 { margin: 0 26px 4px 0; font-size: 15px; }
+.hb-anatomy-panel p { margin: 0; font-size: 12px; line-height: 1.4; }
+.hb-anatomy-panel .hb-anatomy-reading { margin-bottom: 5px; font-weight: 700; }
+.hb-anatomy-panel .hb-anatomy-detail { color: var(--text2); }
+
+.hb-anatomy-close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@keyframes hb-heartbeat {
+  0%, 45%, 100% { opacity: .4; }
+  14% { opacity: 1; }
+  28% { opacity: .68; }
+}
+
+@keyframes hb-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes hb-link-in {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-anatomy-stage .hb-anatomy-overlay * {
+    animation: none !important;
+    transition: none;
+  }
+}
