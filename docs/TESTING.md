@@ -125,9 +125,22 @@ python3 tests/e2e/run_e2e.py
 | 66 | Performance: 500 MQTT messages processed in < 3 s | PASS |
 | 67 | Performance: JS heap < 100 MB after load test | PASS |
 
+## Live production check (2026-12-15, real browser, real HiveMQ broker)
+
+Run against https://savonia-healthband.vercel.app/ after the merge to `main`:
+
+| Check | Result |
+|---|---|
+| New build is live (no direct Gemini call from the browser, anatomy module present) | PASS |
+| All 12 tabs open without errors; 5 anatomy hotspots rendered | PASS |
+| Connect to `wss://broker.hivemq.com:8884/mqtt` | PASS (connected) |
+| *Fever* scenario published and received back through the real broker | PASS (1 message received, 2 published incl. event) |
+| Fever scenario raises a critical alert (39.1 °C) and a heart-rate warning (102 bpm) | PASS |
+| `/api/gemini` on production | **503 "Gemini is not configured"** until `GEMINI_API_KEY` and `GEMINI_MODEL` are set for the *Production* environment in Vercel (see DEPLOYMENT.md) |
+
 ## What is NOT covered (honest scope)
 
-- **Live MQTT broker.** In the automated suite, `mqtt.js` is replaced with an in-page fake client, so message *handling*, topics, options and publishing are verified, but the real HiveMQ round-trip is not. According to the project notes, MQTT was tested against a real broker during the earlier functional audit; re-run the manual checklist below before a demo.
+- **Live MQTT broker in the automated suite.** (The manual live check above did cover it.) In the automated suite, `mqtt.js` is replaced with an in-page fake client, so message *handling*, topics, options and publishing are verified, but the real HiveMQ round-trip is not. According to the project notes, MQTT was tested against a real broker during the earlier functional audit; re-run the manual checklist below before a demo.
 - **Live Gemini.** Automated tests mock the model. According to the project notes, the live AI features were confirmed manually on the authenticated Vercel preview.
 - **Earlier Playwright audit.** A previous audit run in Codex reported 107 regression checks on the interactive-anatomy commit; those scripts were not committed to this repository. The suite in `tests/` is a new, smaller, reproducible replacement, and the 107 figure is not re-verified here.
 - **Physical hardware, clinical accuracy, accessibility audit (screen readers), load testing of the Vercel function, and offline/service-worker behaviour** have not been tested.
