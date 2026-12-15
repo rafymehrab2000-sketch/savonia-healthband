@@ -59,3 +59,8 @@ Manual smoke test: open the site → *Device Simulator* → *Connect to Broker* 
 - The public MQTT broker is for synthetic demo data only. Do not publish real health data.
 - `vercel.json` sets the Content-Security-Policy; if you add a new external host (CDN, API), add it to the policy.
 - Update `CACHE` in `sw.js` (currently `savonia-hb-v3`) when you change cached assets.
+
+## Troubleshooting
+- **AI features say "Gemini is not configured" (HTTP 503):** `GEMINI_API_KEY` and/or `GEMINI_MODEL` are not set for the environment you are using. Environment variables are per environment (Production, Preview, Development): add them for *Production*, then redeploy (Deployments → ⋯ → Redeploy).
+- **Old version or `dashboardAnatomy is not defined` after an update:** a browser that visited an older version may hold an old service-worker cache. Hard-refresh (Ctrl/Cmd+Shift+R) or clear site data once.
+- **MQTT will not connect:** check internet access to `broker.hivemq.com:8884` and that the mqtt.js CDN (`unpkg.com`) is not blocked.
