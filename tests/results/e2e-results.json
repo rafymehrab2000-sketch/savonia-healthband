@@ -1,0 +1,346 @@
+{
+  "passed": 67,
+  "total": 67,
+  "performance": {
+    "load_seconds": 0.17,
+    "mqtt_500_msgs_seconds": 0.76,
+    "js_heap_mb": 10
+  },
+  "results": [
+    {
+      "name": "Page loads without JavaScript exceptions",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Navigation: tab 'dashboard' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'monitoring' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'alerts' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'aiassist' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'device' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'checker' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'photo' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'vitals' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'meds' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'reminders' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'firstaid' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Navigation: tab 'tips' opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No JavaScript exceptions while visiting every tab",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Interactive anatomy: hotspots rendered",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "Original digital-human artwork is used",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Anatomy: clicking a hotspot opens its info panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Simulator scenario 'normal' sets sliders",
+      "pass": true,
+      "detail": "[72, 98, 36.6]"
+    },
+    {
+      "name": "Simulator scenario 'fever' sets sliders",
+      "pass": true,
+      "detail": "[102, 97, 39.1]"
+    },
+    {
+      "name": "Simulator scenario 'tachy' sets sliders",
+      "pass": true,
+      "detail": "[148, 96, 37]"
+    },
+    {
+      "name": "Simulator scenario 'lowox' sets sliders",
+      "pass": true,
+      "detail": "[88, 88, 36.8]"
+    },
+    {
+      "name": "Simulator scenario 'fall' sets sliders",
+      "pass": true,
+      "detail": "[135, 94, 36.9]"
+    },
+    {
+      "name": "Alert rules: normal vitals raise no alert",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Alert rules: HR 130 -> warning",
+      "pass": true,
+      "detail": "['warning:Heart Rate 130 bpm \u2013 outside normal range']"
+    },
+    {
+      "name": "Alert rules: HR 50 -> warning",
+      "pass": true,
+      "detail": "['warning:Heart Rate 50 bpm \u2013 outside normal range']"
+    },
+    {
+      "name": "Alert rules: SpO2 88 -> critical",
+      "pass": true,
+      "detail": "['critical:SpO\u2082 88% \u2013 critically low']"
+    },
+    {
+      "name": "Alert rules: SpO2 96 -> warning",
+      "pass": true,
+      "detail": "['warning:SpO\u2082 96% \u2013 slightly low']"
+    },
+    {
+      "name": "Alert rules: temp 39.1 -> critical",
+      "pass": true,
+      "detail": "['critical:Temp 39.1\u00b0C \u2013 fever detected']"
+    },
+    {
+      "name": "Alert rules: temp 37.8 -> warning",
+      "pass": true,
+      "detail": "['warning:Temp 37.8\u00b0C \u2013 slightly elevated']"
+    },
+    {
+      "name": "Alert rules: acceleration 30.5 m/s2 -> critical fall alert",
+      "pass": true,
+      "detail": "['critical:Possible fall detected']"
+    },
+    {
+      "name": "Notification Center renders alerts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MQTT: connects to the HiveMQ WebSocket URL",
+      "pass": true,
+      "detail": "wss://broker.hivemq.com:8884/mqtt"
+    },
+    {
+      "name": "MQTT: connect options (clean session, no auto-reconnect)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MQTT: subscribes to savonia/healthband/+/vitals",
+      "pass": true,
+      "detail": "['savonia/healthband/+/vitals']"
+    },
+    {
+      "name": "MQTT: connection state becomes connected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MQTT Format A (Wokwi firmware): vitals reach dashboard",
+      "pass": true,
+      "detail": "[118, 93, 38.9]"
+    },
+    {
+      "name": "MQTT Format B (web simulator): vitals reach dashboard",
+      "pass": true,
+      "detail": "[64, 99, 36.4]"
+    },
+    {
+      "name": "MQTT: received-message counter increments",
+      "pass": true,
+      "detail": "\u2193 2 msgs received"
+    },
+    {
+      "name": "MQTT -> alert: incoming SpO2 85 raises a critical alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MQTT robustness: malformed payloads are ignored without crashing",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "MQTT publish: message sent on events topic with QoS 1",
+      "pass": true,
+      "detail": "[{'topic': 'savonia/healthband/SIM001/events', 'payload': {'device_id': 'SIM001', 'type': 'test'}, 'opts': {'qos': 1, 'retain': False}}]"
+    },
+    {
+      "name": "Simulator publishes vitals to savonia/healthband/SIM001/vitals",
+      "pass": true,
+      "detail": "['savonia/healthband/SIM001/vitals', 'savonia/healthband/SIM001/events', 'savonia/healthband/SIM001/events']"
+    },
+    {
+      "name": "Published payload has device_id and vitals object",
+      "pass": true,
+      "detail": "{'device_id': 'SIM001', 'ts': '2026-12-15T10:40:33.998Z', 'firmware': '1.0.0', 'sender_id': 'savonia_health_e38f3f', 'vitals': {'heart_rate_bpm': 135, 'spo2_pct': 94, 'temp_c': 36.9, 'accel_ms2': 30.5}, 'flags': {'fall_detected': True, 'fever': False, 'bradycardia': False, 'tachycardia': True, 'hypoxia': False}}"
+    },
+    {
+      "name": "Fall scenario publishes fall_detected (+ tachycardia) events to the events topic",
+      "pass": true,
+      "detail": "['fall_detected', 'tachycardia']"
+    },
+    {
+      "name": "Fever scenario publishes a fever event",
+      "pass": true,
+      "detail": "['fever']"
+    },
+    {
+      "name": "Security: HTML in MQTT device/severity fields is not executed (XSS)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: no <img src=x> element injected into the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: escHtml escapes < > &",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MQTT: disconnect resets connection state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Temperature conversion: 37.0 C -> 98.6 F and back",
+      "pass": true,
+      "detail": "('37.0', '98.6')"
+    },
+    {
+      "name": "Language toggle switches to Finnish and back",
+      "pass": true,
+      "detail": "fi"
+    },
+    {
+      "name": "Reminders persist in localStorage ('shReminders')",
+      "pass": true,
+      "detail": "[{\"id\":1797331235269,\"med\":\"Vitamin D\",\"time\":\"08:00\",\"active\":true}]"
+    },
+    {
+      "name": "History storage key 'shv6' remains compatible (array)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Dark mode toggles data-theme",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "AI: frontend calls same-origin /api/gemini and gets the answer",
+      "pass": true,
+      "detail": "('Mock AI answer', [{'feature': 'chat', 'contents': [{'parts': [{'text': 'hello'}]}]}])"
+    },
+    {
+      "name": "AI: request carries a 'feature' tag and no API key",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: no Google API key (AIza...) in frontend code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: frontend does not call generativelanguage.googleapis.com directly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: CSP header present with object-src 'none' and frame-ancestors 'none'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: CSP restricts connect-src to self and the HiveMQ WebSocket",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: X-Content-Type-Options nosniff and Referrer-Policy set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Security: no .env file is tracked in Git",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Responsive: no horizontal overflow at 375px width",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "Responsive: no horizontal overflow at 768px width",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "Performance: page load event < 3 s on local server",
+      "pass": true,
+      "detail": "0.17s"
+    },
+    {
+      "name": "Performance: 500 MQTT messages processed in < 3 s",
+      "pass": true,
+      "detail": "0.76s"
+    },
+    {
+      "name": "Performance: JS heap < 100 MB after load test",
+      "pass": true,
+      "detail": "10 MB"
+    }
+  ]
+}
