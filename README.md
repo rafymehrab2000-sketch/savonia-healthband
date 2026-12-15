@@ -2,6 +2,8 @@
 
 Educational IoT + AI health-monitoring prototype for **IoT Project 2** at Savonia University of Applied Sciences (Group 11).
 
+**Author:** Rafy Mehrab (individual project, designed, built, tested and documented by one student).
+
 > **Not a medical device.** All data is synthetic. Physical-sensor accuracy and clinical validity have not been evaluated.
 
 | Resource | Link |

@@ -1,6 +1,6 @@
 # Technical documentation - Savonia AI HealthBand
 
-IoT Project 2, Savonia University of Applied Sciences - Group 11.
+IoT Project 2, Savonia University of Applied Sciences - Group 11. Author: Rafy Mehrab (individual project).
 Repository: https://github.com/rafymehrab2000-sketch/savonia-healthband
 
 ## 1. Project overview
