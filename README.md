@@ -1,0 +1,82 @@
+# Savonia AI HealthBand
+
+Educational IoT + AI health-monitoring prototype for **IoT Project 2** at Savonia University of Applied Sciences (Group 11).
+
+> **Not a medical device.** All data is synthetic. Physical-sensor accuracy and clinical validity have not been evaluated.
+
+| Resource | Link |
+|---|---|
+| Production website | https://savonia-healthband.vercel.app/ |
+| Latest confirmed preview (interactive anatomy) | https://savonia-healthband-967i3ujcs-rafy-mehrab.vercel.app |
+| ESP32-S3 simulation (Wokwi) | https://wokwi.com/projects/482687513921050625 |
+| Repository | https://github.com/rafymehrab2000-sketch/savonia-healthband |
+| Technical documentation | [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md) |
+| Architecture diagrams | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Testing evidence | [docs/TESTING.md](docs/TESTING.md) |
+| Deployment instructions | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+
+## What it does
+
+A wearable ("band") is simulated by an ESP32-S3 in Wokwi or by the built-in web simulator. It publishes heart rate, SpO₂, body temperature and acceleration over **MQTT** (WebSocket) to a broker. The web app subscribes, updates a live dashboard and charts, raises rule-based alerts (fever, low oxygen, abnormal heart rate, fall) and offers AI health information through **Google Gemini** behind a server-side proxy.
+
+```
+ESP32-S3 (Wokwi) ─┐
+                  ├─► MQTT broker (HiveMQ, wss) ─► HealthBand web app ─► dashboard · charts · alerts
+Web simulator ────┘                                     │
+                                                        └─► /api/gemini (Vercel function) ─► Google Gemini
+```
+
+### Features
+Interactive dashboard with clickable anatomy overlay (heart, lungs, temperature, movement) · Live Monitoring charts · Device Simulator with scenarios (normal, fever, tachycardia, low O₂, fall) · Notification Center · AI Health Doctor and floating AI chat · Symptom Checker (Gemini or offline rule-based) · Skin Photo Analyzer (multimodal) · Vital Signs with °C/°F · Medication interaction checker · Reminders (localStorage) · First Aid and Health Tips · English/Finnish · dark/light theme · installable PWA.
+
+## Repository layout
+
+```
+index.html               Single-page app (HTML + CSS + JavaScript, no build step)
+dashboard-anatomy.js/css Interactive anatomy overlay module
+api/gemini.js            Vercel serverless function: validated Gemini proxy (holds the API key)
+sw.js                    Service worker (offline app shell)
+vercel.json              Security headers incl. Content-Security-Policy
+*.webp                   Artwork (anatomy figure, monitor icons, AI doctor)
+tests/api/               Unit + security tests for the Gemini proxy (Node, no dependencies)
+tests/e2e/               Browser, MQTT-integration, security and performance checks (Playwright)
+tests/results/           Saved output of the last test run
+docs/                    Technical documentation, diagrams, testing, deployment
+```
+
+## Run it
+
+**Quickest (no accounts):** open the production URL above.
+
+**Locally (UI, simulator, MQTT, dashboard):**
+```bash
+git clone https://github.com/rafymehrab2000-sketch/savonia-healthband.git
+cd savonia-healthband
+python3 -m http.server 8000      # then open http://localhost:8000
+```
+**With AI features:** the AI endpoint is a Vercel function, so use `vercel dev` with `GEMINI_API_KEY` and `GEMINI_MODEL` set. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+**Try the IoT flow in 30 seconds:** open *Device Simulator* → *Connect to Broker* → pick the *Fever* scenario → *Send once*. The vitals appear on the dashboard and Live Monitoring, an alert is created in *Alerts*, and the message is published to `savonia/healthband/SIM001/vitals`.
+
+## MQTT interface
+
+| Item | Value |
+|---|---|
+| Broker | `wss://broker.hivemq.com:8884/mqtt` (public, **synthetic data only**) |
+| Vitals topic | `savonia/healthband/SIM001/vitals` |
+| Events topic | `savonia/healthband/SIM001/events` (`fall_detected`, `fever`, `tachycardia`, `hypoxia`) |
+| App subscription | `savonia/healthband/+/vitals` |
+
+Two payload formats are accepted (web simulator and ESP32 firmware); see the technical documentation.
+
+## Tests
+
+```bash
+node --test tests/api/gemini.test.js          # 15 unit/security tests, no install needed
+pip install playwright && playwright install chromium
+python3 tests/e2e/run_e2e.py                  # 67 end-to-end/integration/security/performance checks
+```
+Last run: 15/15 and 67/67 passed (see [docs/TESTING.md](docs/TESTING.md) for scope and what is *not* covered).
+
+## Known limitations
+Public unauthenticated MQTT broker; no user accounts; health history is stored only in the browser; the AI answers are general information, not diagnosis; Gemini is mocked in automated tests; the Wokwi firmware is simulated, not run on physical hardware.

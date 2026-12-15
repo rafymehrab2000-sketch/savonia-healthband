@@ -1,0 +1,69 @@
+PASS Page loads without JavaScript exceptions
+PASS Navigation: tab 'dashboard' opens
+PASS Navigation: tab 'monitoring' opens
+PASS Navigation: tab 'alerts' opens
+PASS Navigation: tab 'aiassist' opens
+PASS Navigation: tab 'device' opens
+PASS Navigation: tab 'checker' opens
+PASS Navigation: tab 'photo' opens
+PASS Navigation: tab 'vitals' opens
+PASS Navigation: tab 'meds' opens
+PASS Navigation: tab 'reminders' opens
+PASS Navigation: tab 'firstaid' opens
+PASS Navigation: tab 'tips' opens
+PASS No JavaScript exceptions while visiting every tab
+PASS Interactive anatomy: hotspots rendered
+PASS Original digital-human artwork is used
+PASS Anatomy: clicking a hotspot opens its info panel
+PASS Simulator scenario 'normal' sets sliders
+PASS Simulator scenario 'fever' sets sliders
+PASS Simulator scenario 'tachy' sets sliders
+PASS Simulator scenario 'lowox' sets sliders
+PASS Simulator scenario 'fall' sets sliders
+PASS Alert rules: normal vitals raise no alert
+PASS Alert rules: HR 130 -> warning
+PASS Alert rules: HR 50 -> warning
+PASS Alert rules: SpO2 88 -> critical
+PASS Alert rules: SpO2 96 -> warning
+PASS Alert rules: temp 39.1 -> critical
+PASS Alert rules: temp 37.8 -> warning
+PASS Alert rules: acceleration 30.5 m/s2 -> critical fall alert
+PASS Notification Center renders alerts
+PASS MQTT: connects to the HiveMQ WebSocket URL
+PASS MQTT: connect options (clean session, no auto-reconnect)
+PASS MQTT: subscribes to savonia/healthband/+/vitals
+PASS MQTT: connection state becomes connected
+PASS MQTT Format A (Wokwi firmware): vitals reach dashboard
+PASS MQTT Format B (web simulator): vitals reach dashboard
+PASS MQTT: received-message counter increments
+PASS MQTT -> alert: incoming SpO2 85 raises a critical alert
+PASS MQTT robustness: malformed payloads are ignored without crashing
+PASS MQTT publish: message sent on events topic with QoS 1
+PASS Simulator publishes vitals to savonia/healthband/SIM001/vitals
+PASS Published payload has device_id and vitals object
+PASS Fall scenario publishes fall_detected (+ tachycardia) events to the events topic
+PASS Fever scenario publishes a fever event
+PASS Security: HTML in MQTT device/severity fields is not executed (XSS)
+PASS Security: no <img src=x> element injected into the page
+PASS Security: escHtml escapes < > &
+PASS MQTT: disconnect resets connection state
+PASS Temperature conversion: 37.0 C -> 98.6 F and back
+PASS Language toggle switches to Finnish and back
+PASS Reminders persist in localStorage ('shReminders')
+PASS History storage key 'shv6' remains compatible (array)
+PASS Dark mode toggles data-theme
+PASS AI: frontend calls same-origin /api/gemini and gets the answer
+PASS AI: request carries a 'feature' tag and no API key
+PASS Security: no Google API key (AIza...) in frontend code
+PASS Security: frontend does not call generativelanguage.googleapis.com directly
+PASS Security: CSP header present with object-src 'none' and frame-ancestors 'none'
+PASS Security: CSP restricts connect-src to self and the HiveMQ WebSocket
+PASS Security: X-Content-Type-Options nosniff and Referrer-Policy set
+PASS Security: no .env file is tracked in Git
+PASS Responsive: no horizontal overflow at 375px width
+PASS Responsive: no horizontal overflow at 768px width
+PASS Performance: page load event < 3 s on local server
+PASS Performance: 500 MQTT messages processed in < 3 s
+PASS Performance: JS heap < 100 MB after load test
+
+67/67 checks passed. Performance: {'load_seconds': 0.17, 'mqtt_500_msgs_seconds': 0.76, 'js_heap_mb': 10}
