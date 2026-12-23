@@ -1,6 +1,6 @@
 # Testing evidence
 
-Date of last run: 2026-12-15 · Node v22 · Chromium (Playwright) · commit base `101cc55`
+Date of last run: 2026-12-15 · Node v22 · Chromium (Playwright) · commit base `0ef23c5`
 
 ## Summary
 
