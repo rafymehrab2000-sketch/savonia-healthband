@@ -1,160 +1,208 @@
 TAP version 13
-# Subtest: rejects non-POST with 405 and Allow header
-ok 1 - rejects non-POST with 405 and Allow header
+# Subtest: parses the confirmation / recovery fragment Supabase Auth appends
+ok 1 - parses the confirmation / recovery fragment Supabase Auth appends
   ---
-  duration_ms: 1.394307
+  duration_ms: 2.023002
+  type: 'test'
+  ...
+# Subtest: parses an expired-link error fragment
+ok 2 - parses an expired-link error fragment
+  ---
+  duration_ms: 0.491529
+  type: 'test'
+  ...
+# Subtest: ignores unrelated or empty fragments
+ok 3 - ignores unrelated or empty fragments
+  ---
+  duration_ms: 0.120637
+  type: 'test'
+  ...
+# Subtest: email validation
+ok 4 - email validation
+  ---
+  duration_ms: 0.303651
+  type: 'test'
+  ...
+# Subtest: password rules
+ok 5 - password rules
+  ---
+  duration_ms: 0.172429
+  type: 'test'
+  ...
+# Subtest: maps Supabase Auth errors to user-facing codes
+ok 6 - maps Supabase Auth errors to user-facing codes
+  ---
+  duration_ms: 0.137282
+  type: 'test'
+  ...
+# Subtest: converts watch samples into database rows within the schema limits
+ok 7 - converts watch samples into database rows within the schema limits
+  ---
+  duration_ms: 0.197121
+  type: 'test'
+  ...
+# Subtest: merging guest history into the account keeps order and drops duplicates
+ok 8 - merging guest history into the account keeps order and drops duplicates
+  ---
+  duration_ms: 0.470532
+  type: 'test'
+  ...
+# Subtest: rejects non-POST with 405 and Allow header
+ok 9 - rejects non-POST with 405 and Allow header
+  ---
+  duration_ms: 1.156607
   type: 'test'
   ...
 # Subtest: rejects foreign Origin with 403 (CSRF / key-abuse protection)
-ok 2 - rejects foreign Origin with 403 (CSRF / key-abuse protection)
+ok 10 - rejects foreign Origin with 403 (CSRF / key-abuse protection)
   ---
-  duration_ms: 0.228829
+  duration_ms: 0.234792
   type: 'test'
   ...
 # Subtest: rejects missing Origin with 403
-ok 3 - rejects missing Origin with 403
+ok 11 - rejects missing Origin with 403
   ---
-  duration_ms: 1.194181
+  duration_ms: 1.208771
   type: 'test'
   ...
 # Subtest: rejects non-JSON content type with 415
-ok 4 - rejects non-JSON content type with 415
+ok 12 - rejects non-JSON content type with 415
   ---
-  duration_ms: 0.200405
+  duration_ms: 0.205038
   type: 'test'
   ...
 # Subtest: rejects unknown feature, including prototype keys, with 400
-ok 5 - rejects unknown feature, including prototype keys, with 400
+ok 13 - rejects unknown feature, including prototype keys, with 400
   ---
-  duration_ms: 0.520967
+  duration_ms: 0.499305
   type: 'test'
   ...
 # Subtest: rejects empty, oversize and non-string prompts with 400
-ok 6 - rejects empty, oversize and non-string prompts with 400
+ok 14 - rejects empty, oversize and non-string prompts with 400
   ---
-  duration_ms: 0.297374
+  duration_ms: 0.340773
   type: 'test'
   ...
 # Subtest: rejects image on a text-only feature and wrong part counts
-ok 7 - rejects image on a text-only feature and wrong part counts
+ok 15 - rejects image on a text-only feature and wrong part counts
   ---
-  duration_ms: 0.207278
+  duration_ms: 0.160552
   type: 'test'
   ...
 # Subtest: rejects bad image MIME type and non-base64 data
-ok 8 - rejects bad image MIME type and non-base64 data
+ok 16 - rejects bad image MIME type and non-base64 data
   ---
-  duration_ms: 0.302711
+  duration_ms: 0.313994
   type: 'test'
   ...
 # Subtest: rejects images over the 2 MB limit
-ok 9 - rejects images over the 2 MB limit
+ok 17 - rejects images over the 2 MB limit
   ---
-  duration_ms: 0.189026
+  duration_ms: 0.211618
   type: 'test'
   ...
 # Subtest: returns 503 when key or model is not configured, or model name is malformed
-ok 10 - returns 503 when key or model is not configured, or model name is malformed
+ok 18 - returns 503 when key or model is not configured, or model name is malformed
   ---
-  duration_ms: 0.486171
+  duration_ms: 0.353873
   type: 'test'
   ...
 # Subtest: happy path: forwards to Gemini with key in header only, strips thought parts, never leaks the key
-ok 11 - happy path: forwards to Gemini with key in header only, strips thought parts, never leaks the key
+ok 19 - happy path: forwards to Gemini with key in header only, strips thought parts, never leaks the key
   ---
-  duration_ms: 0.815444
+  duration_ms: 0.577172
   type: 'test'
   ...
 # Subtest: applies per-feature output token limits
-ok 12 - applies per-feature output token limits
+ok 20 - applies per-feature output token limits
   ---
-  duration_ms: 0.413806
+  duration_ms: 0.739736
   type: 'test'
   ...
 # Subtest: upstream errors are mapped without leaking details: 429 stays 429, others become 502
-ok 13 - upstream errors are mapped without leaking details: 429 stays 429, others become 502
+ok 21 - upstream errors are mapped without leaking details: 429 stays 429, others become 502
   ---
-  duration_ms: 1.567431
+  duration_ms: 1.153996
   type: 'test'
   ...
 # Subtest: network failure and empty model output return 502
-ok 14 - network failure and empty model output return 502
+ok 22 - network failure and empty model output return 502
   ---
-  duration_ms: 0.332924
+  duration_ms: 0.444669
   type: 'test'
   ...
 # Subtest: HEALTHBAND_ORIGIN overrides the allowed origin
-ok 15 - HEALTHBAND_ORIGIN overrides the allowed origin
+ok 23 - HEALTHBAND_ORIGIN overrides the allowed origin
   ---
-  duration_ms: 0.184984
+  duration_ms: 0.223302
   type: 'test'
   ...
 # Subtest: heart rate: 8-bit value, no contact support, no RR
-ok 16 - heart rate: 8-bit value, no contact support, no RR
+ok 24 - heart rate: 8-bit value, no contact support, no RR
   ---
-  duration_ms: 1.117846
+  duration_ms: 2.41157
   type: 'test'
   ...
 # Subtest: heart rate: 16-bit value
-ok 17 - heart rate: 16-bit value
+ok 25 - heart rate: 16-bit value
   ---
-  duration_ms: 0.14476
+  duration_ms: 0.269213
   type: 'test'
   ...
 # Subtest: heart rate: contact supported but not detected
-ok 18 - heart rate: contact supported but not detected
+ok 26 - heart rate: contact supported but not detected
   ---
-  duration_ms: 0.091488
+  duration_ms: 0.135636
   type: 'test'
   ...
 # Subtest: heart rate: energy expended and RR intervals (1/1024 s units -> ms)
-ok 19 - heart rate: energy expended and RR intervals (1/1024 s units -> ms)
+ok 27 - heart rate: energy expended and RR intervals (1/1024 s units -> ms)
   ---
-  duration_ms: 0.089359
+  duration_ms: 0.134226
   type: 'test'
   ...
 # Subtest: SFLOAT decoding incl. negative exponent and reserved NaN
-ok 20 - SFLOAT decoding incl. negative exponent and reserved NaN
+ok 28 - SFLOAT decoding incl. negative exponent and reserved NaN
   ---
-  duration_ms: 0.205468
+  duration_ms: 0.252102
   type: 'test'
   ...
 # Subtest: pulse oximeter: SpO2 and pulse rate
-ok 21 - pulse oximeter: SpO2 and pulse rate
+ok 29 - pulse oximeter: SpO2 and pulse rate
   ---
-  duration_ms: 0.208532
+  duration_ms: 0.277793
   type: 'test'
   ...
 # Subtest: thermometer: Celsius FLOAT 36.6
-ok 22 - thermometer: Celsius FLOAT 36.6
+ok 30 - thermometer: Celsius FLOAT 36.6
   ---
-  duration_ms: 0.191045
+  duration_ms: 0.282713
   type: 'test'
   ...
 # Subtest: thermometer: Fahrenheit converted to Celsius
-ok 23 - thermometer: Fahrenheit converted to Celsius
+ok 31 - thermometer: Fahrenheit converted to Celsius
   ---
-  duration_ms: 0.075805
+  duration_ms: 0.117028
   type: 'test'
   ...
 # Subtest: RMSSD: null until 5 clean intervals, then correct value
-ok 24 - RMSSD: null until 5 clean intervals, then correct value
+ok 32 - RMSSD: null until 5 clean intervals, then correct value
   ---
-  duration_ms: 0.238759
+  duration_ms: 0.333612
   type: 'test'
   ...
 # Subtest: plausibility filter drops impossible readings
-ok 25 - plausibility filter drops impossible readings
+ok 33 - plausibility filter drops impossible readings
   ---
-  duration_ms: 0.267548
+  duration_ms: 0.394605
   type: 'test'
   ...
-1..25
-# tests 25
+1..33
+# tests 33
 # suites 0
-# pass 25
+# pass 33
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 112.135047
+# duration_ms 196.079525

@@ -9,6 +9,9 @@ Date of last run: 2026-12-15 · Node v22 · Chromium (Playwright) · commit base
 | Unit tests - Gemini proxy | `node --test tests/api/gemini.test.js` | **15 / 15 passed** |
 | Unit tests - Bluetooth smartwatch parsers (heart rate, RR/HRV, SpO₂, temperature) | `node --test tests/api/wearable-ble.test.js` | **10 / 10 passed** (2026-12-24) |
 | Smartwatch end-to-end - fake Bluetooth device sending byte-exact 0x2A37 / 0x2A5F packets | `python3 tests/e2e/run_watch_e2e.py` | **26 / 26 passed** (2026-12-24) |
+| Unit tests - account helpers (email-link parsing, password rules, error mapping, reading rows, merge) | `node --test tests/api/accounts.test.js` | **8 / 8 passed** (2026-12-24) |
+| Database security - Row Level Security, consent, deletion cascade, on a real local PostgreSQL | `supabase/tests/run_rls_test.sh` | **8 / 8 passed** (2026-12-24) |
+| Accounts end-to-end - sign-up, email confirmation, guest-data import, sync, token refresh, two tabs, second user isolation, password reset, export, deletion, Finnish, mobile | `python3 tests/e2e/run_accounts_e2e.py` | **44 / 44 passed** (2026-12-24) |
 | Integration tests - MQTT message handling and publishing (fake broker client) | Playwright | passed (see table) |
 | Validation tests - alert rules, scenarios, unit conversion, storage | Playwright | passed |
 | Security tests - API abuse cases, XSS via MQTT, secret scan, CSP headers | Node + Playwright | passed |
@@ -35,6 +38,9 @@ pip install playwright && playwright install chromium
 python3 tests/e2e/run_e2e.py
 node --test tests/api/wearable-ble.test.js
 python3 tests/e2e/run_watch_e2e.py
+node --test tests/api/accounts.test.js
+python3 tests/e2e/run_accounts_e2e.py
+supabase/tests/run_rls_test.sh
 ```
 
 ## 1. Unit and security tests - `api/gemini.js` (15)
@@ -149,6 +155,7 @@ Run against https://savonia-healthband.vercel.app/ after the merge to `main`:
 - **Earlier Playwright audit.** A previous audit run in Codex reported 107 regression checks on the interactive-anatomy commit; those scripts were not committed to this repository. The suite in `tests/` is a new, smaller, reproducible replacement, and the 107 figure is not re-verified here.
 - **Physical hardware, clinical accuracy, accessibility audit (screen readers), load testing of the Vercel function, and offline/service-worker behaviour** have not been tested.
 - The Wokwi firmware source is not stored in this repository.
+- **Live Supabase in the automated suite.** The browser tests use `tests/e2e/mock_supabase.py`, which speaks the same Auth and REST API; the real database policies are tested on PostgreSQL with a minimal stand-in for Supabase's `auth` schema (`auth.users`, `auth.uid()`). Real email delivery and Supabase's own rate limits are covered only by the manual check below.
 - **Physical smartwatch in the automated suite.** CI has no Bluetooth radio, so `navigator.bluetooth` is replaced by a fake device that sends the same bytes a watch sends. Parsing, the dashboard, alerts, CSV export and the no-MQTT privacy rule are verified; pairing with a real watch is covered only by the manual check below. Accuracy of a watch's optical sensor is the manufacturer's, not tested here.
 
 ## Manual verification checklist (tick before a demo or grading)
@@ -159,4 +166,5 @@ Run against https://savonia-healthband.vercel.app/ after the merge to `main`:
 - [ ] AI Doctor answers a question; consent dialog appears first
 - [ ] Skin photo upload returns an analysis
 - [ ] Language switch to Finnish translates all visible labels
+- [ ] Accounts: create an account, confirm the email, add a reminder, sign out (data disappears from the browser), sign in on another browser (reminder is back), then delete the test account
 - [ ] Smartwatch: turn on heart-rate broadcast on the watch (e.g. Garmin *Broadcast Heart Rate*), open the site in Chrome or Edge, *Device Simulator* → *Connect smartwatch*, pick the watch; the live dial shows your heart rate, HRV appears after a few seconds, *Export CSV* downloads the readings

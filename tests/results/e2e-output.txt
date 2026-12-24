@@ -66,4 +66,4 @@ PASS Performance: page load event < 3 s on local server
 PASS Performance: 500 MQTT messages processed in < 3 s
 PASS Performance: JS heap < 100 MB after load test
 
-67/67 checks passed. Performance: {'load_seconds': 0.17, 'mqtt_500_msgs_seconds': 0.76, 'js_heap_mb': 10}
+67/67 checks passed. Performance: {'load_seconds': 0.3, 'mqtt_500_msgs_seconds': 0.72, 'js_heap_mb': 10}

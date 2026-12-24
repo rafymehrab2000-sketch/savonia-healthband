@@ -1,0 +1,9 @@
+PASS sign-up without health-data consent is rejected
+PASS a user cannot read, change or delete another user's rows
+PASS a user cannot write rows into another account
+PASS the consent timestamp cannot be edited by the user
+PASS impossible readings are rejected by the database
+PASS signed-out visitors cannot read any table
+PASS signed-out visitors cannot call account deletion
+PASS deleting an account removes all of its data and nothing else
+All RLS checks passed.

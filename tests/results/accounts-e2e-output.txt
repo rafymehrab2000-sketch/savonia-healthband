@@ -1,0 +1,45 @@
+PASS top bar shows a Sign in button
+PASS dialog opens on the sign-in view
+PASS weak password is refused before anything is sent
+PASS sign-up without health-data consent is refused
+PASS valid sign-up asks the user to confirm their email
+PASS password never appears in a URL
+PASS sign-in before email confirmation explains what to do
+PASS wrong password gives a clear message
+PASS confirmation link removes the tokens from the address bar
+PASS first sign-in offers to add this browser's guest data
+PASS the offer counts the guest data
+PASS guest history is saved to Aino's account
+PASS account view shows name and email
+PASS top bar shows Aino's initials
+PASS new reminder saved to the account
+PASS new health check saved to the account
+PASS language preference saved to the account
+PASS real smartwatch readings are saved to the account
+PASS expired session is refreshed and the save still succeeds
+PASS after reload the user is still signed in
+PASS after reload history comes back from the account
+PASS a second tab shares the session
+PASS account view shows the saved reading count
+PASS data export contains history, reminders and watch readings
+PASS sign-out clears health data from this browser
+PASS top bar is back to Sign in
+PASS the other tab is signed out too
+PASS no import offer for a fresh browser state
+PASS Mikko sees none of Aino's history or reminders
+PASS Mikko's account starts with no readings
+PASS reset request does not reveal whether the account exists
+PASS recovery link opens the new-password form
+PASS new password is saved
+PASS sign-in works with the new password and restores Aino's data
+PASS deletion needs the account's own email typed in
+PASS deleting the account removes it and its data on the server
+PASS after deletion the browser is signed out and empty
+PASS no native confirm() pop-ups are used
+PASS account dialog is translated to Finnish
+PASS without configuration the app explains that accounts are not set up
+PASS guest saving still works without configuration
+PASS account dialog fits a 375 px phone screen
+PASS no horizontal overflow on mobile
+PASS no JavaScript errors
+44/44 account checks passed

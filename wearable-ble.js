@@ -151,7 +151,9 @@
   }
 
   function record(now) {
-    state.samples.push({ ts: new Date(now).toISOString(), hr: state.hr, rr: state.lastRR.join(' '), hrv: state.hrv, spo2: state.spo2, temp: state.temp, contact: state.contact });
+    const sample = { ts: new Date(now).toISOString(), hr: state.hr, rr: state.lastRR.join(' '), rrList: state.lastRR.slice(), hrv: state.hrv, spo2: state.spo2, temp: state.temp, contact: state.contact };
+    state.samples.push(sample);
+    if (root.HBAccount && root.HBAccount.signedIn && state.contact !== false) root.HBAccount.queueReading(sample, state.name);
     if (state.samples.length > MAX_SAMPLES) state.samples.shift();
   }
 

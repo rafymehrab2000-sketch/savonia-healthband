@@ -1,0 +1,222 @@
+[
+  {
+    "name": "top bar shows a Sign in button",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "dialog opens on the sign-in view",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "weak password is refused before anything is sent",
+    "pass": true,
+    "detail": "Use at least 8 characters.\n\nName (optional)\nEmail\nPassword (8+ characters, letters and numbers)\nI agree that HealthBand stores the health information I enter or record (symptom checks, reminders, smar"
+  },
+  {
+    "name": "sign-up without health-data consent is refused",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "valid sign-up asks the user to confirm their email",
+    "pass": true,
+    "detail": "Check your email"
+  },
+  {
+    "name": "password never appears in a URL",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sign-in before email confirmation explains what to do",
+    "pass": true,
+    "detail": "Confirm your email first: open the link we sent you.\n\nEmail\nPassword\nSign in\nForgot password?\nCreate an account\n\nNo account? You can keep using Health"
+  },
+  {
+    "name": "wrong password gives a clear message",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "confirmation link removes the tokens from the address bar",
+    "pass": true,
+    "detail": "http://127.0.0.1:46181/index.html"
+  },
+  {
+    "name": "first sign-in offers to add this browser's guest data",
+    "pass": true,
+    "detail": "Add this device's data?"
+  },
+  {
+    "name": "the offer counts the guest data",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "guest history is saved to Aino's account",
+    "pass": true,
+    "detail": "dict_keys(['history', 'reminders', 'prefs'])"
+  },
+  {
+    "name": "account view shows name and email",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "top bar shows Aino's initials",
+    "pass": true,
+    "detail": "AV\nAino Virtanen"
+  },
+  {
+    "name": "new reminder saved to the account",
+    "pass": true,
+    "detail": "[{'id': 1798146006600, 'med': 'Ibuprofen 400 mg', 'time': '08:00', 'active': True}]"
+  },
+  {
+    "name": "new health check saved to the account",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "language preference saved to the account",
+    "pass": true,
+    "detail": "{'lang': 'fi', 'dark': False, 'tempUnitC': True}"
+  },
+  {
+    "name": "real smartwatch readings are saved to the account",
+    "pass": true,
+    "detail": "3"
+  },
+  {
+    "name": "expired session is refreshed and the save still succeeds",
+    "pass": true,
+    "detail": "(1, 4)"
+  },
+  {
+    "name": "after reload the user is still signed in",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "after reload history comes back from the account",
+    "pass": true,
+    "detail": "4"
+  },
+  {
+    "name": "a second tab shares the session",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "account view shows the saved reading count",
+    "pass": true,
+    "detail": "4 \u00b7 last 24/12/2026, 23:00"
+  },
+  {
+    "name": "data export contains history, reminders and watch readings",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sign-out clears health data from this browser",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "top bar is back to Sign in",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "the other tab is signed out too",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no import offer for a fresh browser state",
+    "pass": true,
+    "detail": "Your account"
+  },
+  {
+    "name": "Mikko sees none of Aino's history or reminders",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Mikko's account starts with no readings",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "reset request does not reveal whether the account exists",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "recovery link opens the new-password form",
+    "pass": true,
+    "detail": "Choose a new password"
+  },
+  {
+    "name": "new password is saved",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sign-in works with the new password and restores Aino's data",
+    "pass": true,
+    "detail": "[True, 4, 1]"
+  },
+  {
+    "name": "deletion needs the account's own email typed in",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "deleting the account removes it and its data on the server",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "after deletion the browser is signed out and empty",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no native confirm() pop-ups are used",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "account dialog is translated to Finnish",
+    "pass": true,
+    "detail": "Kirjaudu sis\u00e4\u00e4n"
+  },
+  {
+    "name": "without configuration the app explains that accounts are not set up",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "guest saving still works without configuration",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "account dialog fits a 375 px phone screen",
+    "pass": true,
+    "detail": "{'x': 11.25, 'y': 179.59375, 'width': 352.5, 'height': 380.796875}"
+  },
+  {
+    "name": "no horizontal overflow on mobile",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no JavaScript errors",
+    "pass": true,
+    "detail": "[]"
+  }
+]

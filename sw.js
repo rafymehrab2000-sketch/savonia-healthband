@@ -1,9 +1,9 @@
-const CACHE = 'savonia-hb-v4';
+const CACHE = 'savonia-hb-v5';
 const SHELL = [
   '/', '/index.html', '/ai-doctor-hero.webp', '/digital-human.webp',
   '/monitor-heart.webp', '/monitor-movement.webp', '/monitor-oxygen.webp',
   '/monitor-temperature.webp', '/symptom-brain.webp',
-  '/dashboard-anatomy.css', '/dashboard-anatomy.js', '/wearable-ble.js',
+  '/dashboard-anatomy.css', '/dashboard-anatomy.js', '/wearable-ble.js', '/config.js', '/accounts.js',
 ];
 
 self.addEventListener('install', event => {
