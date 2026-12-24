@@ -5,4 +5,5 @@
 window.HB_CONFIG = window.HB_CONFIG || {
   supabaseUrl: 'https://sxmbtgwqdplqxbclolqw.supabase.co',
   supabaseKey: 'sb_publishable_QKdqGpIr4QH60EsWVcVzbw_D4kJiNdl',
+  google: false,     // true once the Google provider is enabled in Supabase (Authentication -> Sign In / Providers)
 };

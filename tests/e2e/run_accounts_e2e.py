@@ -31,12 +31,13 @@ B = ("mikko@example.fi", "Mikkeli2027band")
 def main():
     srv, base = serve()
     msrv, api = mock.start()
-    cfg = f"window.HB_CONFIG={{supabaseUrl:'{api}',supabaseKey:'{mock.API_KEY}'}};"
+    cfg = f"window.HB_CONFIG={{supabaseUrl:'{api}',supabaseKey:'{mock.API_KEY}',google:true}};"
+    seen_notice = "try{localStorage.setItem('hbStorageNotice','1')}catch(e){}"
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=["--no-sandbox"])
         ctx = b.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
         ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((base, api)) else r.abort())
-        ctx.add_init_script(cfg + FAKE_BT)
+        ctx.add_init_script(cfg + seen_notice + FAKE_BT)
         pg = ctx.new_page()
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -173,10 +174,91 @@ def main():
         check("after deletion the browser is signed out and empty", pg.evaluate("!HBAccount.signedIn&&history.length===0"))
         check("no native confirm() pop-ups are used", not dialog_opened, dialog_opened)
 
+        # ---- Google sign-in: consent first, nothing saved before it ----
+        urllib.request.urlopen(api + "/__test/google?email=sanna%40gmail.com&name=Sanna%20Korhonen")
+        pg.goto(base + "/index.html"); pg.wait_for_timeout(700)
+        pg.click("#acctBtn"); pg.wait_for_timeout(200)
+        check("sign-in offers Continue with Google", pg.locator("[data-act=google]").is_visible())
+        check("sign-in links to privacy policy and terms", pg.locator("#acctBody a[href='privacy.html']").count() >= 1 and pg.locator("#acctBody a[href='terms.html']").count() >= 1)
+        with pg.expect_navigation():
+            pg.click("[data-act=google]")
+        pg.wait_for_timeout(1500)
+        check("returning from Google signs the user in and removes tokens from the URL", pg.evaluate("HBAccount.signedIn") and "access_token" not in pg.url, pg.url)
+        check("first Google sign-in asks for health-data consent", pg.inner_text("#acctTitle") == "One more step", pg.inner_text("#acctTitle"))
+        pg.evaluate("saveHistory({severity:'low'},30,'female')"); pg.wait_for_timeout(1500)
+        check("nothing is saved to a Google account before consent", "history" not in mget(api, "/__test/state?email=sanna@gmail.com")["user_data"])
+        pg.click("#acctForm button[type=submit]"); pg.wait_for_timeout(300)
+        check("consent step needs the box ticked", "Tick the box" in pg.inner_text(".acct-flash"))
+        pg.check("#acctConsent"); pg.click("#acctForm button[type=submit]"); pg.wait_for_timeout(1200)
+        st = mget(api, "/__test/state?email=sanna@gmail.com")
+        check("the check made before consent is offered for import, not saved silently", pg.inner_text("#acctTitle") == "Add this device's data?" and "history" not in st["user_data"])
+        pg.click("[data-act=import-yes]"); pg.wait_for_timeout(1200)
+        st = mget(api, "/__test/state?email=sanna@gmail.com")
+        check("agreeing records consent and opens the account", st["consent"] and pg.inner_text("#acctTitle") == "Your account", (st["consent"], pg.inner_text("#acctTitle")))
+        check("Google name is used for the account", "Sanna Korhonen" in pg.inner_text("#acctBody") and pg.inner_text("#acctBtn .acct-avatar") == "SK")
+        check("Google accounts see that Google manages the password", pg.locator("#acctPwForm").get_attribute("hidden") is not None)
+        pg.click(".acct-x")
+        pg.evaluate("saveHistory({severity:'medium',severityLabel:'Medium',symptoms:'sore throat'},30,'female')"); pg.wait_for_timeout(1600)
+        check("after consent the Google user's data is saved", len(mget(api, "/__test/state?email=sanna@gmail.com")["user_data"].get("history", [])) >= 1)
+        pg.evaluate("switchTab('device')"); pg.wait_for_timeout(200)
+        pg.click("#watchBtnConnect"); pg.wait_for_timeout(3300)
+        pg.evaluate("HBAccount.flush()"); pg.wait_for_timeout(600); pg.click("#watchBtnDisconnect")
+
+        # ---- My saved data ----
+        pg.click("#acctBtn"); pg.wait_for_timeout(300)
+        pg.locator("summary", has_text="My saved data").click(); pg.wait_for_timeout(900)
+        body = pg.inner_text("#acctMyData")
+        check("My saved data lists previous health checks", pg.locator("#acctMyData .acct-list li").count() >= 2 and "Moderate" in body, body[:200])
+        check("My saved data shows the daily smartwatch history", pg.locator("#acctDaily table tbody tr").count() >= 1 and pg.inner_text("#acctDaily tbody tr td:nth-child(2)") in ("72", "73", "74", "75"),
+              pg.inner_text("#acctDaily")[:200])
+        pg.click("[data-act=open-history]"); pg.wait_for_timeout(400)
+        check("Open full history goes to the history list", pg.evaluate("document.getElementById('histCard').style.display") == "block")
+        pg.click("#acctBtn"); pg.click("[data-act=signout]"); pg.wait_for_timeout(700)
+
+        # ---- declining consent deletes the new Google account ----
+        urllib.request.urlopen(api + "/__test/google?email=olli%40gmail.com&name=Olli%20M")
+        pg.click("#acctBtn")
+        with pg.expect_navigation():
+            pg.click("[data-act=google]")
+        pg.wait_for_timeout(1500)
+        pg.click("[data-act=consent-no]"); pg.wait_for_timeout(800)
+        check("declining consent deletes the new account and signs out", not mget(api, "/__test/state?email=olli@gmail.com")["exists"] and not pg.evaluate("HBAccount.signedIn"))
+
+        # ---- reloading with an unconsented Google session asks again ----
+        urllib.request.urlopen(api + "/__test/google?email=aada%40gmail.com&name=Aada")
+        pg.click("#acctBtn")
+        with pg.expect_navigation():
+            pg.click("[data-act=google]")
+        pg.wait_for_timeout(1500)
+        pg.reload(); pg.wait_for_timeout(1500)
+        check("an unconsented session gets the consent step again after reload", pg.evaluate("document.getElementById('acctDlg').open") and pg.inner_text("#acctTitle") == "One more step")
+        pg.click("[data-act=consent-no]"); pg.wait_for_timeout(700)
+
         # ---- Finnish UI ----
         pg.evaluate("toggleLang()"); pg.click("#acctBtn"); pg.wait_for_timeout(200)
         check("account dialog is translated to Finnish", pg.inner_text("#acctTitle") == "Kirjaudu sisään", pg.inner_text("#acctTitle"))
         pg.evaluate("HBAccount.close();toggleLang()")
+
+        # ---- storage notice ----
+        n = b.new_context()
+        n.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        np_ = n.new_page(); np_.goto(base + "/index.html"); np_.wait_for_timeout(600)
+        check("first visit shows the essential-storage notice", np_.locator("#storageNote").is_visible())
+        check("the notice says there are no tracking cookies and links the policy",
+              "tracking" in np_.inner_text("#storageNote") and np_.locator("#storageNote a[href='privacy.html']").count() == 1)
+        np_.click("#storageNoteOk"); np_.reload(); np_.wait_for_timeout(500)
+        check("the notice stays dismissed after reload", not np_.locator("#storageNote").is_visible())
+        # ---- privacy policy and terms pages ----
+        np_.goto(base + "/privacy.html"); np_.wait_for_timeout(300)
+        check("privacy policy page loads", np_.inner_text("h1:visible") == "Privacy policy")
+        check("privacy policy names the controller, EU storage, Google and deletion",
+              all(k in np_.inner_text("article[lang=en]") for k in ["Data controller", "Ireland", "Continue with Google", "Delete account", "tietosuoja.fi"]))
+        np_.click("[data-lang=fi]")
+        check("privacy policy switches to Finnish", np_.inner_text("h1:visible") == "Tietosuojaseloste")
+        np_.goto(base + "/terms.html"); np_.wait_for_timeout(300)
+        check("terms page loads (follows the chosen language) and says it is not medical advice",
+              np_.inner_text("h1:visible") in ("Terms of use", "Käyttöehdot") and ("112" in np_.inner_text("article:visible")))
+        n.close()
 
         # ---- no configuration: guest mode only ----
         g = b.new_context()
@@ -191,7 +273,7 @@ def main():
         # ---- mobile layout ----
         m = b.new_context(viewport={"width": 375, "height": 740})
         m.route("**/*", lambda r: r.continue_() if r.request.url.startswith((base, api)) else r.abort())
-        m.add_init_script(cfg)
+        m.add_init_script(cfg + seen_notice)
         mp = m.new_page(); mp.goto(base + "/index.html"); mp.wait_for_timeout(600)
         mp.click("#acctBtn"); mp.wait_for_timeout(200)
         box = mp.locator(".acct-card").bounding_box()

@@ -36,10 +36,33 @@ PASS deletion needs the account's own email typed in
 PASS deleting the account removes it and its data on the server
 PASS after deletion the browser is signed out and empty
 PASS no native confirm() pop-ups are used
+PASS sign-in offers Continue with Google
+PASS sign-in links to privacy policy and terms
+PASS returning from Google signs the user in and removes tokens from the URL
+PASS first Google sign-in asks for health-data consent
+PASS nothing is saved to a Google account before consent
+PASS consent step needs the box ticked
+PASS the check made before consent is offered for import, not saved silently
+PASS agreeing records consent and opens the account
+PASS Google name is used for the account
+PASS Google accounts see that Google manages the password
+PASS after consent the Google user's data is saved
+PASS My saved data lists previous health checks
+PASS My saved data shows the daily smartwatch history
+PASS Open full history goes to the history list
+PASS declining consent deletes the new account and signs out
+PASS an unconsented session gets the consent step again after reload
 PASS account dialog is translated to Finnish
+PASS first visit shows the essential-storage notice
+PASS the notice says there are no tracking cookies and links the policy
+PASS the notice stays dismissed after reload
+PASS privacy policy page loads
+PASS privacy policy names the controller, EU storage, Google and deletion
+PASS privacy policy switches to Finnish
+PASS terms page loads (follows the chosen language) and says it is not medical advice
 PASS without configuration the app explains that accounts are not set up
 PASS guest saving still works without configuration
 PASS account dialog fits a 375 px phone screen
 PASS no horizontal overflow on mobile
 PASS no JavaScript errors
-44/44 account checks passed
+67/67 account checks passed

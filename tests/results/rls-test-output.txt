@@ -1,8 +1,12 @@
-PASS sign-up without health-data consent is rejected
+PASS email sign-up without health-data consent is rejected
 PASS a user cannot read, change or delete another user's rows
 PASS a user cannot write rows into another account
 PASS the consent timestamp cannot be edited by the user
 PASS impossible readings are rejected by the database
+PASS a Google user cannot save health data before giving consent
+PASS after consent the Google user can save their data
+PASS the daily smartwatch summary is correct
+PASS the daily summary only covers the caller's own readings
 PASS signed-out visitors cannot read any table
 PASS signed-out visitors cannot call account deletion
 PASS deleting an account removes all of its data and nothing else

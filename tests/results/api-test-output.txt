@@ -2,199 +2,199 @@ TAP version 13
 # Subtest: parses the confirmation / recovery fragment Supabase Auth appends
 ok 1 - parses the confirmation / recovery fragment Supabase Auth appends
   ---
-  duration_ms: 2.023002
+  duration_ms: 1.702327
   type: 'test'
   ...
 # Subtest: parses an expired-link error fragment
 ok 2 - parses an expired-link error fragment
   ---
-  duration_ms: 0.491529
+  duration_ms: 0.259429
   type: 'test'
   ...
 # Subtest: ignores unrelated or empty fragments
 ok 3 - ignores unrelated or empty fragments
   ---
-  duration_ms: 0.120637
+  duration_ms: 1.037422
   type: 'test'
   ...
 # Subtest: email validation
 ok 4 - email validation
   ---
-  duration_ms: 0.303651
+  duration_ms: 0.300758
   type: 'test'
   ...
 # Subtest: password rules
 ok 5 - password rules
   ---
-  duration_ms: 0.172429
+  duration_ms: 0.184593
   type: 'test'
   ...
 # Subtest: maps Supabase Auth errors to user-facing codes
 ok 6 - maps Supabase Auth errors to user-facing codes
   ---
-  duration_ms: 0.137282
+  duration_ms: 0.157079
   type: 'test'
   ...
 # Subtest: converts watch samples into database rows within the schema limits
 ok 7 - converts watch samples into database rows within the schema limits
   ---
-  duration_ms: 0.197121
+  duration_ms: 0.227654
   type: 'test'
   ...
 # Subtest: merging guest history into the account keeps order and drops duplicates
 ok 8 - merging guest history into the account keeps order and drops duplicates
   ---
-  duration_ms: 0.470532
+  duration_ms: 0.573941
   type: 'test'
   ...
 # Subtest: rejects non-POST with 405 and Allow header
 ok 9 - rejects non-POST with 405 and Allow header
   ---
-  duration_ms: 1.156607
+  duration_ms: 1.118541
   type: 'test'
   ...
 # Subtest: rejects foreign Origin with 403 (CSRF / key-abuse protection)
 ok 10 - rejects foreign Origin with 403 (CSRF / key-abuse protection)
   ---
-  duration_ms: 0.234792
+  duration_ms: 0.185645
   type: 'test'
   ...
 # Subtest: rejects missing Origin with 403
 ok 11 - rejects missing Origin with 403
   ---
-  duration_ms: 1.208771
+  duration_ms: 0.965687
   type: 'test'
   ...
 # Subtest: rejects non-JSON content type with 415
 ok 12 - rejects non-JSON content type with 415
   ---
-  duration_ms: 0.205038
+  duration_ms: 0.127265
   type: 'test'
   ...
 # Subtest: rejects unknown feature, including prototype keys, with 400
 ok 13 - rejects unknown feature, including prototype keys, with 400
   ---
-  duration_ms: 0.499305
+  duration_ms: 0.442032
   type: 'test'
   ...
 # Subtest: rejects empty, oversize and non-string prompts with 400
 ok 14 - rejects empty, oversize and non-string prompts with 400
   ---
-  duration_ms: 0.340773
+  duration_ms: 0.237128
   type: 'test'
   ...
 # Subtest: rejects image on a text-only feature and wrong part counts
 ok 15 - rejects image on a text-only feature and wrong part counts
   ---
-  duration_ms: 0.160552
+  duration_ms: 0.157507
   type: 'test'
   ...
 # Subtest: rejects bad image MIME type and non-base64 data
 ok 16 - rejects bad image MIME type and non-base64 data
   ---
-  duration_ms: 0.313994
+  duration_ms: 0.301329
   type: 'test'
   ...
 # Subtest: rejects images over the 2 MB limit
 ok 17 - rejects images over the 2 MB limit
   ---
-  duration_ms: 0.211618
+  duration_ms: 0.18602
   type: 'test'
   ...
 # Subtest: returns 503 when key or model is not configured, or model name is malformed
 ok 18 - returns 503 when key or model is not configured, or model name is malformed
   ---
-  duration_ms: 0.353873
+  duration_ms: 0.291762
   type: 'test'
   ...
 # Subtest: happy path: forwards to Gemini with key in header only, strips thought parts, never leaks the key
 ok 19 - happy path: forwards to Gemini with key in header only, strips thought parts, never leaks the key
   ---
-  duration_ms: 0.577172
+  duration_ms: 0.567642
   type: 'test'
   ...
 # Subtest: applies per-feature output token limits
 ok 20 - applies per-feature output token limits
   ---
-  duration_ms: 0.739736
+  duration_ms: 1.36738
   type: 'test'
   ...
 # Subtest: upstream errors are mapped without leaking details: 429 stays 429, others become 502
 ok 21 - upstream errors are mapped without leaking details: 429 stays 429, others become 502
   ---
-  duration_ms: 1.153996
+  duration_ms: 0.273917
   type: 'test'
   ...
 # Subtest: network failure and empty model output return 502
 ok 22 - network failure and empty model output return 502
   ---
-  duration_ms: 0.444669
+  duration_ms: 0.489607
   type: 'test'
   ...
 # Subtest: HEALTHBAND_ORIGIN overrides the allowed origin
 ok 23 - HEALTHBAND_ORIGIN overrides the allowed origin
   ---
-  duration_ms: 0.223302
+  duration_ms: 0.168788
   type: 'test'
   ...
 # Subtest: heart rate: 8-bit value, no contact support, no RR
 ok 24 - heart rate: 8-bit value, no contact support, no RR
   ---
-  duration_ms: 2.41157
+  duration_ms: 2.063775
   type: 'test'
   ...
 # Subtest: heart rate: 16-bit value
 ok 25 - heart rate: 16-bit value
   ---
-  duration_ms: 0.269213
+  duration_ms: 0.211259
   type: 'test'
   ...
 # Subtest: heart rate: contact supported but not detected
 ok 26 - heart rate: contact supported but not detected
   ---
-  duration_ms: 0.135636
+  duration_ms: 0.121938
   type: 'test'
   ...
 # Subtest: heart rate: energy expended and RR intervals (1/1024 s units -> ms)
 ok 27 - heart rate: energy expended and RR intervals (1/1024 s units -> ms)
   ---
-  duration_ms: 0.134226
+  duration_ms: 0.200131
   type: 'test'
   ...
 # Subtest: SFLOAT decoding incl. negative exponent and reserved NaN
 ok 28 - SFLOAT decoding incl. negative exponent and reserved NaN
   ---
-  duration_ms: 0.252102
+  duration_ms: 0.250812
   type: 'test'
   ...
 # Subtest: pulse oximeter: SpO2 and pulse rate
 ok 29 - pulse oximeter: SpO2 and pulse rate
   ---
-  duration_ms: 0.277793
+  duration_ms: 0.209333
   type: 'test'
   ...
 # Subtest: thermometer: Celsius FLOAT 36.6
 ok 30 - thermometer: Celsius FLOAT 36.6
   ---
-  duration_ms: 0.282713
+  duration_ms: 0.208631
   type: 'test'
   ...
 # Subtest: thermometer: Fahrenheit converted to Celsius
 ok 31 - thermometer: Fahrenheit converted to Celsius
   ---
-  duration_ms: 0.117028
+  duration_ms: 0.132442
   type: 'test'
   ...
 # Subtest: RMSSD: null until 5 clean intervals, then correct value
 ok 32 - RMSSD: null until 5 clean intervals, then correct value
   ---
-  duration_ms: 0.333612
+  duration_ms: 0.308753
   type: 'test'
   ...
 # Subtest: plausibility filter drops impossible readings
 ok 33 - plausibility filter drops impossible readings
   ---
-  duration_ms: 0.394605
+  duration_ms: 0.296194
   type: 'test'
   ...
 1..33
@@ -205,4 +205,4 @@ ok 33 - plausibility filter drops impossible readings
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 196.079525
+# duration_ms 171.294778

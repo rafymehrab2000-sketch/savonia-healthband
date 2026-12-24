@@ -12,10 +12,14 @@
 create table if not exists public.profiles (
   id                      uuid primary key references auth.users (id) on delete cascade,
   display_name            text check (char_length(display_name) <= 80),
-  health_data_consent_at  timestamptz not null,          -- explicit consent (GDPR Art. 9(2)(a))
+  health_data_consent_at  timestamptz,                   -- explicit consent (GDPR Art. 9(2)(a)); null until given
   created_at              timestamptz not null default now(),
   updated_at              timestamptz not null default now()
 );
+
+-- Google sign-in creates the account before the app can ask for consent, so the column is nullable;
+-- until consent is recorded the Row Level Security rules below block every health-data table.
+alter table public.profiles alter column health_data_consent_at drop not null;
 
 -- ---------- user_data: the app's saved state, one JSON document per kind ----------
 create table if not exists public.user_data (
@@ -54,19 +58,59 @@ drop trigger if exists user_data_touch on public.user_data;
 create trigger user_data_touch before update on public.user_data for each row execute function public.touch_updated_at();
 
 -- ---------- create the profile when someone signs up ----------
--- The app sends display_name and health_data_consent=true as sign-up metadata. Without consent the
--- NOT NULL constraint rejects the sign-up, so no account can exist without recorded consent.
+-- Email sign-up: the app sends display_name and health_data_consent=true as metadata; an email
+-- sign-up without consent is rejected. Google sign-up: name comes from Google, consent is asked in
+-- the app on first sign-in (give_health_data_consent) and no health data can be saved before that.
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
+declare
+  consent boolean := coalesce((new.raw_user_meta_data ->> 'health_data_consent') = 'true', false);
+  provider text := coalesce(new.raw_app_meta_data ->> 'provider', 'email');
 begin
+  if provider = 'email' and not consent then
+    raise exception 'health data consent is required' using errcode = '23502';
+  end if;
   insert into public.profiles (id, display_name, health_data_consent_at)
   values (
     new.id,
-    left(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), 80),
-    case when (new.raw_user_meta_data ->> 'health_data_consent') = 'true' then now() end
+    left(nullif(trim(coalesce(new.raw_user_meta_data ->> 'display_name', new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name')), ''), 80),
+    case when consent then now() end
   );
   return new;
 end $$;
+
+-- ---------- consent ----------
+create or replace function public.has_health_consent() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and health_data_consent_at is not null)
+$$;
+
+create or replace function public.give_health_data_consent() returns timestamptz
+language plpgsql security definer set search_path = '' as $$
+declare at timestamptz;
+begin
+  if auth.uid() is null then raise exception 'not signed in' using errcode = '28000'; end if;
+  update public.profiles set health_data_consent_at = coalesce(health_data_consent_at, now())
+   where id = auth.uid() returning health_data_consent_at into at;
+  return at;
+end $$;
+
+-- ---------- smartwatch history: one row per day, computed under the caller's own RLS ----------
+create or replace function public.my_daily_readings(p_days int default 30, p_tz text default 'UTC')
+returns table (day date, readings bigint, avg_hr numeric, min_hr smallint, max_hr smallint,
+               avg_hrv numeric, avg_spo2 numeric, avg_temp numeric, devices text)
+language sql stable security invoker set search_path = '' as $$
+  select (r.recorded_at at time zone p_tz)::date as day,
+         count(*),
+         round(avg(r.heart_rate), 0), min(r.heart_rate), max(r.heart_rate),
+         round(avg(r.hrv_rmssd), 0), round(avg(r.spo2), 0), round(avg(r.temp_c), 1),
+         string_agg(distinct r.device, ', ')
+    from public.watch_readings r
+   where r.user_id = auth.uid()
+     and r.recorded_at > now() - make_interval(days => least(greatest(coalesce(p_days, 30), 1), 366))
+   group by 1
+   order by 1 desc
+$$;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
@@ -91,13 +135,14 @@ create policy "own profile: update" on public.profiles for update to authenticat
 
 drop policy if exists "own data: all" on public.user_data;
 create policy "own data: all" on public.user_data for all to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+  using ((select auth.uid()) = user_id and (select public.has_health_consent()))
+  with check ((select auth.uid()) = user_id and (select public.has_health_consent()));
 
 drop policy if exists "own readings: read"   on public.watch_readings;
 drop policy if exists "own readings: insert" on public.watch_readings;
 drop policy if exists "own readings: delete" on public.watch_readings;
-create policy "own readings: read"   on public.watch_readings for select to authenticated using ((select auth.uid()) = user_id);
-create policy "own readings: insert" on public.watch_readings for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "own readings: read"   on public.watch_readings for select to authenticated using ((select auth.uid()) = user_id and (select public.has_health_consent()));
+create policy "own readings: insert" on public.watch_readings for insert to authenticated with check ((select auth.uid()) = user_id and (select public.has_health_consent()));
 create policy "own readings: delete" on public.watch_readings for delete to authenticated using ((select auth.uid()) = user_id);
 
 -- ---------- privileges: nothing for signed-out visitors ----------
@@ -109,3 +154,5 @@ grant select, insert, delete                 on public.watch_readings to authent
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 revoke all on function public.handle_new_user() from public, anon, authenticated;
+revoke all on function public.give_health_data_consent(), public.has_health_consent(), public.my_daily_readings(int, text) from public, anon;
+grant execute on function public.give_health_data_consent(), public.has_health_consent(), public.my_daily_readings(int, text) to authenticated;

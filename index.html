@@ -2035,6 +2035,7 @@ header{display:none!important}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <span id="darkBtnLabel">Dark Mode</span>
     </button>
+    <div class="sfooter-legal"><a href="privacy.html" target="_blank" rel="noopener" class="tl" data-en="Privacy" data-fi="Tietosuoja">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener" class="tl" data-en="Terms" data-fi="Ehdot">Terms</a></div>
   </div>
 </aside>
 
@@ -3006,6 +3007,11 @@ header{display:none!important}
 </div><!-- /app-shell -->
 
 <!-- Share Modal -->
+<div class="storage-note" id="storageNote" role="region" aria-label="Storage notice" hidden>
+  <p><span class="tl" data-en="HealthBand uses only essential browser storage to keep you signed in and remember your settings. No advertising or tracking cookies." data-fi="HealthBand käyttää vain välttämätöntä selaimen tallennustilaa kirjautumisen ja asetusten muistamiseen. Ei mainos- tai seurantaevästeitä.">HealthBand uses only essential browser storage to keep you signed in and remember your settings. No advertising or tracking cookies.</span>
+  <a href="privacy.html" target="_blank" rel="noopener" class="tl" data-en="Privacy policy" data-fi="Tietosuojaseloste">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener" class="tl" data-en="Terms" data-fi="Käyttöehdot">Terms</a></p>
+  <button type="button" id="storageNoteOk" class="tl" data-en="OK" data-fi="Selvä">OK</button>
+</div>
 <dialog class="acct-dlg" id="acctDlg" aria-labelledby="acctTitle">
   <div class="acct-card">
     <div class="acct-top"><h2 id="acctTitle">Sign in</h2><button type="button" class="acct-x" onclick="HBAccount.close()" aria-label="Close">✕</button></div>
@@ -3193,6 +3199,12 @@ function hbRenderSaved(){
   [renderHistory,renderReminders,typeof updateSidebarBadges==='function'?updateSidebarBadges:null].forEach(fn=>{try{fn&&fn();}catch(e){}});
   try{const d=document.getElementById('tab-dashboard');if(d&&d.classList.contains('active'))renderDashboard();}catch(e){}
 }
+(function(){
+  const n=document.getElementById('storageNote');if(!n)return;
+  let seen=false;try{seen=localStorage.getItem('hbStorageNotice')==='1';}catch(e){}
+  if(!seen)n.hidden=false;
+  document.getElementById('storageNoteOk').addEventListener('click',()=>{n.hidden=true;try{localStorage.setItem('hbStorageNotice','1');}catch(e){}});
+})();
 function hbSavePrefs(){if(!hbApplying&&window.HBAccount)HBAccount.save('prefs',hbAppData.get().prefs);}
 const HISTORY_MAX=50;
 function toggleLang(){lang=lang==='en'?'fi':'en';localStorage.setItem('shLang',lang);applyLang();hbSavePrefs();if(window.HBAccount)HBAccount.refreshUI();const lbl=document.getElementById('langBtnLabel');if(lbl)lbl.textContent=lang==='en'?'🇫🇮 Suomi':'🇬🇧 English';const flg=document.getElementById('langFlagIcon');if(flg)flg.textContent=lang==='en'?'🇫🇮':'🇬🇧';const old=document.getElementById('langBtnOld');if(old)old.textContent=lang==='en'?'🇫🇮 Suomi':'🇬🇧 English';// update topbar title for current tab
@@ -4488,7 +4500,7 @@ function renderDashboard(){
       <div class="ov-device-card">
         <div class="ov-device-title">🔒 ${tl('Privacy & Data (GDPR)','Tietosuoja (GDPR)')}</div>
         <div style="font-size:11.5px;color:var(--text2);line-height:1.6;margin-bottom:9px">
-          ${tl('All data stored <strong>only on this device</strong>. No servers, no tracking.','Kaikki tiedot tallennettu <strong>vain tälle laitteelle</strong>. Ei palvelimia, ei seurantaa.')}
+          ${window.HBAccount&&HBAccount.signedIn?tl('Signed in: your data is saved to <strong>your private account</strong> (EU). No tracking.','Kirjautuneena: tietosi tallennetaan <strong>yksityiselle tilillesi</strong> (EU). Ei seurantaa.'):tl('Guest: data stored <strong>only on this device</strong>. No tracking.','Vieras: tiedot tallennettu <strong>vain tälle laitteelle</strong>. Ei seurantaa.')}
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
           <button onclick="gdprExportData()" class="btn btn-primary btn-sm">📥 ${tl('Export JSON','Vie JSON')}</button>
@@ -4497,7 +4509,7 @@ function renderDashboard(){
         </div>
         <div id="privacyStorageBox" style="display:none;margin-top:8px"></div>
         <div style="margin-top:9px;font-size:10.5px;color:var(--text2);border-top:1px solid var(--border);padding-top:7px">
-          🇪🇺 GDPR · ${tl('No tracking · No cookies · Storage key','Ei seurantaa · Ei evästeitä · Avain')} <code style="font-size:10px;background:var(--surface2);padding:1px 5px;border-radius:4px">shv6</code>
+          🇪🇺 GDPR · ${tl('No tracking or advertising cookies','Ei seuranta- tai mainosevästeitä')} · <a href="privacy.html" target="_blank" rel="noopener">${tl('Privacy policy','Tietosuojaseloste')}</a> · <a href="terms.html" target="_blank" rel="noopener">${tl('Terms','Käyttöehdot')}</a>
         </div>
       </div>
       <div class="ov-device-card">
@@ -6850,5 +6862,31 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 .acct-section form{margin-top:10px}
 .acct-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .acct-row.end{justify-content:flex-end;border-top:1px solid var(--border);padding-top:12px}
+
+/* Google sign-in, consent, My data, storage notice */
+.acct-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:#1f1f1f;font:600 14px var(--font,inherit);font-family:inherit;cursor:pointer}
+.acct-google:hover{border-color:#9aa0a6;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.acct-google:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.acct-or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--text2);font-size:12px}
+.acct-or::before,.acct-or::after{content:"";flex:1;height:1px;background:var(--border)}
+.acct-h3{font-size:12.5px;margin:14px 0 6px;color:var(--text2)}
+.acct-list{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.acct-list li{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;font-size:12.5px;padding:6px 8px;border:1px solid var(--border);border-radius:8px}
+.acct-list li span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-sev{font-weight:700}.acct-sev.high,.acct-sev.emergency{color:#dc2626}.acct-sev.medium{color:#d97706}.acct-sev.low{color:#059669}
+.acct-table-wrap{overflow-x:auto}
+.acct-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.acct-table th,.acct-table td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+.acct-table th{color:var(--text2);font-weight:600;font-size:11.5px}
+.acct-legal{margin-right:auto;font-size:12px;align-self:center}
+.acct-legal a,.acct-note a,.acct-check a{color:var(--primary)}
+.sfooter-legal{font-size:11px;color:var(--text2);text-align:center;padding:4px 0 2px}
+.sfooter-legal a{color:var(--text2)}
+.storage-note{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:900;width:min(640px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);font-size:12.5px;line-height:1.5}
+.storage-note[hidden]{display:none}
+.storage-note p{margin:0}
+.storage-note a{color:var(--primary);font-weight:600}
+.storage-note button{flex:none;font:700 13px inherit;font-family:inherit;padding:8px 16px;border-radius:9px;border:0;background:var(--primary);color:#04121a;cursor:pointer}
+@media(max-width:600px){.storage-note{flex-direction:column;align-items:stretch;bottom:76px}}
 </style></body>
 </html>

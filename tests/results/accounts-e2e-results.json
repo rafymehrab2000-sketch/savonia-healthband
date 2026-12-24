@@ -12,7 +12,7 @@
   {
     "name": "weak password is refused before anything is sent",
     "pass": true,
-    "detail": "Use at least 8 characters.\n\nName (optional)\nEmail\nPassword (8+ characters, letters and numbers)\nI agree that HealthBand stores the health information I enter or record (symptom checks, reminders, smar"
+    "detail": "Use at least 8 characters.\n\nContinue with Google\nor\nName (optional)\nEmail\nPassword (8+ characters, letters and numbers)\nI agree that HealthBand stores the health information I enter or record (symptom"
   },
   {
     "name": "sign-up without health-data consent is refused",
@@ -32,7 +32,7 @@
   {
     "name": "sign-in before email confirmation explains what to do",
     "pass": true,
-    "detail": "Confirm your email first: open the link we sent you.\n\nEmail\nPassword\nSign in\nForgot password?\nCreate an account\n\nNo account? You can keep using Health"
+    "detail": "Confirm your email first: open the link we sent you.\n\nContinue with Google\nor\nEmail\nPassword\nSign in\nForgot password?\nCreate an account\n\nNo account? Y"
   },
   {
     "name": "wrong password gives a clear message",
@@ -42,7 +42,7 @@
   {
     "name": "confirmation link removes the tokens from the address bar",
     "pass": true,
-    "detail": "http://127.0.0.1:46503/index.html"
+    "detail": "http://127.0.0.1:35935/index.html"
   },
   {
     "name": "first sign-in offers to add this browser's guest data",
@@ -57,7 +57,7 @@
   {
     "name": "guest history is saved to Aino's account",
     "pass": true,
-    "detail": "dict_keys(['history', 'prefs', 'reminders'])"
+    "detail": "dict_keys(['history', 'reminders', 'prefs'])"
   },
   {
     "name": "account view shows name and email",
@@ -72,7 +72,7 @@
   {
     "name": "new reminder saved to the account",
     "pass": true,
-    "detail": "[{'id': 1798147288502, 'med': 'Ibuprofen 400 mg', 'time': '08:00', 'active': True}]"
+    "detail": "[{'id': 1798156596259, 'med': 'Ibuprofen 400 mg', 'time': '08:00', 'active': True}]"
   },
   {
     "name": "new health check saved to the account",
@@ -112,7 +112,7 @@
   {
     "name": "account view shows the saved reading count",
     "pass": true,
-    "detail": "3 \u00b7 last 24/12/2026, 23:21"
+    "detail": "3 \u00b7 last 25/12/2026, 01:56"
   },
   {
     "name": "data export contains history, reminders and watch readings",
@@ -190,9 +190,124 @@
     "detail": "[]"
   },
   {
+    "name": "sign-in offers Continue with Google",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sign-in links to privacy policy and terms",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "returning from Google signs the user in and removes tokens from the URL",
+    "pass": true,
+    "detail": "http://127.0.0.1:35935/index.html"
+  },
+  {
+    "name": "first Google sign-in asks for health-data consent",
+    "pass": true,
+    "detail": "One more step"
+  },
+  {
+    "name": "nothing is saved to a Google account before consent",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "consent step needs the box ticked",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "the check made before consent is offered for import, not saved silently",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "agreeing records consent and opens the account",
+    "pass": true,
+    "detail": "(True, 'Your account')"
+  },
+  {
+    "name": "Google name is used for the account",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Google accounts see that Google manages the password",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "after consent the Google user's data is saved",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "My saved data lists previous health checks",
+    "pass": true,
+    "detail": "My saved data\nRecent health checks\n25/12/2026, 01:57:07\nModerate\n25/12/2026, 01:57:03\nMild\nOpen full history\nMedication reminders\n\nNo reminders yet.\n\nSmartwatch history (last 30 days)\nDay\tAvg HR\tMin\u2013m"
+  },
+  {
+    "name": "My saved data shows the daily smartwatch history",
+    "pass": true,
+    "detail": "Day\tAvg HR\tMin\u2013max\tHRV\tSpO\u2082\tSamples\nThu 24/12\t72\t72\u201373\t12\t97%\t3"
+  },
+  {
+    "name": "Open full history goes to the history list",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "declining consent deletes the new account and signs out",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "an unconsented session gets the consent step again after reload",
+    "pass": true,
+    "detail": ""
+  },
+  {
     "name": "account dialog is translated to Finnish",
     "pass": true,
     "detail": "Kirjaudu sis\u00e4\u00e4n"
+  },
+  {
+    "name": "first visit shows the essential-storage notice",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "the notice says there are no tracking cookies and links the policy",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "the notice stays dismissed after reload",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "privacy policy page loads",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "privacy policy names the controller, EU storage, Google and deletion",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "privacy policy switches to Finnish",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "terms page loads (follows the chosen language) and says it is not medical advice",
+    "pass": true,
+    "detail": ""
   },
   {
     "name": "without configuration the app explains that accounts are not set up",
@@ -207,7 +322,7 @@
   {
     "name": "account dialog fits a 375 px phone screen",
     "pass": true,
-    "detail": "{'x': 11.25, 'y': 179.59375, 'width': 352.5, 'height': 380.796875}"
+    "detail": "{'x': 11.25, 'y': 110, 'width': 352.5, 'height': 520}"
   },
   {
     "name": "no horizontal overflow on mobile",

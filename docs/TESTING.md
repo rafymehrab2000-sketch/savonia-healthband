@@ -10,8 +10,8 @@ Date of last run: 2026-12-15 · Node v22 · Chromium (Playwright) · commit base
 | Unit tests - Bluetooth smartwatch parsers (heart rate, RR/HRV, SpO₂, temperature) | `node --test tests/api/wearable-ble.test.js` | **10 / 10 passed** (2026-12-24) |
 | Smartwatch end-to-end - fake Bluetooth device sending byte-exact 0x2A37 / 0x2A5F packets | `python3 tests/e2e/run_watch_e2e.py` | **26 / 26 passed** (2026-12-24) |
 | Unit tests - account helpers (email-link parsing, password rules, error mapping, reading rows, merge) | `node --test tests/api/accounts.test.js` | **8 / 8 passed** (2026-12-24) |
-| Database security - Row Level Security, consent, deletion cascade, on a real local PostgreSQL | `supabase/tests/run_rls_test.sh` | **8 / 8 passed** (2026-12-24) |
-| Accounts end-to-end - sign-up, email confirmation, guest-data import, sync, token refresh, two tabs, second user isolation, password reset, export, deletion, Finnish, mobile | `python3 tests/e2e/run_accounts_e2e.py` | **44 / 44 passed** (2026-12-24) |
+| Database security - Row Level Security, consent, deletion cascade, on a real local PostgreSQL | `supabase/tests/run_rls_test.sh` | **12 / 12 passed** (2026-12-25) |
+| Accounts end-to-end - sign-up, email confirmation, guest-data import, sync, token refresh, two tabs, second user isolation, password reset, export, deletion, Google sign-in with consent step, My saved data, storage notice, privacy and terms pages, Finnish, mobile | `python3 tests/e2e/run_accounts_e2e.py` | **67 / 67 passed** (2026-12-25) |
 | Integration tests - MQTT message handling and publishing (fake broker client) | Playwright | passed (see table) |
 | Validation tests - alert rules, scenarios, unit conversion, storage | Playwright | passed |
 | Security tests - API abuse cases, XSS via MQTT, secret scan, CSP headers | Node + Playwright | passed |

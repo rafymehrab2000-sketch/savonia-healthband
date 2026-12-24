@@ -96,6 +96,8 @@
   const KEY = String(cfg.supabaseKey || '');
   const configured = /^https:\/\/[\w.-]+$/.test(BASE) || /^http:\/\/127\.0\.0\.1:\d+$/.test(BASE);
   const enabled = configured && KEY.length > 20;
+  const googleEnabled = enabled && cfg.google === true;
+  const PRIVACY_URL = 'privacy.html', TERMS_URL = 'terms.html';
   const SESSION_KEY = 'hbSession';
   const OWNER_KEY = 'hbCacheOwner';
 
@@ -130,6 +132,7 @@
     same: ['The new password must be different from the old one.', 'Uuden salasanan on oltava eri kuin vanha.'],
     rate: ['Too many attempts. Wait a minute and try again.', 'Liian monta yritystä. Odota hetki ja yritä uudelleen.'],
     consent: ['The account could not be created. Accept the health-data consent and try again.', 'Tiliä ei voitu luoda. Hyväksy terveystietojen suostumus ja yritä uudelleen.'],
+    consentBox: ['Tick the box to agree, or choose not to and delete the account.', 'Hyväksy rastittamalla ruutu tai valitse, ettet hyväksy, ja poista tili.'],
     network: ['No connection to the account service. Check your internet connection.', 'Ei yhteyttä tilipalveluun. Tarkista internetyhteys.'],
     unknown: ['Something went wrong. Try again.', 'Jokin meni vikaan. Yritä uudelleen.'],
     short: ['Use at least 8 characters.', 'Käytä vähintään 8 merkkiä.'],
@@ -164,7 +167,7 @@
       access_token: j.access_token,
       refresh_token: j.refresh_token,
       expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
-      user: j.user ? { id: j.user.id, email: j.user.email, user_metadata: j.user.user_metadata || {} } : (session && session.user),
+      user: j.user ? { id: j.user.id, email: j.user.email, user_metadata: j.user.user_metadata || {}, app_metadata: j.user.app_metadata || {} } : (session && session.user),
     };
   }
   async function refresh() {
@@ -227,6 +230,12 @@
     await afterSignIn(true);
   }
 
+  /** Google sign-in: Supabase Auth sends the user to Google and back with tokens in the URL fragment. */
+  function signInWithGoogle() {
+    store.set('hbAuthPending', 'google');
+    root.location.assign(BASE + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirectTo()));
+  }
+
   async function sendReset(email) {
     await raw('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirectTo()), { method: 'POST', body: { email: email.trim() }, auth: false });
   }
@@ -283,12 +292,26 @@
   }
 
   /** Called after any sign-in. On the first sign-in on a device with guest data, ask before importing it. */
+  const consented = () => !!(profile && profile.health_data_consent_at);
+  let pendingInteractive = false;
+
+  async function giveConsent() {
+    await api('/rest/v1/rpc/give_health_data_consent', { method: 'POST', body: {} });
+    await afterSignIn(pendingInteractive);
+  }
+
   async function afterSignIn(interactive) {
     const owner = store.get(OWNER_KEY);
     const local = root.hbAppData ? root.hbAppData.get() : { history: [], reminders: [], prefs: {} };
     const cloud = await pull();
     const guestData = !owner && ((local.history || []).length || (local.reminders || []).length);
     if (owner && owner !== session.user.id) clearDeviceCopy(); // another account's cache: never mix
+    if (!consented()) {             // Google sign-up: ask before anything is stored
+      pendingInteractive = interactive;
+      view = 'consent';
+      updateButton(); renderDialog();
+      return;
+    }
     if (guestData && interactive) {
       importOffer = { local, cloud };
       view = 'import';
@@ -326,7 +349,7 @@
 
   /** Queue a value for saving; writes are debounced and retried. */
   function save(key, value, immediate) {
-    if (!session || !['history', 'reminders', 'prefs'].includes(key)) return;
+    if (!session || !consented() || !['history', 'reminders', 'prefs'].includes(key)) return;
     pending[key] = value;
     clearTimeout(saveTimers[key]);
     saveTimers[key] = setTimeout(() => flush(key), immediate ? 0 : 1200);
@@ -357,7 +380,7 @@
 
   /** Smartwatch samples (from wearable-ble.js) are uploaded in small batches. */
   function queueReading(sample, device) {
-    if (!session) return;
+    if (!session || !consented()) return;
     readingQueue.push(...readingRows([sample], device));
     if (readingQueue.length > 20000) readingQueue.splice(0, readingQueue.length - 20000);
     if (readingQueue.length >= 30) flushReadings();
@@ -494,22 +517,24 @@
       html = `<p>${esc(t('Accounts are not set up on this server yet. You can keep using HealthBand as a guest; your data stays in this browser.', 'Tilejä ei ole vielä otettu käyttöön tällä palvelimella. Voit käyttää HealthBandia vieraana; tietosi pysyvät tässä selaimessa.'))}</p>`;
     } else if (view === 'signin' && !session) {
       setTitle(t('Sign in', 'Kirjaudu sisään'));
-      html = `${flashHtml()}<form id="acctForm" data-action="signin" novalidate>
+      html = `${flashHtml()}${googleEnabled ? `<button type="button" class="acct-google" data-act="google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>${esc(t('Continue with Google', 'Jatka Googlella'))}</span></button>
+      <div class="acct-or"><span>${esc(t('or', 'tai'))}</span></div>` : ''}<form id="acctForm" data-action="signin" novalidate>
         ${field('acctEmail', t('Email', 'Sähköposti'), 'email', 'autocomplete="email" required')}
         ${field('acctPassword', t('Password', 'Salasana'), 'password', 'autocomplete="current-password" required')}
         <button class="acct-primary" type="submit">${esc(t('Sign in', 'Kirjaudu sisään'))}</button>
       </form>
       <div class="acct-links"><button type="button" data-view="forgot">${esc(t('Forgot password?', 'Unohditko salasanan?'))}</button>
       <button type="button" data-view="signup">${esc(t('Create an account', 'Luo tili'))}</button></div>
-      <p class="acct-note">${esc(t('No account? You can keep using HealthBand as a guest; guest data stays only in this browser.', 'Ei tiliä? Voit jatkaa vieraana; vierastiedot pysyvät vain tässä selaimessa.'))}</p>`;
+      <p class="acct-note">${esc(t('No account? You can keep using HealthBand as a guest; guest data stays only in this browser.', 'Ei tiliä? Voit jatkaa vieraana; vierastiedot pysyvät vain tässä selaimessa.'))}</p><p class="acct-note">${esc(t('By continuing you accept the', 'Jatkamalla hyväksyt'))} <a href="${TERMS_URL}" target="_blank" rel="noopener">${esc(t('Terms of use', 'käyttöehdot'))}</a> ${esc(t('and the', 'ja'))} <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${esc(t('Privacy policy', 'tietosuojaselosteen'))}</a>.</p>`;
     } else if (view === 'signup' && !session) {
       setTitle(t('Create your account', 'Luo tili'));
-      html = `${flashHtml()}<form id="acctForm" data-action="signup" novalidate>
+      html = `${flashHtml()}${googleEnabled ? `<button type="button" class="acct-google" data-act="google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>${esc(t('Continue with Google', 'Jatka Googlella'))}</span></button>
+      <div class="acct-or"><span>${esc(t('or', 'tai'))}</span></div>` : ''}<form id="acctForm" data-action="signup" novalidate>
         ${field('acctName', t('Name (optional)', 'Nimi (valinnainen)'), 'text', 'autocomplete="name" maxlength="80"')}
         ${field('acctEmail', t('Email', 'Sähköposti'), 'email', 'autocomplete="email" required')}
         ${field('acctPassword', t('Password (8+ characters, letters and numbers)', 'Salasana (8+ merkkiä, kirjaimia ja numeroita)'), 'password', 'autocomplete="new-password" minlength="8" maxlength="72" required')}
         <label class="acct-check"><input id="acctConsent" type="checkbox" required>
-          <span>${esc(t('I agree that HealthBand stores the health information I enter or record (symptom checks, reminders, smartwatch readings) in my account so I can use it on any device. I can download or delete it at any time.', 'Hyväksyn, että HealthBand tallentaa syöttämäni tai tallentamani terveystiedot (oiretarkistukset, muistutukset, älykellolukemat) tililleni, jotta voin käyttää niitä millä tahansa laitteella. Voin ladata tai poistaa ne milloin tahansa.'))}</span></label>
+          <span>${esc(t('I agree that HealthBand stores the health information I enter or record (symptom checks, reminders, smartwatch readings) in my account so I can use it on any device. I can download or delete it at any time.', 'Hyväksyn, että HealthBand tallentaa syöttämäni tai tallentamani terveystiedot (oiretarkistukset, muistutukset, älykellolukemat) tililleni, jotta voin käyttää niitä millä tahansa laitteella. Voin ladata tai poistaa ne milloin tahansa.'))} <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${esc(t('Privacy policy', 'Tietosuojaseloste'))}</a> · <a href="${TERMS_URL}" target="_blank" rel="noopener">${esc(t('Terms', 'Käyttöehdot'))}</a></span></label>
         <button class="acct-primary" type="submit">${esc(t('Create account', 'Luo tili'))}</button>
       </form>
       <div class="acct-links"><button type="button" data-view="signin">${esc(t('I already have an account', 'Minulla on jo tili'))}</button></div>
@@ -529,6 +554,16 @@
       html = `${flashHtml()}<form id="acctForm" data-action="reset" novalidate>
         ${field('acctPassword', t('New password', 'Uusi salasana'), 'password', 'autocomplete="new-password" minlength="8" maxlength="72" required')}
         <button class="acct-primary" type="submit">${esc(t('Save new password', 'Tallenna uusi salasana'))}</button></form>`;
+    } else if (view === 'consent' && session) {
+      setTitle(t('One more step', 'Vielä yksi vaihe'));
+      html = `${flashHtml()}<p>${esc(t('Signed in as', 'Kirjautunut:'))} <strong>${esc(session.user.email)}</strong>.</p>
+        <form id="acctForm" data-action="consent" novalidate>
+          <label class="acct-check"><input id="acctConsent" type="checkbox" required>
+          <span>${esc(t('I agree that HealthBand stores the health information I enter or record (symptom checks, reminders, smartwatch readings) in my account so I can use it on any device. I can download or delete it at any time.', 'Hyväksyn, että HealthBand tallentaa syöttämäni tai tallentamani terveystiedot (oiretarkistukset, muistutukset, älykellolukemat) tililleni, jotta voin käyttää niitä millä tahansa laitteella. Voin ladata tai poistaa ne milloin tahansa.'))} <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${esc(t('Privacy policy', 'Tietosuojaseloste'))}</a> · <a href="${TERMS_URL}" target="_blank" rel="noopener">${esc(t('Terms', 'Käyttöehdot'))}</a></span></label>
+          <button class="acct-primary" type="submit">${esc(t('Agree and continue', 'Hyväksy ja jatka'))}</button>
+        </form>
+        <div class="acct-links"><button type="button" data-act="consent-no">${esc(t("I don't agree: delete this account", 'En hyväksy: poista tämä tili'))}</button></div>
+        <p class="acct-note">${esc(t('Nothing is saved to your account until you agree.', 'Tilillesi ei tallenneta mitään ennen hyväksyntää.'))}</p>`;
     } else if (view === 'import' && session && importOffer) {
       setTitle(t('Add this device\'s data?', 'Lisätäänkö laitteen tiedot?'));
       const h = (importOffer.local.history || []).length, r = (importOffer.local.reminders || []).length;
@@ -547,9 +582,18 @@
           <div><dt>${esc(t('Smartwatch readings', 'Älykellolukemat'))}</dt><dd id="acctReadings">…</dd></div>
           <div><dt>${esc(t('Member since', 'Jäsen alkaen'))}</dt><dd>${profile && profile.created_at ? esc(new Date(profile.created_at).toLocaleDateString(locale())) : '—'}</dd></div>
         </dl>
+        <details class="acct-section" id="acctMyData"><summary>${esc(t('My saved data', 'Tallennetut tietoni'))}</summary>
+          <h3 class="acct-h3">${esc(t('Recent health checks', 'Viimeisimmät terveystarkistukset'))}</h3>
+          ${(app.history || []).length ? `<ul class="acct-list">${(app.history || []).slice(0, 8).map(h => `<li><span>${esc(h.time || '')}</span><span class="acct-sev ${esc(h.severity || '')}">${esc(h.severityLabel || h.severity || '')}</span><span class="acct-muted">${esc((h.result && h.result.conditions && h.result.conditions[0] && h.result.conditions[0].name) || h.symptoms || '')}</span></li>`).join('')}</ul>` : `<p class="acct-muted">${esc(t('No health checks yet.', 'Ei vielä terveystarkistuksia.'))}</p>`}
+          <button type="button" class="acct-secondary" data-act="open-history">${esc(t('Open full history', 'Avaa koko historia'))}</button>
+          <h3 class="acct-h3">${esc(t('Medication reminders', 'Lääkemuistutukset'))}</h3>
+          ${(app.reminders || []).length ? `<ul class="acct-list">${(app.reminders || []).slice(0, 8).map(r => `<li><span>${esc(r.time || '')}</span><span>${esc(r.med || r.name || '')}</span><span class="acct-muted">${esc(r.dose || r.freq || '')}</span></li>`).join('')}</ul>` : `<p class="acct-muted">${esc(t('No reminders yet.', 'Ei vielä muistutuksia.'))}</p>`}
+          <h3 class="acct-h3">${esc(t('Smartwatch history (last 30 days)', 'Älykellohistoria (30 päivää)'))}</h3>
+          <div id="acctDaily" class="acct-muted">…</div>
+        </details>
         <details class="acct-section"><summary>${esc(t('Profile and password', 'Profiili ja salasana'))}</summary>
           <form id="acctNameForm" data-action="name">${field('acctName', t('Name', 'Nimi'), 'text', `maxlength="80" value="${esc((profile && profile.display_name) || '')}"`)}<button class="acct-secondary" type="submit">${esc(t('Save name', 'Tallenna nimi'))}</button></form>
-          <form id="acctPwForm" data-action="reset" novalidate>${field('acctPassword', t('New password', 'Uusi salasana'), 'password', 'autocomplete="new-password" minlength="8" maxlength="72"')}<button class="acct-secondary" type="submit">${esc(t('Change password', 'Vaihda salasana'))}</button></form>
+          ${isGoogleOnly() ? `<p class="acct-note">${esc(t('You sign in with Google, so your password is managed by Google.', 'Kirjaudut Googlella, joten salasanaasi hallinnoi Google.'))}</p>` : ''}<form id="acctPwForm" data-action="reset" novalidate ${isGoogleOnly() ? 'hidden' : ''}>${field('acctPassword', t('New password', 'Uusi salasana'), 'password', 'autocomplete="new-password" minlength="8" maxlength="72"')}<button class="acct-secondary" type="submit">${esc(t('Change password', 'Vaihda salasana'))}</button></form>
         </details>
         <details class="acct-section"><summary>${esc(t('Your data', 'Tietosi'))}</summary>
           <div class="acct-row"><button class="acct-secondary" type="button" data-act="export">${esc(t('Download all my data (JSON)', 'Lataa kaikki tietoni (JSON)'))}</button>
@@ -560,7 +604,8 @@
           <p>${esc(t('This permanently deletes your account, health history, reminders and smartwatch readings. It cannot be undone.', 'Tämä poistaa pysyvästi tilisi, terveyshistoriasi, muistutuksesi ja älykellolukemasi. Toimintoa ei voi perua.'))}</p>
           <form id="acctDelForm" data-action="delete">${field('acctDelConfirm', t('Type your email to confirm', 'Vahvista kirjoittamalla sähköpostisi'), 'email', 'autocomplete="off"')}<button class="acct-danger" type="submit">${esc(t('Delete my account permanently', 'Poista tilini pysyvästi'))}</button></form>
         </details>
-        <div class="acct-row end"><button class="acct-secondary" type="button" data-act="signout">${esc(t('Sign out', 'Kirjaudu ulos'))}</button></div>`;
+        <div class="acct-row end"><span class="acct-legal"><a href="${PRIVACY_URL}" target="_blank" rel="noopener">${esc(t('Privacy', 'Tietosuoja'))}</a> · <a href="${TERMS_URL}" target="_blank" rel="noopener">${esc(t('Terms', 'Ehdot'))}</a></span><button class="acct-secondary" type="button" data-act="signout">${esc(t('Sign out', 'Kirjaudu ulos'))}</button></div>`;
+      setTimeout(loadDaily, 0); // after the dialog HTML is in the page
       readingStats().then(s => {
         const el = doc.getElementById('acctReadings');
         if (el) el.textContent = s.total + (s.last ? ' · ' + t('last', 'viimeisin') + ' ' + new Date(s.last.recorded_at).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) : '');
@@ -572,6 +617,25 @@
     if (first && dlg && dlg.open && !box.contains(doc.activeElement)) first.focus();
   }
   let pendingEmail = '';
+
+  function isGoogleOnly() {
+    const a = session && session.user.app_metadata;
+    return !!(a && a.provider === 'google' && !(a.providers || []).includes('email'));
+  }
+
+  async function loadDaily() {
+    const el = doc.getElementById('acctDaily');
+    if (!el) return;
+    try {
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'UTC';
+      const rows = await api('/rest/v1/rpc/my_daily_readings', { method: 'POST', body: { p_days: 30, p_tz: tz } });
+      if (!rows || !rows.length) { el.textContent = t('No smartwatch readings yet. Connect a watch on the Device page.', 'Ei vielä älykellolukemia. Yhdistä kello Laite-sivulla.'); return; }
+      const d = s => new Date(s + 'T12:00:00').toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'numeric' });
+      const v = x => (x == null ? '—' : esc(x));
+      el.classList.remove('acct-muted');
+      el.innerHTML = `<div class="acct-table-wrap"><table class="acct-table"><thead><tr><th>${esc(t('Day', 'Päivä'))}</th><th>${esc(t('Avg HR', 'Syke ka.'))}</th><th>${esc(t('Min–max', 'Min–max'))}</th><th>HRV</th><th>SpO₂</th><th>${esc(t('Samples', 'Näytteet'))}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(d(r.day))}</td><td>${v(r.avg_hr)}</td><td>${v(r.min_hr)}–${v(r.max_hr)}</td><td>${v(r.avg_hrv)}</td><td>${r.avg_spo2 == null ? '—' : esc(r.avg_spo2) + '%'}</td><td>${esc(r.readings)}</td></tr>`).join('')}</tbody></table></div>`;
+    } catch (_) { el.textContent = '—'; }
+  }
 
   function busy(form, on) {
     form.querySelectorAll('button,input').forEach(el => { el.disabled = on; });
@@ -603,7 +667,10 @@
     busy(form, true);
     try {
       if (action === 'signin') await signIn(val('acctEmail'), val('acctPassword'));
-      else if (action === 'signup') {
+      else if (action === 'consent') {
+        if (!form.querySelector('#acctConsent').checked) { busy(form, false); return fail('consentBox'); }
+        await giveConsent();
+      } else if (action === 'signup') {
         pendingEmail = val('acctEmail').trim();
         const r = await signUp(pendingEmail, val('acctPassword'), val('acctName'), true);
         if (r === 'confirm-email') { view = 'checkEmail'; renderDialog(); }
@@ -638,6 +705,9 @@
     a.disabled = true;
     try {
       if (a.dataset.act === 'signout') { await signOut(); close(); }
+      else if (a.dataset.act === 'google') { signInWithGoogle(); return; }
+      else if (a.dataset.act === 'consent-no') { await deleteAccount(); close(); }
+      else if (a.dataset.act === 'open-history') { close(); if (typeof root.switchTab === 'function') root.switchTab('checker'); const hc = doc.getElementById('histCard'); if (hc) setTimeout(() => hc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150); }
       else if (a.dataset.act === 'export') await exportAll();
       else if (a.dataset.act === 'csv') await exportReadingsCsv();
       else if (a.dataset.act === 'resend') { await resendConfirmation(pendingEmail); showFlash('ok', t('Link sent again.', 'Linkki lähetetty uudelleen.')); }
@@ -660,7 +730,7 @@
     if (!dlg) return;
     if (which === 'delete' && session) view = 'account';
     else if (!session && !['signin', 'signup', 'forgot', 'checkEmail'].includes(view)) view = 'signin';
-    else if (session && !['import', 'reset'].includes(view)) view = 'account';
+    else if (session && !['import', 'reset', 'consent'].includes(view)) view = 'account';
     renderDialog();
     if (!dlg.open) dlg.showModal();
     if (which === 'delete') { const d = doc.getElementById('acctDeleteSection'); if (d) d.open = true; }
@@ -677,10 +747,12 @@
     if (info.error) { view = 'signin'; flash = { kind: 'err', text: t('That link is invalid or has expired. Request a new one.', 'Linkki on virheellinen tai vanhentunut. Pyydä uusi.') }; open(); return true; }
     session = { access_token: info.access_token, refresh_token: info.refresh_token, expires_at: info.expires_at, user: null };
     const u = await raw('/auth/v1/user');
-    saveSession({ ...session, user: { id: u.id, email: u.email, user_metadata: u.user_metadata || {} } });
+    saveSession({ ...session, user: { id: u.id, email: u.email, user_metadata: u.user_metadata || {}, app_metadata: u.app_metadata || {} } });
     if (info.type === 'recovery') { await afterSignIn(false); view = 'reset'; open(); return true; }
+    const viaGoogle = store.get('hbAuthPending') === 'google' || (session.user.app_metadata && session.user.app_metadata.provider === 'google');
+    store.del('hbAuthPending');
     await afterSignIn(true);
-    if (view !== 'import') flash = { kind: 'ok', text: t('Email confirmed. Welcome to HealthBand!', 'Sähköposti vahvistettu. Tervetuloa HealthBandiin!') };
+    if (view === 'account') flash = { kind: 'ok', text: viaGoogle ? t('Signed in with Google.', 'Kirjauduttu Googlella.') : t('Email confirmed. Welcome to HealthBand!', 'Sähköposti vahvistettu. Tervetuloa HealthBandiin!') };
     open();
     return true;
   }
@@ -697,6 +769,7 @@
     scheduleRefresh();
     try {
       const cloud = await pull();
+      if (!consented()) { pendingInteractive = true; view = 'consent'; open(); return; }
       if (store.get(OWNER_KEY) !== session.user.id) clearDeviceCopy();
       applyCloud(cloud, root.hbAppData ? root.hbAppData.get() : {}, false);
       store.set(OWNER_KEY, session.user.id);
@@ -719,7 +792,7 @@
     get enabled() { return enabled; },
     get signedIn() { return !!session; },
     get user() { return session && session.user; },
-    open, close, save, queueReading, exportAll, signOut, flush: () => flushAll(), refreshUI: () => { updateButton(); renderDialog(); },
+    open, close, save, queueReading, exportAll, signOut, signInWithGoogle, flush: () => flushAll(), refreshUI: () => { updateButton(); renderDialog(); },
     _helpers: helpers,
   };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();

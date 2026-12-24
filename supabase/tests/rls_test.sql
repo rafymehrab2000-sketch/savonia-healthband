@@ -11,7 +11,7 @@ do $$ begin
   begin
     insert into auth.users (email, raw_user_meta_data) values ('noconsent@example.fi', '{"display_name":"X"}');
     raise exception 'FAIL: sign-up without consent was accepted';
-  exception when not_null_violation then raise notice 'PASS sign-up without health-data consent is rejected';
+  exception when not_null_violation then raise notice 'PASS email sign-up without health-data consent is rejected';
   end;
 end $$;
 
@@ -52,6 +52,45 @@ do $$ declare n int; begin
   end;
 end $$;
 
+-- A Google user exists before giving consent: no health data in or out until consent is recorded
+reset role;
+insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values
+  ('33333333-3333-3333-3333-333333333333', 'sanna@gmail.com', '{"full_name":"Sanna Korhonen"}', '{"provider":"google"}');
+select pg_temp.as_user('33333333-3333-3333-3333-333333333333') \gset
+do $$ declare n int; name text; begin
+  select display_name into name from public.profiles;
+  if name is distinct from 'Sanna Korhonen' then raise exception 'FAIL: Google name not used (%)', name; end if;
+  begin
+    insert into public.user_data (key, value) values ('history', '[]');
+    raise exception 'FAIL: data saved before consent';
+  exception when insufficient_privilege then raise notice 'PASS a Google user cannot save health data before giving consent';
+  end;
+  perform public.give_health_data_consent();
+  insert into public.user_data (key, value) values ('history', '[{"symptoms":"fever"}]');
+  insert into public.watch_readings (recorded_at, device, heart_rate) values
+    ('2026-12-24 08:00+00', 'Venu 3', 60), ('2026-12-24 09:00+00', 'Venu 3', 80), ('2026-12-25 07:00+00', 'Venu 3', 70);
+  select count(*) into n from public.user_data;
+  if n <> 1 then raise exception 'FAIL: data not saved after consent'; end if;
+  raise notice 'PASS after consent the Google user can save their data';
+  begin
+    update public.profiles set health_data_consent_at = null;
+    raise exception 'FAIL: consent can be edited directly';
+  exception when insufficient_privilege then null; end;
+end $$;
+do $$ declare r record; n int; begin
+  select count(*) into n from public.my_daily_readings(3650, 'UTC');
+  select * into r from public.my_daily_readings(3650, 'UTC') where day = '2026-12-24';
+  if n <> 2 or r.readings <> 2 or r.avg_hr <> 70 or r.min_hr <> 60 or r.max_hr <> 80 then raise exception 'FAIL: daily summary wrong % %', n, r; end if;
+  raise notice 'PASS the daily smartwatch summary is correct';
+end $$;
+select pg_temp.as_user('22222222-2222-2222-2222-222222222222') \gset
+do $$ declare n int; begin
+  select count(*) into n from public.my_daily_readings(3650, 'UTC');
+  if n <> 0 then raise exception 'FAIL: daily summary leaks another user''s readings'; end if;
+  raise notice 'PASS the daily summary only covers the caller''s own readings';
+end $$;
+reset role;
+
 -- Signed-out visitors get nothing
 reset role; set role anon; select set_config('request.jwt.claim.sub', '', false) \gset
 do $$ begin
@@ -68,8 +107,8 @@ select public.delete_my_account() \gset
 reset role;
 do $$ declare n int; begin
   select count(*) into n from public.user_data where user_id = '11111111-1111-1111-1111-111111111111'; if n <> 0 then raise exception 'FAIL: data left after deletion'; end if;
-  select count(*) into n from public.watch_readings;   if n <> 0 then raise exception 'FAIL: readings left after deletion'; end if;
-  select count(*) into n from public.profiles;         if n <> 1 then raise exception 'FAIL: profile count %', n; end if;
-  select count(*) into n from public.user_data;        if n <> 1 then raise exception 'FAIL: Mikko''s data was affected'; end if;
+  select count(*) into n from public.watch_readings where user_id = '11111111-1111-1111-1111-111111111111'; if n <> 0 then raise exception 'FAIL: readings left after deletion'; end if;
+  select count(*) into n from public.profiles;         if n <> 2 then raise exception 'FAIL: profile count %', n; end if;
+  select count(*) into n from public.user_data where user_id = '22222222-2222-2222-2222-222222222222'; if n <> 1 then raise exception 'FAIL: Mikko''s data was affected'; end if;
   raise notice 'PASS deleting an account removes all of its data and nothing else';
 end $$;

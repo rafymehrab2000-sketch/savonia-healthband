@@ -6,8 +6,9 @@ isolation that Row Level Security enforces in the real database (supabase/tests/
 the real policies). Test-only helpers under /__test/ hand out the email links a real inbox would get.
 """
 import json, secrets, threading, time, uuid
+from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote
 
 API_KEY = "sb_publishable_TEST_0123456789abcdefghij"
 
@@ -22,6 +23,7 @@ class Store:
         self.readings = {}     # uid -> {recorded_at: row}
         self.log = []          # (method, path, has_auth)
         self.refresh_calls = 0
+        self.google_next = ("sanna@gmail.com", "Sanna Korhonen")
 
     def by_id(self, uid):
         return next((u for u in self.users.values() if u["id"] == uid), None)
@@ -34,7 +36,9 @@ class Store:
 
     @staticmethod
     def public_user(u):
-        return {"id": u["id"], "email": u["email"], "user_metadata": u["meta"], "identities": [{"provider": "email"}]}
+        prov = u.get("provider", "email")
+        return {"id": u["id"], "email": u["email"], "user_metadata": u["meta"],
+                "app_metadata": {"provider": prov, "providers": [prov]}, "identities": [{"provider": prov}]}
 
     def link_hash(self, u, kind):
         s = self.session(u)
@@ -73,6 +77,20 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path); q = parse_qs(u.query); path = u.path
         if path.startswith("/__test/"):
             return self.test_helper(path, q)
+        if path == "/auth/v1/authorize":   # browser navigation: no apikey header, like real Supabase
+            STORE.log.append((method, self.path, False))
+            if (q.get("provider") or [""])[0] != "google": return self.reply(400, {"msg": "Unsupported provider"})
+            email, name = STORE.google_next
+            with STORE.lock:
+                u = STORE.users.get(email)
+                if not u:
+                    u = {"id": str(uuid.uuid4()), "email": email, "password": None, "confirmed": True, "provider": "google",
+                         "meta": {"full_name": name, "display_name": name, "email": email}, "consent": None,
+                         "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                    STORE.users[email] = u
+                h = STORE.link_hash(u, "").replace("&type=", "")
+            target = (q.get("redirect_to") or ["/"])[0] + h
+            self.send_response(302); self.send_header("Location", target); self.send_header("Content-Length", "0"); self.end_headers(); return
         STORE.log.append((method, self.path, bool(self.headers.get("Authorization"))))
         if self.headers.get("apikey") != API_KEY:
             return self.reply(401, {"message": "Invalid API key"})
@@ -102,8 +120,12 @@ class Handler(BaseHTTPRequestHandler):
                 "user_data": {k: v for (i, k), v in STORE.user_data.items() if i == uid},
                 "readings": len(STORE.readings.get(uid, {})),
                 "refresh_calls": STORE.refresh_calls,
+                "consent": bool(STORE.users[email].get("consent")) if email in STORE.users else None,
                 "log": STORE.log[-400:],
             })
+        if path == "/__test/google":
+            STORE.google_next = (email, (q.get("name") or [""])[0])
+            return self.reply(200, {})
         if path == "/__test/expire":
             STORE.tokens.clear()   # every access token becomes invalid (refresh tokens still work)
             return self.reply(200, {})
@@ -122,7 +144,7 @@ class Handler(BaseHTTPRequestHandler):
             if meta.get("health_data_consent") != "true":   # profiles.health_data_consent_at NOT NULL
                 return self.reply(500, {"code": 500, "error_code": "unexpected_failure", "msg": "Database error saving new user"})
             u = {"id": str(uuid.uuid4()), "email": email, "password": pw, "confirmed": False, "meta": meta,
-                 "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "consent": time.time()}
+                 "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "consent": time.time(), "provider": "email"}
             STORE.users[email] = u
             return self.reply(200, {"id": u["id"], "email": email, "identities": [{"provider": "email"}], "confirmation_sent_at": u["created"]})
         if ep == "token" and method == "POST":
@@ -165,6 +187,27 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(401, {"code": "PGRST301", "message": "JWT expired"} if self.headers.get("Authorization") else {"code": "42501", "message": "permission denied"})
         u = STORE.by_id(uid)
         prefer = self.headers.get("Prefer", "")
+        consent = bool(u.get("consent"))
+        if table in ("user_data", "watch_readings") and not consent:   # has_health_consent() in the policies
+            if method == "GET": return self.reply(200, [], {"Content-Range": "*/0"} if "count=exact" in prefer else {})
+            return self.reply(403, {"code": "42501", "message": "new row violates row-level security policy"})
+        if table == "rpc/give_health_data_consent" and method == "POST":
+            u["consent"] = u.get("consent") or time.time()
+            return self.reply(200, "2026-12-25T00:00:00Z")
+        if table == "rpc/my_daily_readings" and method == "POST":
+            if not consent: return self.reply(200, [])
+            days = defaultdict(list)
+            for r in STORE.readings.get(uid, {}).values(): days[r["recorded_at"][:10]].append(r)
+            out = []
+            for d, rs in sorted(days.items(), reverse=True):
+                hr = [r["heart_rate"] for r in rs if r.get("heart_rate") is not None]
+                hv = [r["hrv_rmssd"] for r in rs if r.get("hrv_rmssd") is not None]
+                sp = [r["spo2"] for r in rs if r.get("spo2") is not None]
+                out.append({"day": d, "readings": len(rs), "avg_hr": round(sum(hr) / len(hr)) if hr else None,
+                            "min_hr": min(hr) if hr else None, "max_hr": max(hr) if hr else None,
+                            "avg_hrv": round(sum(hv) / len(hv)) if hv else None, "avg_spo2": round(sum(sp) / len(sp)) if sp else None,
+                            "avg_temp": None, "devices": ", ".join(sorted({r.get("device") or "" for r in rs}))})
+            return self.reply(200, out)
         if table == "user_data":
             if method == "GET":
                 return self.reply(200, [{"key": k, "value": v, "updated_at": "now"} for (i, k), v in STORE.user_data.items() if i == uid])
@@ -179,7 +222,7 @@ class Handler(BaseHTTPRequestHandler):
         if table == "profiles":
             if method == "GET":
                 return self.reply(200, [{"display_name": u["meta"].get("display_name") or None,
-                                         "health_data_consent_at": "2026-12-24T20:00:00Z", "created_at": u["created"]}])
+                                         "health_data_consent_at": "2026-12-24T20:00:00Z" if u.get("consent") else None, "created_at": u["created"]}])
             if method == "PATCH":
                 u["meta"]["display_name"] = (self.body() or {}).get("display_name")
                 return self.reply(204)

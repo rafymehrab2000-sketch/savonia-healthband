@@ -52,7 +52,8 @@ Accounts are optional: with empty values in `config.js` the app runs in guest mo
 4. **Authentication → Sign In / Providers → Email**: keep *Confirm email* on; set minimum password length to 8.
 5. **Project Settings → API Keys**: copy the **Project URL** and the **publishable key** (`sb_publishable_…`) into `config.js`. Never use a secret key (`sb_secret_…`) in the browser.
 6. Commit and push; Vercel redeploys. `vercel.json` already allows `https://*.supabase.co` in the Content-Security-Policy.
-7. Optional for real use: Supabase's built-in email sender has a low hourly limit meant for testing. Add your own SMTP provider under **Authentication → Emails → SMTP Settings** before inviting many users.
+7. Google sign-in: in Google Cloud Console create an OAuth client (type *Web application*) with authorised JavaScript origin `https://savonia-healthband.vercel.app` and redirect URI `https://<project-ref>.supabase.co/auth/v1/callback`; the consent screen needs the privacy policy (`/privacy.html`) and terms (`/terms.html`) URLs. Paste the client ID and secret into Supabase **Authentication → Sign In / Providers → Google**, enable it, then set `google: true` in `config.js`. Google users are asked for health-data consent in the app on first sign-in; nothing is stored before that.
+8. Optional for real use: Supabase's built-in email sender has a low hourly limit meant for testing. Add your own SMTP provider under **Authentication → Emails → SMTP Settings** before inviting many users.
 
 Verify: create an account, open the confirmation email, add a reminder, sign out, sign in on another browser and check that the reminder is there.
 
@@ -65,8 +66,8 @@ Verify: create an account, open the confirmation email, add a reminder, sign out
 node --test tests/api/*.test.js           # expect: 33 pass (Gemini proxy, Bluetooth parsers, account helpers)
 python3 tests/e2e/run_e2e.py              # expect: 67/67 checks passed
 python3 tests/e2e/run_watch_e2e.py        # expect: 26/26
-python3 tests/e2e/run_accounts_e2e.py     # expect: 44/44 (mock Supabase, no account needed)
-supabase/tests/run_rls_test.sh            # expect: 8 PASS lines (needs PostgreSQL 15+ binaries)
+python3 tests/e2e/run_accounts_e2e.py     # expect: 67/67 (mock Supabase, no account needed)
+supabase/tests/run_rls_test.sh            # expect: 12 PASS lines (needs PostgreSQL 15+ binaries)
 ```
 Manual smoke test: open the site → *Device Simulator* → *Connect to Broker* → *Fever* scenario → *Send once* → check Dashboard, Live Monitoring and Alerts.
 
@@ -74,7 +75,7 @@ Manual smoke test: open the site → *Device Simulator* → *Connect to Broker* 
 - Never put the Gemini key in `index.html`, JavaScript files, or Git. Rotate the key if it was ever committed.
 - The public MQTT broker is for synthetic demo data only. Do not publish real health data.
 - `vercel.json` sets the Content-Security-Policy; if you add a new external host (CDN, API), add it to the policy.
-- Update `CACHE` in `sw.js` (currently `savonia-hb-v5`) when you change cached assets.
+- Update `CACHE` in `sw.js` (currently `savonia-hb-v6`) when you change cached assets.
 - Accounts: only the publishable key belongs in `config.js`; Row Level Security in `supabase/schema.sql` is what keeps users apart, so never disable RLS on these tables. Signing out removes health data from the browser.
 
 ## Troubleshooting

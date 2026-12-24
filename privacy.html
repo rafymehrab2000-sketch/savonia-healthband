@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Savonia AI HealthBand</title>
+<meta name="description" content="How Savonia AI HealthBand handles your personal and health data.">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="lg-top">
+  <a href="./" class="lg-back">← HealthBand</a>
+  <div class="lg-lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="fi" aria-pressed="false">Suomi</button>
+  </div>
+</header>
+
+<main class="lg">
+<article lang="en" data-lang-block="en">
+  <h1>Privacy policy</h1>
+  <p class="lg-meta">Last updated 25 December 2026</p>
+  <p class="lg-lead">Savonia AI HealthBand is a student project. It helps you check symptoms, keep medication reminders and look at readings from a smartwatch. It is not a medical device and does not replace a doctor. This page explains what data the app handles, why, where it goes and what you can do about it.</p>
+
+  <h2>Who is responsible</h2>
+  <p>Data controller: Rafy Md Mehrab Hasan, student at Savonia University of Applied Sciences, Kuopio, Finland. Contact: <a href="mailto:rafymehrab2000@gmail.com">rafymehrab2000@gmail.com</a>.</p>
+
+  <h2>Using the app without an account (guest)</h2>
+  <p>As a guest, your health checks, reminders and settings are saved only in your own browser (local storage). They are not sent to our servers. Clearing your browser data, or <em>Delete all</em> in the app, removes them.</p>
+
+  <h2>Data we store when you have an account</h2>
+  <table>
+    <thead><tr><th>Data</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Email address, name (optional, or from Google), password stored only as a secure hash, sign-in times</td><td>To create your account and let only you sign in</td></tr>
+      <tr><td>Date and time you gave consent to store health data</td><td>To show that you agreed</td></tr>
+      <tr><td>Symptom checks and their results, medication reminders</td><td>So they are kept and available on any device you use</td></tr>
+      <tr><td>Smartwatch readings you choose to record: heart rate, heart-rate variability, beat intervals, SpO₂, temperature, skin contact, device name</td><td>To show your history and daily summaries</td></tr>
+      <tr><td>Settings: language, dark mode, temperature unit</td><td>To keep your preferences</td></tr>
+    </tbody>
+  </table>
+  <p>Health information is a special category of personal data. We store it only with your <strong>explicit consent</strong> (EU GDPR Art. 6(1)(a) and 9(2)(a)), which you give when you create the account, or on your first sign-in with Google. Nothing is saved to your account before you agree. You can withdraw consent at any time by deleting your account.</p>
+
+  <h2>Where the data is and who can see it</h2>
+  <ul>
+    <li><strong>Supabase</strong> stores accounts and saved data in a database in the EU (West EU, Ireland). Database rules (row-level security) let each signed-in user read and change only their own records.</li>
+    <li><strong>Vercel</strong> hosts the website and the small server that forwards AI requests. Like any web host, it processes your IP address and technical request data.</li>
+    <li><strong>Google</strong>: if you choose <em>Continue with Google</em>, Google confirms who you are and shares your name, email address and profile picture address with us. We do not get your Google password.</li>
+    <li><strong>Google Gemini</strong> (AI features only): when you use the AI symptom check, skin photo analysis or chat, the text or photo you submit, together with your current vital signs if any are shown, is sent to Google's Gemini service to produce an answer. It is not stored in your account unless it becomes part of a saved health check. Do not use the AI features if you do not want this.</li>
+    <li><strong>Fonts and scripts</strong>: the page loads fonts from Google Fonts and code libraries from unpkg.com and cdn.jsdelivr.net, which receive your IP address when they deliver these files. Some decorative images come from Unsplash.</li>
+    <li><strong>MQTT broker (HiveMQ, public)</strong>: used only by the device simulator for synthetic demo values. Real smartwatch readings are never sent there.</li>
+  </ul>
+  <p>We do not sell your data, show advertising, or use analytics or tracking tools.</p>
+
+  <h2>Cookies and browser storage</h2>
+  <p>HealthBand does not use advertising or tracking cookies. It stores only what it needs to work in your browser's local storage: your sign-in session, your settings, a device copy of your saved data, and the fact that you have seen the storage notice. This storage is strictly necessary for the service you ask for, so it does not need a separate cookie consent. Signing out removes your health data and sign-in session from the browser. Google may set its own cookies on its sign-in pages under Google's privacy policy.</p>
+
+  <h2>How long we keep data</h2>
+  <p>Account data is kept until you delete your account, or until the project ends and the database is shut down; you will be told in the app before that happens. When you delete your account, it and all its data are removed from the database straight away. Reminders you delete in the app are removed from your account at the next save.</p>
+
+  <h2>Your rights</h2>
+  <ul>
+    <li><strong>See and download your data</strong>: <em>Account → My saved data</em> shows it, and <em>Your data → Download all my data</em> gives you a JSON file (smartwatch readings also as CSV).</li>
+    <li><strong>Correct it</strong>: change your name in the account settings; edit or delete reminders in the app.</li>
+    <li><strong>Delete your account</strong>: <em>Account → Delete account</em> removes your account and all its data permanently.</li>
+    <li><strong>Withdraw consent, object or ask questions</strong>: delete your account or email us.</li>
+  </ul>
+  <p>If you think your data has been handled wrongly, you can complain to the Data Protection Ombudsman of Finland (<a href="https://tietosuoja.fi/en" rel="noopener">tietosuoja.fi</a>).</p>
+
+  <h2>Security</h2>
+  <p>Connections use HTTPS. Passwords are never stored in plain text. Access to every table is limited by row-level security, and the app's security rules are tested automatically. The project is a student prototype: please do not rely on it for medical decisions.</p>
+
+  <h2>Children</h2>
+  <p>Accounts are meant for people aged 16 or over.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the date at the top changes, and important changes are shown in the app.</p>
+</article>
+
+<article lang="fi" data-lang-block="fi" hidden>
+  <h1>Tietosuojaseloste</h1>
+  <p class="lg-meta">Päivitetty 25.12.2026</p>
+  <p class="lg-lead">Savonia AI HealthBand on opiskelijaprojekti. Sen avulla voit tarkistaa oireita, pitää lääkemuistutuksia ja tarkastella älykellon lukemia. Se ei ole lääkinnällinen laite eikä korvaa lääkäriä. Tällä sivulla kerrotaan, mitä tietoja sovellus käsittelee, miksi, minne ne menevät ja mitä voit tehdä.</p>
+
+  <h2>Rekisterinpitäjä</h2>
+  <p>Rafy Md Mehrab Hasan, Savonia-ammattikorkeakoulun opiskelija, Kuopio. Yhteystiedot: <a href="mailto:rafymehrab2000@gmail.com">rafymehrab2000@gmail.com</a>.</p>
+
+  <h2>Käyttö ilman tiliä (vieras)</h2>
+  <p>Vieraana terveystarkistuksesi, muistutuksesi ja asetuksesi tallennetaan vain omaan selaimeesi. Niitä ei lähetetä palvelimillemme. Selaimen tietojen tyhjentäminen tai sovelluksen <em>Poista kaikki</em> poistaa ne.</p>
+
+  <h2>Tilin kanssa tallennettavat tiedot</h2>
+  <table>
+    <thead><tr><th>Tieto</th><th>Tarkoitus</th></tr></thead>
+    <tbody>
+      <tr><td>Sähköposti, nimi (valinnainen tai Googlelta), salasana vain turvallisena tiivisteenä, kirjautumisajat</td><td>Tilin luominen ja kirjautuminen vain sinulle</td></tr>
+      <tr><td>Terveystietojen tallennussuostumuksen ajankohta</td><td>Suostumuksen osoittaminen</td></tr>
+      <tr><td>Oiretarkistukset tuloksineen, lääkemuistutukset</td><td>Säilytys ja käyttö millä tahansa laitteella</td></tr>
+      <tr><td>Tallentamasi älykellolukemat: syke, sykevälivaihtelu, lyöntivälit, SpO₂, lämpötila, ihokontakti, laitteen nimi</td><td>Historia ja päiväkohtaiset yhteenvedot</td></tr>
+      <tr><td>Asetukset: kieli, tumma tila, lämpötilayksikkö</td><td>Asetusten muistaminen</td></tr>
+    </tbody>
+  </table>
+  <p>Terveystiedot ovat erityisiä henkilötietoja. Tallennamme niitä vain <strong>nimenomaisella suostumuksellasi</strong> (EU:n tietosuoja-asetus 6(1)(a) ja 9(2)(a) art.), jonka annat tilin luonnissa tai ensimmäisellä Google-kirjautumisella. Mitään ei tallenneta ennen hyväksyntää. Voit perua suostumuksen milloin tahansa poistamalla tilisi.</p>
+
+  <h2>Missä tiedot ovat ja kuka ne näkee</h2>
+  <ul>
+    <li><strong>Supabase</strong> säilyttää tilit ja tiedot EU:ssa (Länsi-EU, Irlanti). Tietokannan rivitason suojaus sallii jokaisen käyttäjän lukea ja muuttaa vain omia tietojaan.</li>
+    <li><strong>Vercel</strong> ylläpitää verkkosivua ja tekoälypyyntöjä välittävää palvelinta; se käsittelee IP-osoitetta ja teknisiä pyyntötietoja.</li>
+    <li><strong>Google</strong>: jos valitset <em>Jatka Googlella</em>, Google vahvistaa henkilöllisyytesi ja jakaa meille nimesi, sähköpostisi ja profiilikuvan osoitteen. Emme saa Google-salasanaasi.</li>
+    <li><strong>Google Gemini</strong> (vain tekoälytoiminnot): kun käytät tekoälyoirekartoitusta, ihokuva-analyysia tai keskustelua, lähettämäsi teksti tai kuva ja mahdolliset näkyvät vitaaliarvot lähetetään Googlen Gemini-palveluun vastauksen tuottamiseksi.</li>
+    <li><strong>Fontit ja skriptit</strong> ladataan Google Fontsista, unpkg.comista ja cdn.jsdelivr.netistä, jotka saavat IP-osoitteesi. Osa kuvista tulee Unsplashista.</li>
+    <li><strong>Julkinen MQTT-välittäjä (HiveMQ)</strong>: vain laitesimulaattorin keksityille demoarvoille. Oikeita älykellolukemia ei koskaan lähetetä sinne.</li>
+  </ul>
+  <p>Emme myy tietojasi, näytä mainoksia emmekä käytä analytiikka- tai seurantatyökaluja.</p>
+
+  <h2>Evästeet ja selaimen tallennustila</h2>
+  <p>HealthBand ei käytä mainos- tai seurantaevästeitä. Se tallentaa selaimen paikalliseen tallennustilaan vain toiminnan kannalta välttämättömän: kirjautumisistunnon, asetukset, laitekopion tallennetuista tiedoista ja tiedon siitä, että olet nähnyt ilmoituksen. Tämä on välttämätöntä pyytämäsi palvelun toiminnalle, joten erillistä evästesuostumusta ei tarvita. Uloskirjautuminen poistaa terveystiedot ja istunnon selaimesta. Google voi asettaa omia evästeitään kirjautumissivuillaan.</p>
+
+  <h2>Säilytysaika</h2>
+  <p>Tilin tiedot säilytetään, kunnes poistat tilin tai projekti päättyy ja tietokanta suljetaan; siitä ilmoitetaan sovelluksessa etukäteen. Kun poistat tilisi, se ja kaikki sen tiedot poistetaan tietokannasta heti. Sovelluksessa poistamasi muistutukset poistuvat tililtäsi seuraavassa tallennuksessa.</p>
+
+  <h2>Oikeutesi</h2>
+  <ul>
+    <li><strong>Tietojen katselu ja lataus</strong>: <em>Tili → Tallennetut tietoni</em> ja <em>Tietosi → Lataa kaikki tietoni</em> (JSON; älykellolukemat myös CSV).</li>
+    <li><strong>Oikaisu</strong>: muuta nimeäsi tilin asetuksista, muokkaa tai poista muistutuksia sovelluksessa.</li>
+    <li><strong>Tilin poisto</strong>: <em>Tili → Poista tili</em> poistaa tilin ja kaikki tiedot pysyvästi.</li>
+    <li><strong>Suostumuksen peruminen, vastustaminen tai kysymykset</strong>: poista tili tai lähetä sähköpostia.</li>
+  </ul>
+  <p>Voit tehdä valituksen tietosuojavaltuutetulle (<a href="https://tietosuoja.fi" rel="noopener">tietosuoja.fi</a>).</p>
+
+  <h2>Tietoturva</h2>
+  <p>Yhteydet käyttävät HTTPS:ää. Salasanoja ei tallenneta selväkielisinä. Jokaisen taulun käyttöä rajoittaa rivitason suojaus, ja suojaussääntöjä testataan automaattisesti. Kyseessä on opiskelijaprototyyppi: älä tee terveyspäätöksiä sen varassa.</p>
+
+  <h2>Lapset</h2>
+  <p>Tilit on tarkoitettu vähintään 16-vuotiaille.</p>
+
+  <h2>Muutokset</h2>
+  <p>Jos seloste muuttuu, yllä oleva päivämäärä muuttuu ja tärkeistä muutoksista kerrotaan sovelluksessa.</p>
+</article>
+</main>
+<script src="legal.js"></script>
+</body>
+</html>

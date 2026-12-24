@@ -70,7 +70,7 @@ def main():
         b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
         ctx = b.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
         ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
-        ctx.add_init_script(FAKE_BT)
+        ctx.add_init_script("try{localStorage.setItem('hbStorageNotice','1')}catch(e){}" + FAKE_BT)
         pg = ctx.new_page()
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
