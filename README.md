@@ -25,8 +25,21 @@ A wearable ("band") is simulated by an ESP32-S3 in Wokwi or by the built-in web 
 ESP32-S3 (Wokwi) ─┐
                   ├─► MQTT broker (HiveMQ, wss) ─► HealthBand web app ─► dashboard · charts · alerts
 Web simulator ────┘                                     │
+Commercial smartwatch ─► Web Bluetooth (in the browser) ─┤
                                                         └─► /api/gemini (Vercel function) ─► Google Gemini
 ```
+
+### Real data from commercial smartwatches
+*Device Simulator* → **Connect smartwatch** reads live data from a real watch over Bluetooth LE, using the standard Bluetooth SIG health profiles, so no vendor account, SDK or server is needed:
+
+| Profile | What the app reads | Typical devices |
+|---|---|---|
+| Heart Rate (0x180D) | heart rate, skin contact, beat-to-beat (RR) intervals → HRV (RMSSD) | Garmin (*Broadcast Heart Rate*), Polar, Coros, Suunto, Amazfit/Zepp (*Heart rate sharing*), Huawei (*HR data broadcasts*), chest straps |
+| Pulse Oximeter (0x1822) | SpO₂ and pulse rate | Bluetooth pulse oximeters |
+| Health Thermometer (0x1809) | body temperature | Bluetooth thermometers |
+| Battery (0x180F) | battery level | most of the above |
+
+Real readings replace the simulator on the dashboard, live monitoring, alerts and anatomy view; metrics the watch does not share show "—" instead of simulated values. Readings stay in the browser (they are **not** published to the public MQTT broker) and can be exported as CSV. Needs Chrome or Edge on a computer or Android phone; Safari/iOS and Firefox have no Web Bluetooth. Apple Watch, Samsung Galaxy Watch and Fitbit/Pixel Watch do not broadcast heart rate on their own. Consumer watches are not medical devices.
 
 ### Features
 Interactive dashboard with clickable anatomy overlay (heart, lungs, temperature, movement) · Live Monitoring charts · Device Simulator with scenarios (normal, fever, tachycardia, low O₂, fall) · Notification Center · AI Health Doctor and floating AI chat · Symptom Checker (Gemini or offline rule-based) · Skin Photo Analyzer (multimodal) · Vital Signs with °C/°F · Medication interaction checker · Reminders (localStorage) · First Aid and Health Tips · English/Finnish · dark/light theme · installable PWA.
@@ -36,6 +49,7 @@ Interactive dashboard with clickable anatomy overlay (heart, lungs, temperature,
 ```
 index.html               Single-page app (HTML + CSS + JavaScript, no build step)
 dashboard-anatomy.js/css Interactive anatomy overlay module
+wearable-ble.js          Real smartwatch data over Web Bluetooth (standard GATT health profiles)
 api/gemini.js            Vercel serverless function: validated Gemini proxy (holds the API key)
 sw.js                    Service worker (offline app shell)
 vercel.json              Security headers incl. Content-Security-Policy
@@ -74,11 +88,12 @@ Two payload formats are accepted (web simulator and ESP32 firmware); see the tec
 ## Tests
 
 ```bash
-node --test tests/api/gemini.test.js          # 15 unit/security tests, no install needed
+node --test tests/api/*.test.js               # 25 unit/security tests (Gemini proxy + Bluetooth parsers), no install needed
 pip install playwright && playwright install chromium
 python3 tests/e2e/run_e2e.py                  # 67 end-to-end/integration/security/performance checks
+python3 tests/e2e/run_watch_e2e.py            # 26 smartwatch checks (byte-exact fake Bluetooth device)
 ```
-Last run: 15/15 and 67/67 passed (see [docs/TESTING.md](docs/TESTING.md) for scope and what is *not* covered).
+Last run: 25/25, 67/67 and 26/26 passed (see [docs/TESTING.md](docs/TESTING.md) for scope and what is *not* covered).
 
 ## Known limitations
-Public unauthenticated MQTT broker; no user accounts; health history is stored only in the browser; the AI answers are general information, not diagnosis; Gemini is mocked in automated tests; the Wokwi firmware is simulated, not run on physical hardware.
+Public unauthenticated MQTT broker; no user accounts; health history is stored only in the browser; the AI answers are general information, not diagnosis; Gemini is mocked in automated tests; the Wokwi firmware is simulated, not run on physical hardware; the smartwatch feature is tested automatically with a fake Bluetooth device, and with a physical watch only by the manual check in docs/TESTING.md.

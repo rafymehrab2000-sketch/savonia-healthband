@@ -179,7 +179,7 @@ const dashboardAnatomy = (() => {
         const formatted = new Intl.NumberFormat(document.documentElement.lang, {
           maximumFractionDigits: region.metric === 'hr' || region.metric === 'spo2' ? 0 : 1,
         }).format(available ? value : 0);
-        const source = readingSource === 'Wokwi/HW' ? 'MQTT' : copy(['Simulator', 'Simulaattori']);
+        const source = readingSource === 'Smartwatch' ? copy(['Smartwatch', 'Älykello']) : readingSource === 'Wokwi/HW' ? 'MQTT' : copy(['Simulator', 'Simulaattori']);
         label += available ? ` · ${formatted} ${region.unit} · ${source}` : copy([' · No reading', ' · Ei lukemaa']);
         if (alerts[active]) label += copy([' · Sensor alert', ' · Anturihälytys']);
       }

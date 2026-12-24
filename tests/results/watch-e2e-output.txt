@@ -1,0 +1,27 @@
+PASS watch panel is on the Device page
+PASS simulator was producing values before the watch connected
+PASS asks the browser only for standard health services
+PASS connection pill shows connected
+PASS wristband and top bar show the watch is live
+PASS simulator stopped when real data took over
+PASS live heart-rate dial shows the watch's bpm
+PASS panel heart rate matches
+PASS SpO2 comes from the pulse-oximeter profile (97 %)
+PASS temperature shows a dash, not a leftover simulator value
+PASS movement shows a dash (watch does not share it)
+PASS HRV (RMSSD) computed from RR intervals
+PASS battery level read
+PASS skin contact reported
+PASS dashboard globals hold real values
+PASS history buffer contains only watch readings
+PASS monitoring tab treats the watch as an online device
+PASS anatomy label names the smartwatch as source
+PASS watch readings are never published to the public MQTT broker
+PASS samples are recorded once per second
+PASS CSV export has header and rows
+PASS CSV rows contain real bpm and SpO2
+PASS disconnect works and does not auto-reconnect
+PASS unsupported browser sees a notice
+PASS connect without Bluetooth explains the browser requirement
+PASS no JavaScript errors
+26/26 watch checks passed

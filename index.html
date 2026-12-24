@@ -17,6 +17,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
 <link rel="stylesheet" href="./dashboard-anatomy.css">
 <script src="./dashboard-anatomy.js"></script>
+<script src="./wearable-ble.js"></script>
 <!-- Modern typography: Instrument Serif for display, DM Sans for UI -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2926,6 +2927,42 @@ header{display:none!important}
     </div>
   </div>
 
+  <!-- Real smartwatch over Bluetooth LE (wearable-ble.js) -->
+  <div class="mqtt-panel watch-panel" id="watchPanel">
+    <div class="mqtt-panel-title">⌚ <span class="tl" data-en="Real smartwatch data" data-fi="Oikea älykellodata">Real smartwatch data</span> <span style="font-size:10px;font-weight:500;color:var(--text2)">(Bluetooth LE · standard Heart Rate, Pulse Oximeter and Thermometer profiles)</span></div>
+    <div class="mqtt-conn-row">
+      <div class="mqtt-conn-pill mqtt-pill-off" id="watchPill" data-en="⬤ Watch disconnected" data-fi="⬤ Kello ei yhteydessä">⬤ Watch disconnected</div>
+      <button class="mqtt-btn mqtt-btn-connect" id="watchBtnConnect" onclick="hbWatch.connect()">⌚ <span class="tl" data-en="Connect smartwatch" data-fi="Yhdistä älykello">Connect smartwatch</span></button>
+      <button class="mqtt-btn mqtt-btn-disconnect" id="watchBtnDisconnect" onclick="hbWatch.disconnect()" style="display:none">✕ <span class="tl" data-en="Disconnect" data-fi="Katkaise yhteys">Disconnect</span></button>
+      <button class="mqtt-btn watch-btn-export" id="watchBtnExport" onclick="hbWatch.exportCsv()" disabled>⬇ <span class="tl" data-en="Export CSV" data-fi="Vie CSV">Export CSV</span></button>
+    </div>
+    <p class="watch-support" id="watchSupport" hidden><span class="tl" data-en="This browser cannot use Bluetooth. Open HealthBand in Chrome or Edge on a computer or an Android phone." data-fi="Tämä selain ei voi käyttää Bluetoothia. Avaa HealthBand Chromessa tai Edgessä tietokoneella tai Android-puhelimella.">This browser cannot use Bluetooth. Open HealthBand in Chrome or Edge on a computer or an Android phone.</span></p>
+    <div class="watch-grid" aria-live="polite">
+      <div class="watch-cell"><span class="watch-k tl" data-en="Device" data-fi="Laite">Device</span><span class="watch-v" id="watchName">—</span></div>
+      <div class="watch-cell"><span class="watch-k tl" data-en="Heart rate" data-fi="Syke">Heart rate</span><span class="watch-v"><b id="watchHR">—</b> bpm</span></div>
+      <div class="watch-cell"><span class="watch-k">HRV (RMSSD)</span><span class="watch-v"><b id="watchHRV">—</b> ms</span></div>
+      <div class="watch-cell"><span class="watch-k">SpO₂</span><span class="watch-v"><b id="watchSpO2">—</b> %</span></div>
+      <div class="watch-cell"><span class="watch-k tl" data-en="Temperature" data-fi="Lämpötila">Temperature</span><span class="watch-v"><b id="watchTemp">—</b> °C</span></div>
+      <div class="watch-cell"><span class="watch-k tl" data-en="Skin contact" data-fi="Ihokontakti">Skin contact</span><span class="watch-v" id="watchContact">—</span></div>
+      <div class="watch-cell"><span class="watch-k tl" data-en="Battery" data-fi="Akku">Battery</span><span class="watch-v" id="watchBattery">—</span></div>
+      <div class="watch-cell"><span class="watch-k tl" data-en="Samples recorded" data-fi="Tallennetut näytteet">Samples recorded</span><span class="watch-v" id="watchSamples">0</span></div>
+    </div>
+    <div class="mqtt-broker-info"><strong class="tl" data-en="Shared by this watch:" data-fi="Tämä kello jakaa:">Shared by this watch:</strong> <span id="watchMetrics">—</span><br>
+      🔒 <span class="tl" data-en="Readings stay in this browser. They are not sent to the MQTT broker or saved on a server. Consumer watches are not medical devices." data-fi="Lukemat pysyvät tässä selaimessa. Niitä ei lähetetä MQTT-välittäjälle eikä tallenneta palvelimelle. Kuluttajakellot eivät ole lääkinnällisiä laitteita.">Readings stay in this browser. They are not sent to the MQTT broker or saved on a server. Consumer watches are not medical devices.</span></div>
+    <details class="watch-help" id="watchHelp">
+      <summary class="tl" data-en="How to share data from your watch" data-fi="Näin jaat kellosi datan">How to share data from your watch</summary>
+      <ul>
+        <li><strong>Garmin</strong>: <span class="tl" data-en="Settings › Health &amp; Wellness › Wrist Heart Rate › Broadcast Heart Rate (or the controls menu)." data-fi="Asetukset › Terveys ja hyvinvointi › Rannesyke › Lähetä sykettä (tai säädinvalikko).">Settings › Health &amp; Wellness › Wrist Heart Rate › Broadcast Heart Rate (or the controls menu).</span></li>
+        <li><strong>Polar</strong>: <span class="tl" data-en="Settings › General settings › Pair and sync, or start a training session; most models share heart rate with Bluetooth apps." data-fi="Asetukset › Yleiset asetukset › Pariliitä ja synkronoi, tai aloita harjoitus; useimmat mallit jakavat sykkeen Bluetooth-sovelluksille.">Settings › General settings › Pair and sync, or start a training session; most models share heart rate with Bluetooth apps.</span></li>
+        <li><strong>Amazfit / Zepp</strong>: <span class="tl" data-en="Zepp app › Profile › your watch › Heart rate sharing (or Activity heart rate sharing)." data-fi="Zepp-sovellus › Profiili › kellosi › Sykkeen jakaminen.">Zepp app › Profile › your watch › Heart rate sharing (or Activity heart rate sharing).</span></li>
+        <li><strong>Huawei</strong>: <span class="tl" data-en="Watch Settings › Workout settings › HR data broadcasts." data-fi="Kellon asetukset › Harjoitusasetukset › Sykedatan lähetys.">Watch Settings › Workout settings › HR data broadcasts.</span></li>
+        <li><strong>Coros / Suunto</strong>: <span class="tl" data-en="Turn on heart-rate broadcast in the watch settings." data-fi="Ota sykkeen lähetys käyttöön kellon asetuksista.">Turn on heart-rate broadcast in the watch settings.</span></li>
+        <li><strong>Apple Watch, Samsung Galaxy Watch, Fitbit / Pixel Watch</strong>: <span class="tl" data-en="These do not broadcast heart rate by themselves; a heart-rate broadcast app on the watch is needed." data-fi="Nämä eivät itse lähetä sykettä; kelloon tarvitaan sykkeen lähetyssovellus.">These do not broadcast heart rate by themselves; a heart-rate broadcast app on the watch is needed.</span></li>
+      </ul>
+      <p class="tl" data-en="Then press Connect smartwatch and pick the watch in the browser's list. Most watches share heart rate only; SpO₂ and temperature appear when the device offers the standard Bluetooth profiles for them, as Bluetooth pulse oximeters and thermometers do." data-fi="Paina sitten Yhdistä älykello ja valitse kello selaimen listasta. Useimmat kellot jakavat vain sykkeen; SpO₂ ja lämpötila näkyvät, jos laite tarjoaa niille Bluetooth-vakioprofiilit, kuten Bluetooth-pulssioksimetrit ja -lämpömittarit.">Then press Connect smartwatch and pick the watch in the browser's list. Most watches share heart rate only; SpO₂ and temperature appear when the device offers the standard Bluetooth profiles for them, as Bluetooth pulse oximeters and thermometers do.</p>
+    </details>
+  </div>
+
   <!-- MQTT Broker Connection Panel -->
   <div class="mqtt-panel">
     <div class="mqtt-panel-title">📡 MQTT Broker Connection <span style="font-size:10px;font-weight:500;color:var(--text2)">(Real WebSocket · HiveMQ Public)</span></div>
@@ -4021,7 +4058,7 @@ function chkRefreshHeroStrip(){
   const hr=(typeof lastHR!=='undefined'&&lastHR>0)?lastHR:null;
   const spo2=(typeof lastSpO2!=='undefined'&&lastSpO2>0)?lastSpO2:null;
   const temp=(typeof lastTemp!=='undefined'&&lastTemp>0)?lastTemp:null;
-  const online=(typeof mqttConnected!=='undefined')?mqttConnected:false;
+  const online=((typeof mqttConnected!=='undefined')&&mqttConnected)||!!(window.hbWatch&&window.hbWatch.connected);
   function chipHTML(icon,label,val,unit,ok){
     const c=ok===null?'rgba(255,255,255,0.08)':ok?'rgba(0,229,255,0.12)':'rgba(255,77,97,0.15)';
     const tc=ok===null?'var(--text2)':ok?'var(--primary)':'#ff4d61';
@@ -4816,6 +4853,11 @@ function vitalLabel(key,val,cls){
   return'';
 }
 
+function resetLiveVitals(){
+  lastHR=0;lastSpO2=0;lastTemp=0;lastAcc=0;
+  vitalsHistory.length=0;
+  Object.keys(monHistory).forEach(k=>{monHistory[k].length=0;});
+}
 function getSimValues(){
   const hr=parseInt(document.getElementById('slHR').value);
   const spo2=parseInt(document.getElementById('slSpO2').value);
@@ -4837,6 +4879,12 @@ function updateLiveDials(vals,source='simulator',measuredAcceleration=vals.acc){
   const{hr,spo2,temp,acc}=vals;
   function setBox(boxId,valId,statId,key,val,unit){
     const box=document.getElementById(boxId);
+    if(val==null||!Number.isFinite(val)||(key!=='acc'&&val<=0)){
+      box.className='vl-box';
+      document.getElementById(valId).textContent='—';
+      document.getElementById(statId).textContent='';
+      return;
+    }
     const cls=vitalClass(key,val);
     box.className='vl-box '+(cls||'');
     document.getElementById(valId).textContent=val;
@@ -4851,6 +4899,7 @@ function updateLiveDials(vals,source='simulator',measuredAcceleration=vals.acc){
   if(spo2>0)lastSpO2=spo2;
   if(temp>0)lastTemp=temp;
   if(acc>0)lastAcc=acc;
+  if(source==='Smartwatch'){lastSpO2=spo2>0?spo2:0;lastTemp=temp>0?temp:0;lastAcc=0;}
   lastMsgTime=new Date().toLocaleTimeString('en-GB',{hour12:false});
   // push to ring-buffer
   vitalsHistory.push({hr,spo2,temp,acc,ts:Date.now()});
@@ -4884,7 +4933,7 @@ function updateLiveDials(vals,source='simulator',measuredAcceleration=vals.acc){
   else if(spo2>0&&spo2<97)sensorAlert('lungs','warning','🫁',tl(`SpO₂ ${spo2}% – slightly low`,`SpO₂ ${spo2}% – hieman matala`));
   if(temp>=38.5)sensorAlert('temperature','critical','🌡️',tl(`Temp ${temp}°C – fever detected`,`Lämpö ${temp}°C – kuumetta havaittu`));
   else if(temp>=37.5)sensorAlert('temperature','warning','🌡️',tl(`Temp ${temp}°C – slightly elevated`,`Lämpö ${temp}°C – hieman koholla`));
-  if(acc>25)sensorAlert('movement','critical','⚠️',tl('Possible fall detected','Mahdollinen kaatuminen havaittu'));
+  if(acc!=null&&acc>25)sensorAlert('movement','critical','⚠️',tl('Possible fall detected','Mahdollinen kaatuminen havaittu'));
   dashboardAnatomy.update({hr,spo2,temp,acc:measuredAcceleration},source,regionAlerts);
 }
 
@@ -5568,7 +5617,8 @@ async function aiChatSend(){
   const thinking=aiChatAppend('ai',tl('Thinking…','Ajatellaan…'),true);
   try{
     // Build context from current vitals
-    const vitCtx=lastHR>0?`Current vitals: HR ${lastHR}bpm, SpO₂ ${lastSpO2}%, Temp ${lastTemp}°C.`:'No live vitals connected.';
+    const vitParts=[lastHR>0?`HR ${lastHR}bpm`:'',lastSpO2>0?`SpO₂ ${lastSpO2}%`:'',lastTemp>0?`Temp ${lastTemp}°C`:''].filter(Boolean);
+    const vitCtx=vitParts.length?`Current vitals (${window.hbWatch&&window.hbWatch.connected?'from the user\'s smartwatch':'from the device'}): ${vitParts.join(', ')}.`:'No live vitals connected.';
     const hCtx=history.length>0?`Recent symptom checks: ${history.slice(-3).map(h=>h.symptoms||'—').join('; ')}.`:'No symptom history.';
     const sysPrompt=`You are an empathetic AI health assistant embedded in AI HealthBand, an IoT health monitoring app. Be concise (max 120 words), helpful, and always recommend consulting a doctor for serious concerns.\n${vitCtx}\n${hCtx}`;
     const contents=[{role:'user',parts:[{text:sysPrompt+'\n\nUser: '+msg}]}];
@@ -5613,7 +5663,7 @@ function renderMonitoring(){
   const spo2=(typeof lastSpO2!=='undefined'&&lastSpO2>0)?lastSpO2:null;
   const temp=(typeof lastTemp!=='undefined'&&lastTemp>0)?lastTemp:null;
   const acc=(typeof lastAcc!=='undefined'&&lastAcc>0)?lastAcc:null;
-  const online=(typeof mqttConnected!=='undefined')?mqttConnected:false;
+  const online=((typeof mqttConnected!=='undefined')&&mqttConnected)||!!(window.hbWatch&&window.hbWatch.connected);
 
   // dot + status
   const dot=document.getElementById('monDot');
@@ -6698,5 +6748,19 @@ body:has(#mqttConnPill.mqtt-pill-on) #tab-device .arch-layer:not(:last-child)::a
 #tab-photo .skin-upload-card>div:last-child{color:var(--text)!important;border-color:#c9953a!important}
 #aiChatFab{width:62px;height:62px;border-radius:20px;box-shadow:0 0 24px #00e5ff55}#aiChatFab svg{width:30px;height:30px}
 @media(max-width:700px){#tab-photo{padding:14px}#tab-photo .skin-hero{padding:24px;min-height:220px;background-size:cover,cover}#tab-photo .skin-hero p{max-width:85%}#tab-photo .skin-upload-card{padding:16px}#tab-photo #photoZone{min-height:250px;padding:16px}}
+
+/* Real smartwatch panel */
+.watch-panel{border-color:rgba(16,185,129,.35)}
+.watch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.watch-cell{display:flex;flex-direction:column;gap:2px;background:var(--bg,transparent);border:1px solid var(--border);border-radius:10px;padding:8px 10px;min-width:0}
+.watch-k{font-size:10.5px;font-weight:700;color:var(--text2);text-transform:none}
+.watch-v{font-size:13px;color:var(--text);overflow-wrap:anywhere}
+.watch-v b{font-size:18px}
+.watch-btn-export{background:transparent;border-color:var(--border);color:var(--text)}
+.watch-btn-export:disabled{opacity:.45;cursor:not-allowed}
+.watch-support{margin:10px 0 0;font-size:12px;color:var(--yellow)}
+.watch-help{margin-top:10px;font-size:12px;color:var(--text2);line-height:1.6}
+.watch-help summary{cursor:pointer;font-weight:700;color:var(--text)}
+.watch-help ul{margin:8px 0;padding-left:18px}
 </style></body>
 </html>

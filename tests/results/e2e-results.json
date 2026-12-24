@@ -2,8 +2,8 @@
   "passed": 67,
   "total": 67,
   "performance": {
-    "load_seconds": 0.17,
-    "mqtt_500_msgs_seconds": 0.76,
+    "load_seconds": 0.26,
+    "mqtt_500_msgs_seconds": 0.8,
     "js_heap_mb": 10
   },
   "results": [
@@ -220,7 +220,7 @@
     {
       "name": "Published payload has device_id and vitals object",
       "pass": true,
-      "detail": "{'device_id': 'SIM001', 'ts': '2026-12-15T10:40:33.998Z', 'firmware': '1.0.0', 'sender_id': 'savonia_health_e38f3f', 'vitals': {'heart_rate_bpm': 135, 'spo2_pct': 94, 'temp_c': 36.9, 'accel_ms2': 30.5}, 'flags': {'fall_detected': True, 'fever': False, 'bradycardia': False, 'tachycardia': True, 'hypoxia': False}}"
+      "detail": "{'device_id': 'SIM001', 'ts': '2026-12-24T20:43:46.769Z', 'firmware': '1.0.0', 'sender_id': 'savonia_health_202947', 'vitals': {'heart_rate_bpm': 135, 'spo2_pct': 94, 'temp_c': 36.9, 'accel_ms2': 30.5}, 'flags': {'fall_detected': True, 'fever': False, 'bradycardia': False, 'tachycardia': True, 'hypoxia': False}}"
     },
     {
       "name": "Fall scenario publishes fall_detected (+ tachycardia) events to the events topic",
@@ -265,7 +265,7 @@
     {
       "name": "Reminders persist in localStorage ('shReminders')",
       "pass": true,
-      "detail": "[{\"id\":1797331235269,\"med\":\"Vitamin D\",\"time\":\"08:00\",\"active\":true}]"
+      "detail": "[{\"id\":1798145028031,\"med\":\"Vitamin D\",\"time\":\"08:00\",\"active\":true}]"
     },
     {
       "name": "History storage key 'shv6' remains compatible (array)",
@@ -330,12 +330,12 @@
     {
       "name": "Performance: page load event < 3 s on local server",
       "pass": true,
-      "detail": "0.17s"
+      "detail": "0.26s"
     },
     {
       "name": "Performance: 500 MQTT messages processed in < 3 s",
       "pass": true,
-      "detail": "0.76s"
+      "detail": "0.80s"
     },
     {
       "name": "Performance: JS heap < 100 MB after load test",

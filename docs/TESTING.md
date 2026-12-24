@@ -7,6 +7,8 @@ Date of last run: 2026-12-15 · Node v22 · Chromium (Playwright) · commit base
 | Test type | Tool | Result |
 |---|---|---|
 | Unit tests - Gemini proxy | `node --test tests/api/gemini.test.js` | **15 / 15 passed** |
+| Unit tests - Bluetooth smartwatch parsers (heart rate, RR/HRV, SpO₂, temperature) | `node --test tests/api/wearable-ble.test.js` | **10 / 10 passed** (2026-12-24) |
+| Smartwatch end-to-end - fake Bluetooth device sending byte-exact 0x2A37 / 0x2A5F packets | `python3 tests/e2e/run_watch_e2e.py` | **26 / 26 passed** (2026-12-24) |
 | Integration tests - MQTT message handling and publishing (fake broker client) | Playwright | passed (see table) |
 | Validation tests - alert rules, scenarios, unit conversion, storage | Playwright | passed |
 | Security tests - API abuse cases, XSS via MQTT, secret scan, CSP headers | Node + Playwright | passed |
@@ -31,6 +33,8 @@ These are indicative figures from one sandbox run, not a formal benchmark.
 node --test tests/api/gemini.test.js
 pip install playwright && playwright install chromium
 python3 tests/e2e/run_e2e.py
+node --test tests/api/wearable-ble.test.js
+python3 tests/e2e/run_watch_e2e.py
 ```
 
 ## 1. Unit and security tests - `api/gemini.js` (15)
@@ -145,6 +149,7 @@ Run against https://savonia-healthband.vercel.app/ after the merge to `main`:
 - **Earlier Playwright audit.** A previous audit run in Codex reported 107 regression checks on the interactive-anatomy commit; those scripts were not committed to this repository. The suite in `tests/` is a new, smaller, reproducible replacement, and the 107 figure is not re-verified here.
 - **Physical hardware, clinical accuracy, accessibility audit (screen readers), load testing of the Vercel function, and offline/service-worker behaviour** have not been tested.
 - The Wokwi firmware source is not stored in this repository.
+- **Physical smartwatch in the automated suite.** CI has no Bluetooth radio, so `navigator.bluetooth` is replaced by a fake device that sends the same bytes a watch sends. Parsing, the dashboard, alerts, CSV export and the no-MQTT privacy rule are verified; pairing with a real watch is covered only by the manual check below. Accuracy of a watch's optical sensor is the manufacturer's, not tested here.
 
 ## Manual verification checklist (tick before a demo or grading)
 
@@ -154,3 +159,4 @@ Run against https://savonia-healthband.vercel.app/ after the merge to `main`:
 - [ ] AI Doctor answers a question; consent dialog appears first
 - [ ] Skin photo upload returns an analysis
 - [ ] Language switch to Finnish translates all visible labels
+- [ ] Smartwatch: turn on heart-rate broadcast on the watch (e.g. Garmin *Broadcast Heart Rate*), open the site in Chrome or Edge, *Device Simulator* → *Connect smartwatch*, pick the watch; the live dial shows your heart rate, HRV appears after a few seconds, *Export CSV* downloads the readings

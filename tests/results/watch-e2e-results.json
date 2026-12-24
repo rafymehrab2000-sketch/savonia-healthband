@@ -1,0 +1,132 @@
+[
+  {
+    "name": "watch panel is on the Device page",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "simulator was producing values before the watch connected",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "asks the browser only for standard health services",
+    "pass": true,
+    "detail": "{\"filters\": [{\"services\": [\"heart_rate\"]}, {\"services\": [6178]}, {\"services\": [\"health_thermometer\"]}], \"optionalServices\": [\"heart_rate\", 6178, \"health_thermometer\", \"battery_service\"]}"
+  },
+  {
+    "name": "connection pill shows connected",
+    "pass": true,
+    "detail": "\u25cf Watch connected"
+  },
+  {
+    "name": "wristband and top bar show the watch is live",
+    "pass": true,
+    "detail": "Watch live"
+  },
+  {
+    "name": "simulator stopped when real data took over",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "live heart-rate dial shows the watch's bpm",
+    "pass": true,
+    "detail": "72"
+  },
+  {
+    "name": "panel heart rate matches",
+    "pass": true,
+    "detail": "72"
+  },
+  {
+    "name": "SpO2 comes from the pulse-oximeter profile (97 %)",
+    "pass": true,
+    "detail": "97"
+  },
+  {
+    "name": "temperature shows a dash, not a leftover simulator value",
+    "pass": true,
+    "detail": "\u2014"
+  },
+  {
+    "name": "movement shows a dash (watch does not share it)",
+    "pass": true,
+    "detail": "\u2014"
+  },
+  {
+    "name": "HRV (RMSSD) computed from RR intervals",
+    "pass": true,
+    "detail": "12"
+  },
+  {
+    "name": "battery level read",
+    "pass": true,
+    "detail": "87%"
+  },
+  {
+    "name": "skin contact reported",
+    "pass": true,
+    "detail": "on skin"
+  },
+  {
+    "name": "dashboard globals hold real values",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "history buffer contains only watch readings",
+    "pass": true,
+    "detail": "[{\"hr\":72,\"spo2\":0,\"temp\":0,\"acc\":null,\"ts\":1798145009003},{\"hr\":74,\"spo2\":97,\"temp\":0,\"acc\":null,\"ts\":1798145009353},{\"hr\":73,\"spo2\":97,\"temp\":0,\"acc\":null,\"ts\":1798145009952}]"
+  },
+  {
+    "name": "monitoring tab treats the watch as an online device",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "anatomy label names the smartwatch as source",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "watch readings are never published to the public MQTT broker",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "samples are recorded once per second",
+    "pass": true,
+    "detail": "3"
+  },
+  {
+    "name": "CSV export has header and rows",
+    "pass": true,
+    "detail": "['timestamp,heart_rate_bpm,rr_intervals_ms,hrv_rmssd_ms,spo2_pct,temp_c,skin_contact', '2026-12-24T20:43:29.002Z,72,833 843,,,,true']"
+  },
+  {
+    "name": "CSV rows contain real bpm and SpO2",
+    "pass": true,
+    "detail": "['2026-12-24T20:43:29.002Z,72,833 843,,,,true', '2026-12-24T20:43:29.952Z,73,828 838,12,97,,true']"
+  },
+  {
+    "name": "disconnect works and does not auto-reconnect",
+    "pass": true,
+    "detail": "\u2b24 Watch disconnected"
+  },
+  {
+    "name": "unsupported browser sees a notice",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "connect without Bluetooth explains the browser requirement",
+    "pass": true,
+    "detail": "\u2b24 Bluetooth unavailable"
+  },
+  {
+    "name": "no JavaScript errors",
+    "pass": true,
+    "detail": "[]"
+  }
+]
