@@ -42,7 +42,7 @@
   {
     "name": "confirmation link removes the tokens from the address bar",
     "pass": true,
-    "detail": "http://127.0.0.1:46181/index.html"
+    "detail": "http://127.0.0.1:46503/index.html"
   },
   {
     "name": "first sign-in offers to add this browser's guest data",
@@ -57,7 +57,7 @@
   {
     "name": "guest history is saved to Aino's account",
     "pass": true,
-    "detail": "dict_keys(['history', 'reminders', 'prefs'])"
+    "detail": "dict_keys(['history', 'prefs', 'reminders'])"
   },
   {
     "name": "account view shows name and email",
@@ -72,7 +72,7 @@
   {
     "name": "new reminder saved to the account",
     "pass": true,
-    "detail": "[{'id': 1798146006600, 'med': 'Ibuprofen 400 mg', 'time': '08:00', 'active': True}]"
+    "detail": "[{'id': 1798147288502, 'med': 'Ibuprofen 400 mg', 'time': '08:00', 'active': True}]"
   },
   {
     "name": "new health check saved to the account",
@@ -112,7 +112,7 @@
   {
     "name": "account view shows the saved reading count",
     "pass": true,
-    "detail": "4 \u00b7 last 24/12/2026, 23:00"
+    "detail": "3 \u00b7 last 24/12/2026, 23:21"
   },
   {
     "name": "data export contains history, reminders and watch readings",

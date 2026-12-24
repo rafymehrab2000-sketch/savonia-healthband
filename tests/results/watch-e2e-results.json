@@ -77,7 +77,7 @@
   {
     "name": "history buffer contains only watch readings",
     "pass": true,
-    "detail": "[{\"hr\":72,\"spo2\":0,\"temp\":0,\"acc\":null,\"ts\":1798145885809},{\"hr\":74,\"spo2\":97,\"temp\":0,\"acc\":null,\"ts\":1798145886158},{\"hr\":73,\"spo2\":97,\"temp\":0,\"acc\":null,\"ts\":1798145886758}]"
+    "detail": "[{\"hr\":72,\"spo2\":0,\"temp\":0,\"acc\":null,\"ts\":1798147326387},{\"hr\":74,\"spo2\":97,\"temp\":0,\"acc\":null,\"ts\":1798147326737},{\"hr\":73,\"spo2\":97,\"temp\":0,\"acc\":null,\"ts\":1798147327337}]"
   },
   {
     "name": "monitoring tab treats the watch as an online device",
@@ -97,17 +97,17 @@
   {
     "name": "samples are recorded once per second",
     "pass": true,
-    "detail": "2"
+    "detail": "3"
   },
   {
     "name": "CSV export has header and rows",
     "pass": true,
-    "detail": "['timestamp,heart_rate_bpm,rr_intervals_ms,hrv_rmssd_ms,spo2_pct,temp_c,skin_contact', '2026-12-24T20:58:05.808Z,72,833 843,,,,true']"
+    "detail": "['timestamp,heart_rate_bpm,rr_intervals_ms,hrv_rmssd_ms,spo2_pct,temp_c,skin_contact', '2026-12-24T21:22:06.386Z,72,833 843,,,,true']"
   },
   {
     "name": "CSV rows contain real bpm and SpO2",
     "pass": true,
-    "detail": "['2026-12-24T20:58:05.808Z,72,833 843,,,,true', '2026-12-24T20:58:07.357Z,75,804 818,12,97,,true']"
+    "detail": "['2026-12-24T21:22:06.386Z,72,833 843,,,,true', '2026-12-24T21:22:07.336Z,73,828 838,12,97,,true']"
   },
   {
     "name": "disconnect works and does not auto-reconnect",

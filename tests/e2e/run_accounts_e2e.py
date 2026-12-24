@@ -181,6 +181,7 @@ def main():
         # ---- no configuration: guest mode only ----
         g = b.new_context()
         g.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+        g.add_init_script("window.HB_CONFIG={supabaseUrl:'',supabaseKey:''};")
         gp = g.new_page(); gp.goto(base + "/index.html"); gp.wait_for_timeout(600)
         gp.click("#acctBtn"); gp.wait_for_timeout(200)
         check("without configuration the app explains that accounts are not set up", "not set up" in gp.inner_text("#acctBody"))

@@ -101,7 +101,7 @@ create policy "own readings: insert" on public.watch_readings for insert to auth
 create policy "own readings: delete" on public.watch_readings for delete to authenticated using ((select auth.uid()) = user_id);
 
 -- ---------- privileges: nothing for signed-out visitors ----------
-revoke all on public.profiles, public.user_data, public.watch_readings from anon;
+revoke all on public.profiles, public.user_data, public.watch_readings from anon, authenticated;
 grant select, update (display_name)          on public.profiles       to authenticated;
 grant select, insert, update, delete         on public.user_data      to authenticated;
 grant select, insert, delete                 on public.watch_readings to authenticated;
